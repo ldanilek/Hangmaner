@@ -1,0 +1,483 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		9B315663176CCFAA00FA60B6 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315662176CCFAA00FA60B6 /* UIKit.framework */; };
+		9B315665176CCFAA00FA60B6 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315664176CCFAA00FA60B6 /* Foundation.framework */; };
+		9B315667176CCFAA00FA60B6 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315666176CCFAA00FA60B6 /* CoreGraphics.framework */; };
+		9B31566D176CCFAA00FA60B6 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9B31566B176CCFAA00FA60B6 /* InfoPlist.strings */; };
+		9B31566F176CCFAA00FA60B6 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B31566E176CCFAA00FA60B6 /* main.m */; };
+		9B315673176CCFAB00FA60B6 /* HMAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B315672176CCFAB00FA60B6 /* HMAppDelegate.m */; };
+		9B315675176CCFAB00FA60B6 /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B315674176CCFAB00FA60B6 /* Default.png */; };
+		9B315677176CCFAB00FA60B6 /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B315676176CCFAB00FA60B6 /* Default@2x.png */; };
+		9B315679176CCFAB00FA60B6 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B315678176CCFAB00FA60B6 /* Default-568h@2x.png */; };
+		9B31567C176CCFAB00FA60B6 /* MainStoryboard_iPhone.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9B31567A176CCFAB00FA60B6 /* MainStoryboard_iPhone.storyboard */; };
+		9B31567F176CCFAB00FA60B6 /* MainStoryboard_iPad.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9B31567D176CCFAB00FA60B6 /* MainStoryboard_iPad.storyboard */; };
+		9B315682176CCFAB00FA60B6 /* HMViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B315681176CCFAB00FA60B6 /* HMViewController.m */; };
+		9B31568A176CCFAB00FA60B6 /* SenTestingKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315689176CCFAB00FA60B6 /* SenTestingKit.framework */; };
+		9B31568B176CCFAB00FA60B6 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315662176CCFAA00FA60B6 /* UIKit.framework */; };
+		9B31568C176CCFAB00FA60B6 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315664176CCFAA00FA60B6 /* Foundation.framework */; };
+		9B315694176CCFAB00FA60B6 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9B315692176CCFAB00FA60B6 /* InfoPlist.strings */; };
+		9B315697176CCFAB00FA60B6 /* HangmanerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B315696176CCFAB00FA60B6 /* HangmanerTests.m */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9B31568D176CCFAB00FA60B6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9B315657176CCFAA00FA60B6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9B31565E176CCFAA00FA60B6;
+			remoteInfo = Hangmaner;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		9B31565F176CCFAA00FA60B6 /* Hangmaner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Hangmaner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9B315662176CCFAA00FA60B6 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		9B315664176CCFAA00FA60B6 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		9B315666176CCFAA00FA60B6 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		9B31566A176CCFAA00FA60B6 /* Hangmaner-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Hangmaner-Info.plist"; sourceTree = "<group>"; };
+		9B31566C176CCFAA00FA60B6 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		9B31566E176CCFAA00FA60B6 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		9B315670176CCFAB00FA60B6 /* Hangmaner-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Hangmaner-Prefix.pch"; sourceTree = "<group>"; };
+		9B315671176CCFAB00FA60B6 /* HMAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HMAppDelegate.h; sourceTree = "<group>"; };
+		9B315672176CCFAB00FA60B6 /* HMAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HMAppDelegate.m; sourceTree = "<group>"; };
+		9B315674176CCFAB00FA60B6 /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
+		9B315676176CCFAB00FA60B6 /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
+		9B315678176CCFAB00FA60B6 /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
+		9B31567B176CCFAB00FA60B6 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPhone.storyboard; sourceTree = "<group>"; };
+		9B31567E176CCFAB00FA60B6 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPad.storyboard; sourceTree = "<group>"; };
+		9B315680176CCFAB00FA60B6 /* HMViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HMViewController.h; sourceTree = "<group>"; };
+		9B315681176CCFAB00FA60B6 /* HMViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HMViewController.m; sourceTree = "<group>"; };
+		9B315688176CCFAB00FA60B6 /* HangmanerTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HangmanerTests.octest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9B315689176CCFAB00FA60B6 /* SenTestingKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SenTestingKit.framework; path = Library/Frameworks/SenTestingKit.framework; sourceTree = DEVELOPER_DIR; };
+		9B315691176CCFAB00FA60B6 /* HangmanerTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "HangmanerTests-Info.plist"; sourceTree = "<group>"; };
+		9B315693176CCFAB00FA60B6 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		9B315695176CCFAB00FA60B6 /* HangmanerTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HangmanerTests.h; sourceTree = "<group>"; };
+		9B315696176CCFAB00FA60B6 /* HangmanerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HangmanerTests.m; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9B31565C176CCFAA00FA60B6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B315663176CCFAA00FA60B6 /* UIKit.framework in Frameworks */,
+				9B315665176CCFAA00FA60B6 /* Foundation.framework in Frameworks */,
+				9B315667176CCFAA00FA60B6 /* CoreGraphics.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9B315684176CCFAB00FA60B6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B31568A176CCFAB00FA60B6 /* SenTestingKit.framework in Frameworks */,
+				9B31568B176CCFAB00FA60B6 /* UIKit.framework in Frameworks */,
+				9B31568C176CCFAB00FA60B6 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		9B315656176CCFAA00FA60B6 = {
+			isa = PBXGroup;
+			children = (
+				9B315668176CCFAA00FA60B6 /* Hangmaner */,
+				9B31568F176CCFAB00FA60B6 /* HangmanerTests */,
+				9B315661176CCFAA00FA60B6 /* Frameworks */,
+				9B315660176CCFAA00FA60B6 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9B315660176CCFAA00FA60B6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9B31565F176CCFAA00FA60B6 /* Hangmaner.app */,
+				9B315688176CCFAB00FA60B6 /* HangmanerTests.octest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9B315661176CCFAA00FA60B6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				9B315662176CCFAA00FA60B6 /* UIKit.framework */,
+				9B315664176CCFAA00FA60B6 /* Foundation.framework */,
+				9B315666176CCFAA00FA60B6 /* CoreGraphics.framework */,
+				9B315689176CCFAB00FA60B6 /* SenTestingKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		9B315668176CCFAA00FA60B6 /* Hangmaner */ = {
+			isa = PBXGroup;
+			children = (
+				9B315671176CCFAB00FA60B6 /* HMAppDelegate.h */,
+				9B315672176CCFAB00FA60B6 /* HMAppDelegate.m */,
+				9B31567A176CCFAB00FA60B6 /* MainStoryboard_iPhone.storyboard */,
+				9B31567D176CCFAB00FA60B6 /* MainStoryboard_iPad.storyboard */,
+				9B315680176CCFAB00FA60B6 /* HMViewController.h */,
+				9B315681176CCFAB00FA60B6 /* HMViewController.m */,
+				9B315669176CCFAA00FA60B6 /* Supporting Files */,
+			);
+			path = Hangmaner;
+			sourceTree = "<group>";
+		};
+		9B315669176CCFAA00FA60B6 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				9B31566A176CCFAA00FA60B6 /* Hangmaner-Info.plist */,
+				9B31566B176CCFAA00FA60B6 /* InfoPlist.strings */,
+				9B31566E176CCFAA00FA60B6 /* main.m */,
+				9B315670176CCFAB00FA60B6 /* Hangmaner-Prefix.pch */,
+				9B315674176CCFAB00FA60B6 /* Default.png */,
+				9B315676176CCFAB00FA60B6 /* Default@2x.png */,
+				9B315678176CCFAB00FA60B6 /* Default-568h@2x.png */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		9B31568F176CCFAB00FA60B6 /* HangmanerTests */ = {
+			isa = PBXGroup;
+			children = (
+				9B315695176CCFAB00FA60B6 /* HangmanerTests.h */,
+				9B315696176CCFAB00FA60B6 /* HangmanerTests.m */,
+				9B315690176CCFAB00FA60B6 /* Supporting Files */,
+			);
+			path = HangmanerTests;
+			sourceTree = "<group>";
+		};
+		9B315690176CCFAB00FA60B6 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				9B315691176CCFAB00FA60B6 /* HangmanerTests-Info.plist */,
+				9B315692176CCFAB00FA60B6 /* InfoPlist.strings */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9B31565E176CCFAA00FA60B6 /* Hangmaner */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9B31569A176CCFAB00FA60B6 /* Build configuration list for PBXNativeTarget "Hangmaner" */;
+			buildPhases = (
+				9B31565B176CCFAA00FA60B6 /* Sources */,
+				9B31565C176CCFAA00FA60B6 /* Frameworks */,
+				9B31565D176CCFAA00FA60B6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Hangmaner;
+			productName = Hangmaner;
+			productReference = 9B31565F176CCFAA00FA60B6 /* Hangmaner.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9B315687176CCFAB00FA60B6 /* HangmanerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9B31569D176CCFAB00FA60B6 /* Build configuration list for PBXNativeTarget "HangmanerTests" */;
+			buildPhases = (
+				9B315683176CCFAB00FA60B6 /* Sources */,
+				9B315684176CCFAB00FA60B6 /* Frameworks */,
+				9B315685176CCFAB00FA60B6 /* Resources */,
+				9B315686176CCFAB00FA60B6 /* ShellScript */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9B31568E176CCFAB00FA60B6 /* PBXTargetDependency */,
+			);
+			name = HangmanerTests;
+			productName = HangmanerTests;
+			productReference = 9B315688176CCFAB00FA60B6 /* HangmanerTests.octest */;
+			productType = "com.apple.product-type.bundle";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9B315657176CCFAA00FA60B6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				CLASSPREFIX = HM;
+				LastUpgradeCheck = 0460;
+				ORGANIZATIONNAME = "Ship Shape";
+			};
+			buildConfigurationList = 9B31565A176CCFAA00FA60B6 /* Build configuration list for PBXProject "Hangmaner" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = English;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+			);
+			mainGroup = 9B315656176CCFAA00FA60B6;
+			productRefGroup = 9B315660176CCFAA00FA60B6 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9B31565E176CCFAA00FA60B6 /* Hangmaner */,
+				9B315687176CCFAB00FA60B6 /* HangmanerTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9B31565D176CCFAA00FA60B6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B31566D176CCFAA00FA60B6 /* InfoPlist.strings in Resources */,
+				9B315675176CCFAB00FA60B6 /* Default.png in Resources */,
+				9B315677176CCFAB00FA60B6 /* Default@2x.png in Resources */,
+				9B315679176CCFAB00FA60B6 /* Default-568h@2x.png in Resources */,
+				9B31567C176CCFAB00FA60B6 /* MainStoryboard_iPhone.storyboard in Resources */,
+				9B31567F176CCFAB00FA60B6 /* MainStoryboard_iPad.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9B315685176CCFAB00FA60B6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B315694176CCFAB00FA60B6 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		9B315686176CCFAB00FA60B6 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Run the unit tests in this test bundle.\n\"${SYSTEM_DEVELOPER_DIR}/Tools/RunUnitTests\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9B31565B176CCFAA00FA60B6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B31566F176CCFAA00FA60B6 /* main.m in Sources */,
+				9B315673176CCFAB00FA60B6 /* HMAppDelegate.m in Sources */,
+				9B315682176CCFAB00FA60B6 /* HMViewController.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9B315683176CCFAB00FA60B6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B315697176CCFAB00FA60B6 /* HangmanerTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9B31568E176CCFAB00FA60B6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9B31565E176CCFAA00FA60B6 /* Hangmaner */;
+			targetProxy = 9B31568D176CCFAB00FA60B6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		9B31566B176CCFAA00FA60B6 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9B31566C176CCFAA00FA60B6 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		9B31567A176CCFAB00FA60B6 /* MainStoryboard_iPhone.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9B31567B176CCFAB00FA60B6 /* en */,
+			);
+			name = MainStoryboard_iPhone.storyboard;
+			sourceTree = "<group>";
+		};
+		9B31567D176CCFAB00FA60B6 /* MainStoryboard_iPad.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9B31567E176CCFAB00FA60B6 /* en */,
+			);
+			name = MainStoryboard_iPad.storyboard;
+			sourceTree = "<group>";
+		};
+		9B315692176CCFAB00FA60B6 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9B315693176CCFAB00FA60B6 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		9B315698176CCFAB00FA60B6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 6.1;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9B315699176CCFAB00FA60B6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 6.1;
+				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		9B31569B176CCFAB00FA60B6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "Hangmaner/Hangmaner-Prefix.pch";
+				INFOPLIST_FILE = "Hangmaner/Hangmaner-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = app;
+			};
+			name = Debug;
+		};
+		9B31569C176CCFAB00FA60B6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "Hangmaner/Hangmaner-Prefix.pch";
+				INFOPLIST_FILE = "Hangmaner/Hangmaner-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = app;
+			};
+			name = Release;
+		};
+		9B31569E176CCFAB00FA60B6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/Hangmaner.app/Hangmaner";
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SDKROOT)/Developer/Library/Frameworks\"",
+					"\"$(DEVELOPER_LIBRARY_DIR)/Frameworks\"",
+				);
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "Hangmaner/Hangmaner-Prefix.pch";
+				INFOPLIST_FILE = "HangmanerTests/HangmanerTests-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUNDLE_LOADER)";
+				WRAPPER_EXTENSION = octest;
+			};
+			name = Debug;
+		};
+		9B31569F176CCFAB00FA60B6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/Hangmaner.app/Hangmaner";
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SDKROOT)/Developer/Library/Frameworks\"",
+					"\"$(DEVELOPER_LIBRARY_DIR)/Frameworks\"",
+				);
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "Hangmaner/Hangmaner-Prefix.pch";
+				INFOPLIST_FILE = "HangmanerTests/HangmanerTests-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUNDLE_LOADER)";
+				WRAPPER_EXTENSION = octest;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9B31565A176CCFAA00FA60B6 /* Build configuration list for PBXProject "Hangmaner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9B315698176CCFAB00FA60B6 /* Debug */,
+				9B315699176CCFAB00FA60B6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9B31569A176CCFAB00FA60B6 /* Build configuration list for PBXNativeTarget "Hangmaner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9B31569B176CCFAB00FA60B6 /* Debug */,
+				9B31569C176CCFAB00FA60B6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+		};
+		9B31569D176CCFAB00FA60B6 /* Build configuration list for PBXNativeTarget "HangmanerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9B31569E176CCFAB00FA60B6 /* Debug */,
+				9B31569F176CCFAB00FA60B6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9B315657176CCFAA00FA60B6 /* Project object */;
+}
