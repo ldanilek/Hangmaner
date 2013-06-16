@@ -69,16 +69,21 @@
 }
 
 - (int)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    if (!self.hangman.hasLoaded) {
+        return 0;
+    }
     return tableView==self.wordsTable? [self.hangman words].count : [self.hangman bestLetters].count;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"hi"];
-    if (tableView==self.wordsTable) {
-        cell.textLabel.text = [self.hangman words][indexPath.row];
-    } else {
-        NSString *letter = [self.hangman bestLetters][indexPath.row];
-        cell.textLabel.text = [NSString stringWithFormat:@"%@ (%d%%)",letter, [self.hangman percentForLetter:letter]];
+    if (self.hangman.hasLoaded) {
+        if (tableView==self.wordsTable) {
+            cell.textLabel.text = [self.hangman words][indexPath.row];
+        } else {
+            NSString *letter = [self.hangman bestLetters][indexPath.row];
+            cell.textLabel.text = [NSString stringWithFormat:@"%@ (%d%%)",letter, [self.hangman percentForLetter:letter]];
+        }
     }
     
     return cell;

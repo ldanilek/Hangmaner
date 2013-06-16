@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9B1BFD9D176DEB230029CB8B /* enable1.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9B1BFD9C176DEB230029CB8B /* enable1.txt */; };
 		9B315663176CCFAA00FA60B6 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315662176CCFAA00FA60B6 /* UIKit.framework */; };
 		9B315665176CCFAA00FA60B6 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315664176CCFAA00FA60B6 /* Foundation.framework */; };
 		9B315667176CCFAA00FA60B6 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315666176CCFAA00FA60B6 /* CoreGraphics.framework */; };
@@ -42,6 +43,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		9B1BFD9C176DEB230029CB8B /* enable1.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = enable1.txt; sourceTree = "<group>"; };
 		9B31565F176CCFAA00FA60B6 /* Hangmaner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Hangmaner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B315662176CCFAA00FA60B6 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		9B315664176CCFAA00FA60B6 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -148,6 +150,7 @@
 				9B3156A0176CD4F100FA60B6 /* HMObject.h */,
 				9B3156A1176CD4F100FA60B6 /* HMObject.m */,
 				9B3156A3176CD62400FA60B6 /* words.txt */,
+				9B1BFD9C176DEB230029CB8B /* enable1.txt */,
 				9B315669176CCFAA00FA60B6 /* Supporting Files */,
 			);
 			path = Hangmaner;
@@ -259,6 +262,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				9B31566D176CCFAA00FA60B6 /* InfoPlist.strings in Resources */,
+				9B1BFD9D176DEB230029CB8B /* enable1.txt in Resources */,
 				9B315675176CCFAB00FA60B6 /* Default.png in Resources */,
 				9B315677176CCFAB00FA60B6 /* Default@2x.png in Resources */,
 				9B315679176CCFAB00FA60B6 /* Default-568h@2x.png in Resources */,
@@ -496,6 +500,7 @@
 				9B31569C176CCFAB00FA60B6 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 		9B31569D176CCFAB00FA60B6 /* Build configuration list for PBXNativeTarget "HangmanerTests" */ = {
 			isa = XCConfigurationList;
@@ -504,6 +509,7 @@
 				9B31569F176CCFAB00FA60B6 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};

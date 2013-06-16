@@ -27,4 +27,6 @@
 
 - (void)loadWithCompletion:(void(^)(void))completion;
 
+- (BOOL)hasLoaded;
+
 @end

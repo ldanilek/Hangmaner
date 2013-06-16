@@ -18,6 +18,13 @@
 
 @implementation HMObject
 
+- (BOOL)hasLoaded {
+    return !!_words;
+}
+
+#define LEXICON @"enable1.txt"
+#define WORD_SEPARATOR @"\r\n"
+
 - (void)loadWithCompletion:(void (^)(void))completion {
     [[[NSOperationQueue alloc] init] addOperation:[NSBlockOperation blockOperationWithBlock:^{
         [self words];
@@ -56,11 +63,11 @@
     static NSArray *allWords;
     if (!allWords) {
         NSError *error;
-        NSString *wordstxt = [NSString stringWithContentsOfFile:[[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:@"words.txt"] encoding:NSStringEncodingConversionAllowLossy error:&error];
+        NSString *wordstxt = [NSString stringWithContentsOfFile:[[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:LEXICON] encoding:NSStringEncodingConversionAllowLossy error:&error];
         if (error) {
             NSLog(@"error: %@", error);
         }
-        allWords = [wordstxt componentsSeparatedByString:@"\n"];
+        allWords = [wordstxt componentsSeparatedByString:WORD_SEPARATOR];
     }
     return allWords;
 }
