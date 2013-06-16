@@ -7,7 +7,14 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "HMNewGameViewController.h"
 
-@interface HMViewController : UIViewController
+@interface HMViewController : UIViewController <NewGameDelegate>
+
+@property (nonatomic, weak) IBOutlet UITableView *lettersTable;
+@property (nonatomic, weak) IBOutlet UITableView *wordsTable;
+
+@property (nonatomic, weak) IBOutlet UILabel *hangmanLabel;
+@property (nonatomic, weak) IBOutlet UIActivityIndicatorView *indicator;
 
 @end

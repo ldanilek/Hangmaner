@@ -24,6 +24,11 @@
 		9B31568C176CCFAB00FA60B6 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315664176CCFAA00FA60B6 /* Foundation.framework */; };
 		9B315694176CCFAB00FA60B6 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9B315692176CCFAB00FA60B6 /* InfoPlist.strings */; };
 		9B315697176CCFAB00FA60B6 /* HangmanerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B315696176CCFAB00FA60B6 /* HangmanerTests.m */; };
+		9B3156A2176CD4F100FA60B6 /* HMObject.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3156A1176CD4F100FA60B6 /* HMObject.m */; };
+		9B3156A4176CD62400FA60B6 /* words.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9B3156A3176CD62400FA60B6 /* words.txt */; };
+		9B3156A7176CF6CC00FA60B6 /* HMGuessViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3156A6176CF6CC00FA60B6 /* HMGuessViewController.m */; };
+		9B3156AA176CF9CF00FA60B6 /* HMAboutViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3156A9176CF9CF00FA60B6 /* HMAboutViewController.m */; };
+		9B3156AD176D27DE00FA60B6 /* HMNewGameViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3156AC176D27DE00FA60B6 /* HMNewGameViewController.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -60,6 +65,15 @@
 		9B315693176CCFAB00FA60B6 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		9B315695176CCFAB00FA60B6 /* HangmanerTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HangmanerTests.h; sourceTree = "<group>"; };
 		9B315696176CCFAB00FA60B6 /* HangmanerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HangmanerTests.m; sourceTree = "<group>"; };
+		9B3156A0176CD4F100FA60B6 /* HMObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMObject.h; sourceTree = "<group>"; };
+		9B3156A1176CD4F100FA60B6 /* HMObject.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMObject.m; sourceTree = "<group>"; };
+		9B3156A3176CD62400FA60B6 /* words.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = words.txt; sourceTree = "<group>"; };
+		9B3156A5176CF6CB00FA60B6 /* HMGuessViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMGuessViewController.h; sourceTree = "<group>"; };
+		9B3156A6176CF6CC00FA60B6 /* HMGuessViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMGuessViewController.m; sourceTree = "<group>"; };
+		9B3156A8176CF9CF00FA60B6 /* HMAboutViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMAboutViewController.h; sourceTree = "<group>"; };
+		9B3156A9176CF9CF00FA60B6 /* HMAboutViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMAboutViewController.m; sourceTree = "<group>"; };
+		9B3156AB176D27DD00FA60B6 /* HMNewGameViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMNewGameViewController.h; sourceTree = "<group>"; };
+		9B3156AC176D27DE00FA60B6 /* HMNewGameViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMNewGameViewController.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -125,6 +139,15 @@
 				9B31567D176CCFAB00FA60B6 /* MainStoryboard_iPad.storyboard */,
 				9B315680176CCFAB00FA60B6 /* HMViewController.h */,
 				9B315681176CCFAB00FA60B6 /* HMViewController.m */,
+				9B3156A8176CF9CF00FA60B6 /* HMAboutViewController.h */,
+				9B3156A9176CF9CF00FA60B6 /* HMAboutViewController.m */,
+				9B3156AB176D27DD00FA60B6 /* HMNewGameViewController.h */,
+				9B3156AC176D27DE00FA60B6 /* HMNewGameViewController.m */,
+				9B3156A5176CF6CB00FA60B6 /* HMGuessViewController.h */,
+				9B3156A6176CF6CC00FA60B6 /* HMGuessViewController.m */,
+				9B3156A0176CD4F100FA60B6 /* HMObject.h */,
+				9B3156A1176CD4F100FA60B6 /* HMObject.m */,
+				9B3156A3176CD62400FA60B6 /* words.txt */,
 				9B315669176CCFAA00FA60B6 /* Supporting Files */,
 			);
 			path = Hangmaner;
@@ -241,6 +264,7 @@
 				9B315679176CCFAB00FA60B6 /* Default-568h@2x.png in Resources */,
 				9B31567C176CCFAB00FA60B6 /* MainStoryboard_iPhone.storyboard in Resources */,
 				9B31567F176CCFAB00FA60B6 /* MainStoryboard_iPad.storyboard in Resources */,
+				9B3156A4176CD62400FA60B6 /* words.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -278,6 +302,10 @@
 				9B31566F176CCFAA00FA60B6 /* main.m in Sources */,
 				9B315673176CCFAB00FA60B6 /* HMAppDelegate.m in Sources */,
 				9B315682176CCFAB00FA60B6 /* HMViewController.m in Sources */,
+				9B3156A2176CD4F100FA60B6 /* HMObject.m in Sources */,
+				9B3156A7176CF6CC00FA60B6 /* HMGuessViewController.m in Sources */,
+				9B3156AA176CF9CF00FA60B6 /* HMAboutViewController.m in Sources */,
+				9B3156AD176D27DE00FA60B6 /* HMNewGameViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
