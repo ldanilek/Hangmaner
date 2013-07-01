@@ -16,5 +16,6 @@
 
 @property (nonatomic, weak) IBOutlet UILabel *hangmanLabel;
 @property (nonatomic, weak) IBOutlet UIActivityIndicatorView *indicator;
+@property (nonatomic, weak) IBOutlet UIPageControl *pageControl;
 
 @end

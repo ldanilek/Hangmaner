@@ -30,6 +30,7 @@
 		9B3156A7176CF6CC00FA60B6 /* HMGuessViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3156A6176CF6CC00FA60B6 /* HMGuessViewController.m */; };
 		9B3156AA176CF9CF00FA60B6 /* HMAboutViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3156A9176CF9CF00FA60B6 /* HMAboutViewController.m */; };
 		9B3156AD176D27DE00FA60B6 /* HMNewGameViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3156AC176D27DE00FA60B6 /* HMNewGameViewController.m */; };
+		9B62187A1781E9100035CD99 /* NSArray+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B6218791781E9100035CD99 /* NSArray+Convenience.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -76,6 +77,8 @@
 		9B3156A9176CF9CF00FA60B6 /* HMAboutViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMAboutViewController.m; sourceTree = "<group>"; };
 		9B3156AB176D27DD00FA60B6 /* HMNewGameViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMNewGameViewController.h; sourceTree = "<group>"; };
 		9B3156AC176D27DE00FA60B6 /* HMNewGameViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMNewGameViewController.m; sourceTree = "<group>"; };
+		9B6218781781E9100035CD99 /* NSArray+Convenience.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSArray+Convenience.h"; sourceTree = "<group>"; };
+		9B6218791781E9100035CD99 /* NSArray+Convenience.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSArray+Convenience.m"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -149,6 +152,8 @@
 				9B3156A6176CF6CC00FA60B6 /* HMGuessViewController.m */,
 				9B3156A0176CD4F100FA60B6 /* HMObject.h */,
 				9B3156A1176CD4F100FA60B6 /* HMObject.m */,
+				9B6218781781E9100035CD99 /* NSArray+Convenience.h */,
+				9B6218791781E9100035CD99 /* NSArray+Convenience.m */,
 				9B3156A3176CD62400FA60B6 /* words.txt */,
 				9B1BFD9C176DEB230029CB8B /* enable1.txt */,
 				9B315669176CCFAA00FA60B6 /* Supporting Files */,
@@ -303,6 +308,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9B62187A1781E9100035CD99 /* NSArray+Convenience.m in Sources */,
 				9B31566F176CCFAA00FA60B6 /* main.m in Sources */,
 				9B315673176CCFAB00FA60B6 /* HMAppDelegate.m in Sources */,
 				9B315682176CCFAB00FA60B6 /* HMViewController.m in Sources */,
@@ -392,7 +398,7 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 6.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -417,7 +423,7 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 6.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -431,6 +437,7 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Hangmaner/Hangmaner-Prefix.pch";
 				INFOPLIST_FILE = "Hangmaner/Hangmaner-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				WRAPPER_EXTENSION = app;
 			};
@@ -442,6 +449,7 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Hangmaner/Hangmaner-Prefix.pch";
 				INFOPLIST_FILE = "Hangmaner/Hangmaner-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				WRAPPER_EXTENSION = app;
 			};

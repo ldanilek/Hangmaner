@@ -10,7 +10,7 @@
 
 #import "HMObject.h"
 
-@interface HMGuessViewController ()
+@interface HMGuessViewController () <UITextFieldDelegate>
 
 @property (strong, nonatomic) NSMutableSet *guessed;
 
@@ -26,8 +26,11 @@
 }
 
 - (IBAction)enterAndRepeat:(id)sender {
-    [self.guessed addObject:self.letter];
-    self.letter=nil;
+    if (self.letter) {
+        [self.guessed addObject:self.letter];
+        self.letter=nil;
+    }
+    
 }
 
 - (IBAction)tap:(UITapGestureRecognizer *)sender {
@@ -40,6 +43,9 @@
         CGFloat middle = sender.view.bounds.size.width/2;
         CGFloat toMiddle = x-middle;
         int letterIndexTapped = toMiddle/widthOfALetter + middleOfLetters;
+        if (letterIndexTapped<0 || letterIndexTapped>=letters) {
+            return;
+        }
         if ([[self.hangmanText substringWithRange:NSMakeRange(letterIndexTapped, 1)] isEqualToString:self.letter]) {
             self.hangmanText = [[self.hangmanText substringToIndex:letterIndexTapped] stringByAppendingString:[DEFAULT_PLACEHOLDER stringByAppendingString:[self.hangmanText substringFromIndex:letterIndexTapped+1]]];
         } else if ([PLACEHOLDERS containsObject:[self.hangmanText substringWithRange:NSMakeRange(letterIndexTapped, 1)]]) {
@@ -93,20 +99,42 @@
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
-    [(UIScrollView *)self.hangmanLabel.superview flashScrollIndicators];
+    if (self.hangmanLabel.frame.size.width>self.view.frame.size.width) {
+        //[(UIScrollView *)self.hangmanLabel.superview setContentOffset:CGPointMake((self.hangmanLabel.bounds.size.width-self.hangmanLabel.superview.bounds.size.width),0) animated:YES];
+        [(UIScrollView *)self.hangmanLabel.superview setContentOffset:CGPointMake((self.hangmanLabel.bounds.size.width-self.hangmanLabel.superview.bounds.size.width)/2,0) animated:YES];
+        [(UIScrollView *)self.hangmanLabel.superview flashScrollIndicators];
+    }
 }
 
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    CGFloat textWidth = [self.hangmanText sizeWithFont:self.hangmanLabel.font].width;
+    self.hangmanLabel.frame = CGRectMake(self.hangmanLabel.frame.origin.x, self.hangmanLabel.frame.origin.y, textWidth+10, self.hangmanLabel.frame.size.height);
     [(UIScrollView *)self.hangmanLabel.superview setContentSize:self.hangmanLabel.bounds.size];
-    [(UIScrollView *)self.hangmanLabel.superview setContentOffset:CGPointMake((self.hangmanLabel.bounds.size.width-self.hangmanLabel.superview.bounds.size.width)/2,0)];
+    if (self.hangmanLabel.frame.size.width<=self.view.frame.size.width) {
+        [(UIScrollView *)self.hangmanLabel.superview setContentOffset:CGPointMake((self.hangmanLabel.bounds.size.width-self.hangmanLabel.superview.bounds.size.width)/2,0) animated:NO];
+    }
     [self.guessField becomeFirstResponder];
     self.hangmanLabel.text = self.hangmanText;
     self.doneButton.enabled = self.letter!=nil;
     self.letter=self.letter;
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(guessEntered:) name:UITextFieldTextDidChangeNotification object:self.guessField];
 	// Do any additional setup after loading the view.
+}
+
+- (void)textFieldDidEndEditing:(UITextField *)textField {
+    if (self.letter) {
+        [self done:textField];
+    }
+    
+}
+- (BOOL)textFieldShouldReturn:(UITextField *)textField {
+    if (self.letter) {
+        [self done:textField];
+        return YES;
+    }
+    return NO;
 }
 
 - (void)didReceiveMemoryWarning

@@ -8,18 +8,25 @@
 
 #import <Foundation/Foundation.h>
 
-#define PLACEHOLDERS @[@" ", @"_", @"-"]
+#define PLACEHOLDERS @[@"_", @"-"]
+#define WORD_SEPARATOR @" "
 #define DEFAULT_PLACEHOLDER @"-"
 
 @interface HMObject : NSObject
 
 @property (nonatomic, readonly) NSArray *bestLetters;
-@property (nonatomic, readonly) NSArray *words;
+@property (nonatomic, readonly) NSArray *possibles;//array of arrays
+@property (nonatomic, readonly) NSArray *allPossibleWords;
 
 @property (nonatomic, strong) NSSet *guessedLetters;
 @property (nonatomic, strong) NSString *hangman;
 
+- (NSSet *)lettersGuessedWrong;
+- (NSSet *)lettersGuessedRight;
+
 - (int)percentForLetter:(NSString *)letter;
+
++ (NSString *)randomWord;
 
 + (id)blankHangmanWithLetters:(int)letterCount;
 + (id)hangmanWithConfiguration:(NSString *)config;

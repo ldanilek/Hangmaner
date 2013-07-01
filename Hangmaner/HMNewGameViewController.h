@@ -29,4 +29,8 @@
 
 @property (weak) id <NewGameDelegate> delegate;
 
+@property (weak, nonatomic) IBOutlet UIButton *randomButton;
+- (IBAction)chosenRandom:(id)sender;
+- (IBAction)random:(id)sender;
+
 @end

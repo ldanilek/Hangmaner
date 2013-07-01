@@ -52,10 +52,20 @@
     self.doneButton.enabled = [notification.object text].length!=0;
 }
 
+- (IBAction)random:(id)sender {
+    [self.delegate newGame:self startedWithHangman:[HMObject blankHangmanWithLetters:[HMObject randomWord].length]];
+}
+
+- (IBAction)chosenRandom:(id)sender {
+    [self.delegate newGame:self startedWithHangman:[HMObject blankHangmanWithLetters:[sender currentTitle].length]];
+}
+
 - (void)viewDidLoad
 {
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(textChanged:) name:UITextFieldTextDidChangeNotification object:self.letterCountField];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(textChanged:) name:UITextFieldTextDidChangeNotification object:self.initialConfigField];
+    [self.letterCountField becomeFirstResponder];
+    [self.randomButton setTitle:[HMObject randomWord] forState:UIControlStateNormal];
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
 }
