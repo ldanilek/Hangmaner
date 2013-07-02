@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="4457.6" systemVersion="12E55" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" initialViewController="2">
     <dependencies>
-        <deployment defaultVersion="1280" identifier="iOS"/>
+        <deployment defaultVersion="1536" identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="3682.6"/>
     </dependencies>
     <scenes>
@@ -41,37 +41,13 @@
                                     <outletCollection property="gestureRecognizers" destination="viH-pW-gUc" appends="YES" id="TqF-La-KP3"/>
                                 </connections>
                             </label>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="cH6-wl-x5E">
-                                <rect key="frame" x="-3" y="532" width="116" height="37"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
-                                <state key="normal" title="Guess Letter">
-                                    <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
-                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
-                                </state>
-                                <state key="highlighted">
-                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                                </state>
-                                <connections>
-                                    <segue destination="EJc-4s-pUb" kind="modal" identifier="guess" id="Kc1-Ra-eTO"/>
-                                </connections>
-                            </button>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="KZc-VL-878">
-                                <rect key="frame" x="0.0" y="91" width="110" height="442"/>
+                                <rect key="frame" x="0.0" y="91" width="110" height="477"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                 <connections>
                                     <outlet property="dataSource" destination="2" id="i5w-Uq-85Q"/>
                                     <outlet property="delegate" destination="2" id="RE5-3x-5pc"/>
-                                </connections>
-                            </tableView>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="yPa-NL-ENT">
-                                <rect key="frame" x="118" y="91" width="202" height="477"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                                <connections>
-                                    <outlet property="dataSource" destination="2" id="ohd-tM-zxo"/>
-                                    <outlet property="delegate" destination="2" id="g4A-nf-QPP"/>
                                 </connections>
                             </tableView>
                             <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" hidesWhenStopped="YES" style="gray" id="3OI-9N-hvb">
@@ -84,6 +60,19 @@
                                 <color key="pageIndicatorTintColor" red="1" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
                                 <color key="currentPageIndicatorTintColor" red="1" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
                             </pageControl>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="x0H-nD-Oq2">
+                                <rect key="frame" x="125" y="91" width="195" height="477"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" heightSizable="YES"/>
+                            </scrollView>
+                            <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" hidesForSinglePage="YES" numberOfPages="3" id="zmG-Bp-Wi4">
+                                <rect key="frame" x="125" y="542" width="195" height="36"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMinY="YES"/>
+                                <color key="pageIndicatorTintColor" white="0.66666666666666663" alpha="1" colorSpace="calibratedWhite"/>
+                                <color key="currentPageIndicatorTintColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
+                                <connections>
+                                    <action selector="pageControlChanged:" destination="2" eventType="valueChanged" id="bYO-Ts-Gk9"/>
+                                </connections>
+                            </pageControl>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     </view>
@@ -93,13 +82,14 @@
                         <outlet property="indicator" destination="3OI-9N-hvb" id="Mdu-Vx-zZK"/>
                         <outlet property="lettersTable" destination="KZc-VL-878" id="4U6-02-Ot1"/>
                         <outlet property="pageControl" destination="8fY-Ax-VAj" id="XG7-4s-o07"/>
-                        <outlet property="wordsTable" destination="yPa-NL-ENT" id="vZS-6o-REb"/>
+                        <outlet property="wordsPageControl" destination="zmG-Bp-Wi4" id="XjB-6o-csI"/>
+                        <outlet property="wordsScrollView" destination="x0H-nD-Oq2" id="o2o-dP-7dE"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="4" sceneMemberID="firstResponder"/>
                 <tapGestureRecognizer id="viH-pW-gUc">
                     <connections>
-                        <segue destination="EJc-4s-pUb" kind="modal" id="nQa-Dd-OhG"/>
+                        <segue destination="EJc-4s-pUb" kind="modal" identifier="guess" id="nQa-Dd-OhG"/>
                     </connections>
                 </tapGestureRecognizer>
             </objects>
@@ -135,7 +125,7 @@
                                 <rect key="frame" x="177" y="98" width="123" height="30"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits" keyboardType="numberPad" returnKeyType="go" enablesReturnKeyAutomatically="YES"/>
+                                <textInputTraits key="textInputTraits" keyboardType="numbersAndPunctuation" returnKeyType="go" enablesReturnKeyAutomatically="YES"/>
                                 <connections>
                                     <outlet property="delegate" destination="6Wa-jL-v1j" id="aEJ-Qg-S1W"/>
                                 </connections>
@@ -307,21 +297,6 @@
                                     </label>
                                 </subviews>
                             </scrollView>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="u7v-hT-FtC">
-                                <rect key="frame" x="20" y="148" width="280" height="44"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
-                                <state key="normal" title="Enter and Guess Another">
-                                    <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
-                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
-                                </state>
-                                <state key="highlighted">
-                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                                </state>
-                                <connections>
-                                    <action selector="enterAndRepeat:" destination="EJc-4s-pUb" eventType="touchUpInside" id="8Zb-t4-YW1"/>
-                                </connections>
-                            </button>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     </view>
@@ -381,11 +356,13 @@
         <class className="HMViewController" superclassName="UIViewController">
             <source key="sourceIdentifier" type="project" relativePath="./Classes/HMViewController.h"/>
             <relationships>
+                <relationship kind="action" name="pageControlChanged:" candidateClass="UIPageControl"/>
                 <relationship kind="outlet" name="hangmanLabel" candidateClass="UILabel"/>
                 <relationship kind="outlet" name="indicator" candidateClass="UIActivityIndicatorView"/>
                 <relationship kind="outlet" name="lettersTable" candidateClass="UITableView"/>
                 <relationship kind="outlet" name="pageControl" candidateClass="UIPageControl"/>
-                <relationship kind="outlet" name="wordsTable" candidateClass="UITableView"/>
+                <relationship kind="outlet" name="wordsPageControl" candidateClass="UIPageControl"/>
+                <relationship kind="outlet" name="wordsScrollView" candidateClass="UIScrollView"/>
             </relationships>
         </class>
     </classes>
@@ -394,7 +371,4 @@
         <simulatedOrientationMetrics key="orientation"/>
         <simulatedScreenMetrics key="destination" type="retina4"/>
     </simulatedMetricsContainer>
-    <inferredMetricsTieBreakers>
-        <segue reference="Kc1-Ra-eTO"/>
-    </inferredMetricsTieBreakers>
 </document>

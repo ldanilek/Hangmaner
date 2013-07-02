@@ -26,9 +26,12 @@
 
 - (int)percentForLetter:(NSString *)letter;
 
+- (BOOL)sameWordLengthsAsHangman:(HMObject *)hangman;
+
 + (NSString *)randomWord;
 
 + (id)blankHangmanWithLetters:(int)letterCount;
++ (id)blankHangmanWithWordLetters:(NSString *)letters;//input "4 3" to get "---- ---"
 + (id)hangmanWithConfiguration:(NSString *)config;
 + (id)hangmanWithConfiguration:(NSString *)config guessedLetters:(NSSet *)guessedLetters;
 

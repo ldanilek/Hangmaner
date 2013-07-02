@@ -26,7 +26,7 @@
     if (textField.text.length) {
         HMObject *hangman;
         if (textField==self.letterCountField) {
-            hangman = [HMObject blankHangmanWithLetters:[textField.text integerValue]];
+            hangman = [HMObject blankHangmanWithWordLetters:textField.text];
         } else if (textField==self.initialConfigField) {
             hangman = [HMObject hangmanWithConfiguration:textField.text];
         }

@@ -12,10 +12,12 @@
 @interface HMViewController : UIViewController <NewGameDelegate>
 
 @property (nonatomic, weak) IBOutlet UITableView *lettersTable;
-@property (nonatomic, weak) IBOutlet UITableView *wordsTable;
+@property (nonatomic, weak) IBOutlet UIScrollView *wordsScrollView;
 
 @property (nonatomic, weak) IBOutlet UILabel *hangmanLabel;
 @property (nonatomic, weak) IBOutlet UIActivityIndicatorView *indicator;
-@property (nonatomic, weak) IBOutlet UIPageControl *pageControl;
+@property (nonatomic, weak) IBOutlet UIPageControl *pageControl;//for incorrect guesses
+@property (nonatomic, weak) IBOutlet UIPageControl *wordsPageControl;
+- (IBAction)pageControlChanged:(id)sender;
 
 @end
