@@ -30,7 +30,7 @@
                                     </barButtonItem>
                                 </items>
                             </toolbar>
-                            <label opaque="NO" clipsSubviews="YES" contentMode="left" text="word" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" adjustsLetterSpacingToFitWidth="YES" id="exy-NY-Q4X">
+                            <label opaque="NO" clipsSubviews="YES" contentMode="left" text="w-rd" textAlignment="center" lineBreakMode="clip" baselineAdjustment="alignBaselines" minimumScaleFactor="0.050000000000000003" adjustsLetterSpacingToFitWidth="YES" id="exy-NY-Q4X">
                                 <rect key="frame" x="0.0" y="55" width="320" height="35"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <gestureRecognizers/>
@@ -319,53 +319,6 @@
             <point key="canvasLocation" x="2546" y="1142"/>
         </scene>
     </scenes>
-    <classes>
-        <class className="HMAboutViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/HMAboutViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="back:"/>
-                <relationship kind="outlet" name="textView" candidateClass="UITextView"/>
-            </relationships>
-        </class>
-        <class className="HMGuessViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/HMGuessViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="cancel:"/>
-                <relationship kind="action" name="done:"/>
-                <relationship kind="action" name="enterAndRepeat:"/>
-                <relationship kind="action" name="tap:" candidateClass="UITapGestureRecognizer"/>
-                <relationship kind="outlet" name="doneButton" candidateClass="UIBarButtonItem"/>
-                <relationship kind="outlet" name="guessField" candidateClass="UITextField"/>
-                <relationship kind="outlet" name="guessLabel" candidateClass="UILabel"/>
-                <relationship kind="outlet" name="hangmanLabel" candidateClass="UILabel"/>
-            </relationships>
-        </class>
-        <class className="HMNewGameViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/HMNewGameViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="back:"/>
-                <relationship kind="action" name="chosenRandom:"/>
-                <relationship kind="action" name="done:"/>
-                <relationship kind="action" name="random:"/>
-                <relationship kind="outlet" name="doneButton" candidateClass="UIBarButtonItem"/>
-                <relationship kind="outlet" name="initialConfigField" candidateClass="UITextField"/>
-                <relationship kind="outlet" name="letterCountField" candidateClass="UITextField"/>
-                <relationship kind="outlet" name="randomButton" candidateClass="UIButton"/>
-            </relationships>
-        </class>
-        <class className="HMViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/HMViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="pageControlChanged:" candidateClass="UIPageControl"/>
-                <relationship kind="outlet" name="hangmanLabel" candidateClass="UILabel"/>
-                <relationship kind="outlet" name="indicator" candidateClass="UIActivityIndicatorView"/>
-                <relationship kind="outlet" name="lettersTable" candidateClass="UITableView"/>
-                <relationship kind="outlet" name="pageControl" candidateClass="UIPageControl"/>
-                <relationship kind="outlet" name="wordsPageControl" candidateClass="UIPageControl"/>
-                <relationship kind="outlet" name="wordsScrollView" candidateClass="UIScrollView"/>
-            </relationships>
-        </class>
-    </classes>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">
         <simulatedStatusBarMetrics key="statusBar"/>
         <simulatedOrientationMetrics key="orientation"/>

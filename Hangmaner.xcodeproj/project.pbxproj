@@ -19,7 +19,6 @@
 		9B315679176CCFAB00FA60B6 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B315678176CCFAB00FA60B6 /* Default-568h@2x.png */; };
 		9B31567C176CCFAB00FA60B6 /* MainStoryboard_iPhone.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9B31567A176CCFAB00FA60B6 /* MainStoryboard_iPhone.storyboard */; };
 		9B31567F176CCFAB00FA60B6 /* MainStoryboard_iPad.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9B31567D176CCFAB00FA60B6 /* MainStoryboard_iPad.storyboard */; };
-		9B315682176CCFAB00FA60B6 /* HMViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B315681176CCFAB00FA60B6 /* HMViewController.m */; };
 		9B31568A176CCFAB00FA60B6 /* SenTestingKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315689176CCFAB00FA60B6 /* SenTestingKit.framework */; };
 		9B31568B176CCFAB00FA60B6 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315662176CCFAA00FA60B6 /* UIKit.framework */; };
 		9B31568C176CCFAB00FA60B6 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315664176CCFAA00FA60B6 /* Foundation.framework */; };
@@ -60,8 +59,6 @@
 		9B315678176CCFAB00FA60B6 /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
 		9B31567B176CCFAB00FA60B6 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPhone.storyboard; sourceTree = "<group>"; };
 		9B31567E176CCFAB00FA60B6 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPad.storyboard; sourceTree = "<group>"; };
-		9B315680176CCFAB00FA60B6 /* HMViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HMViewController.h; sourceTree = "<group>"; };
-		9B315681176CCFAB00FA60B6 /* HMViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HMViewController.m; sourceTree = "<group>"; };
 		9B315688176CCFAB00FA60B6 /* HangmanerTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HangmanerTests.octest; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B315689176CCFAB00FA60B6 /* SenTestingKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SenTestingKit.framework; path = Library/Frameworks/SenTestingKit.framework; sourceTree = DEVELOPER_DIR; };
 		9B315691176CCFAB00FA60B6 /* HangmanerTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "HangmanerTests-Info.plist"; sourceTree = "<group>"; };
@@ -79,6 +76,8 @@
 		9B3156AC176D27DE00FA60B6 /* HMNewGameViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMNewGameViewController.m; sourceTree = "<group>"; };
 		9B6218781781E9100035CD99 /* NSArray+Convenience.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSArray+Convenience.h"; sourceTree = "<group>"; };
 		9B6218791781E9100035CD99 /* NSArray+Convenience.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSArray+Convenience.m"; sourceTree = "<group>"; };
+		9B62187B17837C080035CD99 /* HMViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HMViewController.h; sourceTree = "<group>"; };
+		9B62187C17837C080035CD99 /* HMViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HMViewController.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -142,8 +141,8 @@
 				9B315672176CCFAB00FA60B6 /* HMAppDelegate.m */,
 				9B31567A176CCFAB00FA60B6 /* MainStoryboard_iPhone.storyboard */,
 				9B31567D176CCFAB00FA60B6 /* MainStoryboard_iPad.storyboard */,
-				9B315680176CCFAB00FA60B6 /* HMViewController.h */,
-				9B315681176CCFAB00FA60B6 /* HMViewController.m */,
+				9B62187B17837C080035CD99 /* HMViewController.h */,
+				9B62187C17837C080035CD99 /* HMViewController.m */,
 				9B3156A8176CF9CF00FA60B6 /* HMAboutViewController.h */,
 				9B3156A9176CF9CF00FA60B6 /* HMAboutViewController.m */,
 				9B3156AB176D27DD00FA60B6 /* HMNewGameViewController.h */,
@@ -311,7 +310,6 @@
 				9B62187A1781E9100035CD99 /* NSArray+Convenience.m in Sources */,
 				9B31566F176CCFAA00FA60B6 /* main.m in Sources */,
 				9B315673176CCFAB00FA60B6 /* HMAppDelegate.m in Sources */,
-				9B315682176CCFAB00FA60B6 /* HMViewController.m in Sources */,
 				9B3156A2176CD4F100FA60B6 /* HMObject.m in Sources */,
 				9B3156A7176CF6CC00FA60B6 /* HMGuessViewController.m in Sources */,
 				9B3156AA176CF9CF00FA60B6 /* HMAboutViewController.m in Sources */,

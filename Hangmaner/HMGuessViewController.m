@@ -101,7 +101,7 @@
     [super viewDidAppear:animated];
     if (self.hangmanLabel.frame.size.width>self.view.frame.size.width) {
         //[(UIScrollView *)self.hangmanLabel.superview setContentOffset:CGPointMake((self.hangmanLabel.bounds.size.width-self.hangmanLabel.superview.bounds.size.width),0) animated:YES];
-        [(UIScrollView *)self.hangmanLabel.superview setContentOffset:CGPointMake((self.hangmanLabel.bounds.size.width-self.hangmanLabel.superview.bounds.size.width)/2,0) animated:YES];
+        //[(UIScrollView *)self.hangmanLabel.superview setContentOffset:CGPointMake((self.hangmanLabel.bounds.size.width-self.hangmanLabel.superview.bounds.size.width)/2,0) animated:YES];
         [(UIScrollView *)self.hangmanLabel.superview flashScrollIndicators];
     }
 }
