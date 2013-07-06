@@ -10,27 +10,20 @@
 
 #import "HMObject.h"
 
-@interface HMGuessViewController () <UITextFieldDelegate>
-
-@property (strong, nonatomic) NSMutableSet *guessed;
+@interface HMGuessViewController () <UITextFieldDelegate, UITableViewDataSource, UITableViewDelegate>
 
 @end
 
 @implementation HMGuessViewController
 
-- (NSMutableSet *)guessed {
-    if (!_guessed) {
-        _guessed = [NSMutableSet setWithCapacity:26];
-    }
-    return _guessed;
-}
-
 - (IBAction)enterAndRepeat:(id)sender {
-    if (self.letter) {
-        [self.guessed addObject:self.letter];
+    if (self.letter.length) {
+        self.hangman.guessedLetters = [self.hangman.guessedLetters setByAddingObject:self.letter];
+        self.hangman.hangman=self.hangmanLabel.text;
         self.letter=nil;
+        [self.guessedRight reloadData];
+        [self.guessedWrong reloadData];
     }
-    
 }
 
 - (IBAction)tap:(UITapGestureRecognizer *)sender {
@@ -46,17 +39,18 @@
         if (letterIndexTapped<0 || letterIndexTapped>=letters) {
             return;
         }
-        if ([[self.hangmanText substringWithRange:NSMakeRange(letterIndexTapped, 1)] isEqualToString:self.letter]) {
-            self.hangmanText = [[self.hangmanText substringToIndex:letterIndexTapped] stringByAppendingString:[DEFAULT_PLACEHOLDER stringByAppendingString:[self.hangmanText substringFromIndex:letterIndexTapped+1]]];
-        } else if ([PLACEHOLDERS containsObject:[self.hangmanText substringWithRange:NSMakeRange(letterIndexTapped, 1)]]) {
-            self.hangmanText = [[self.hangmanText substringToIndex:letterIndexTapped] stringByAppendingString:[self.letter stringByAppendingString:[self.hangmanText substringFromIndex:letterIndexTapped+1]]];
+        NSString *letter = [self.hangmanLabel.text substringWithRange:NSMakeRange(letterIndexTapped, 1)];
+        if ([letter isEqualToString:self.letter]) {
+            self.hangmanLabel.text = [[self.hangmanLabel.text substringToIndex:letterIndexTapped] stringByAppendingString:[DEFAULT_PLACEHOLDER stringByAppendingString:[self.hangmanLabel.text substringFromIndex:letterIndexTapped+1]]];
+        } else if ([PLACEHOLDERS containsObject:letter]) {
+            self.hangmanLabel.text = [[self.hangmanLabel.text substringToIndex:letterIndexTapped] stringByAppendingString:[self.letter stringByAppendingString:[self.hangmanLabel.text substringFromIndex:letterIndexTapped+1]]];
         }
     }
 }
 
 - (void)setLetter:(NSString *)letter {
-    if (_letter && ![self.guessed containsObject:_letter]) {
-        self.hangmanText = [self.hangmanText stringByReplacingOccurrencesOfString:_letter withString:DEFAULT_PLACEHOLDER];
+    if (_letter && ![self.hangman.guessedLetters containsObject:_letter]) {
+        self.hangmanLabel.text = [self.hangmanLabel.text stringByReplacingOccurrencesOfString:_letter withString:DEFAULT_PLACEHOLDER];
     }
     _letter=letter;
     self.doneButton.enabled = letter!=nil;
@@ -65,15 +59,13 @@
 }
 
 - (IBAction)done:(id)sender {
-    [self.guessed addObject:self.letter];
-    [self.presentingViewController dismissViewControllerAnimated:YES completion:^{
-        [self.delegate guesser:self completedWithGuesses:[self.guessed copy] newHangman:self.hangmanText];
-    }];
-}
-
-- (void)setHangmanText:(NSString *)hangmanText {
-    _hangmanText=hangmanText;
-    self.hangmanLabel.text=hangmanText;
+    if (self.letter.length) {
+        self.hangman.guessedLetters=[self.hangman.guessedLetters setByAddingObject:self.letter];
+        self.hangman.hangman=self.hangmanLabel.text;
+        [self.presentingViewController dismissViewControllerAnimated:YES completion:^{
+            [self.delegate guesser:self completedWithHangman:self.hangman];
+        }];
+    }
 }
 
 - (IBAction)cancel:(id)sender {
@@ -104,19 +96,22 @@
         //[(UIScrollView *)self.hangmanLabel.superview setContentOffset:CGPointMake((self.hangmanLabel.bounds.size.width-self.hangmanLabel.superview.bounds.size.width)/2,0) animated:YES];
         [(UIScrollView *)self.hangmanLabel.superview flashScrollIndicators];
     }
+    [self.guessedWrong flashScrollIndicators];
+    [self.guessedRight flashScrollIndicators];
 }
 
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    CGFloat textWidth = [self.hangmanText sizeWithFont:self.hangmanLabel.font].width;
+    self.hangmanLabel.text = self.hangman.hangman;
+    CGFloat textWidth = [self.hangmanLabel.text sizeWithFont:self.hangmanLabel.font].width;
     self.hangmanLabel.frame = CGRectMake(self.hangmanLabel.frame.origin.x, self.hangmanLabel.frame.origin.y, textWidth+10, self.hangmanLabel.frame.size.height);
     [(UIScrollView *)self.hangmanLabel.superview setContentSize:self.hangmanLabel.bounds.size];
     if (self.hangmanLabel.frame.size.width<=self.view.frame.size.width) {
         [(UIScrollView *)self.hangmanLabel.superview setContentOffset:CGPointMake((self.hangmanLabel.bounds.size.width-self.hangmanLabel.superview.bounds.size.width)/2,0) animated:NO];
     }
     [self.guessField becomeFirstResponder];
-    self.hangmanLabel.text = self.hangmanText;
+    
     self.doneButton.enabled = self.letter!=nil;
     self.letter=self.letter;
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(guessEntered:) name:UITextFieldTextDidChangeNotification object:self.guessField];
@@ -141,6 +136,59 @@
 {
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
+}
+
+#pragma mark - TableViews
+
+- (NSArray *)guessedRightArray {
+    return [[self.hangman.lettersGuessedRight allObjects] sortedArrayUsingComparator:^NSComparisonResult(NSString * obj1, NSString * obj2) {
+        if ([obj1 isEqualToString:obj2]) {
+            return NSOrderedSame;
+        }
+        if ([obj1 characterAtIndex:0]<[obj2 characterAtIndex:0]) {
+            return NSOrderedAscending;
+        }
+        return NSOrderedDescending;
+    }];
+}
+
+- (NSArray *)guessedWrongArray {
+    return [[self.hangman.lettersGuessedWrong allObjects] sortedArrayUsingComparator:^NSComparisonResult(NSString * obj1, NSString * obj2) {
+        if ([obj1 isEqualToString:obj2]) {
+            return NSOrderedSame;
+        }
+        if ([obj1 characterAtIndex:0]<[obj2 characterAtIndex:0]) {
+            return NSOrderedAscending;
+        }
+        return NSOrderedDescending;
+    }];
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"letter"];
+    if (tableView==self.guessedRight) {
+        cell.textLabel.text=[self guessedRightArray][indexPath.row];
+    } else {
+        cell.textLabel.text=[self guessedWrongArray][indexPath.row];
+    }
+    return cell;
+}
+
+- (NSString *)tableView:(UITableView *)tableView titleForDeleteConfirmationButtonForRowAtIndexPath:(NSIndexPath *)indexPath {
+    return @"None";
+}
+
+- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
+    return tableView==self.guessedRight? @"Guessed Right" : @"Guessed Wrong";
+}
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    return tableView==self.guessedRight ? self.hangman.lettersGuessedRight.count:self.hangman.lettersGuessedWrong.count;
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    self.letter = [tableView cellForRowAtIndexPath:indexPath].textLabel.text;
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
 
 @end

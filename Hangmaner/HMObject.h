@@ -12,7 +12,7 @@
 #define WORD_SEPARATOR @" "
 #define DEFAULT_PLACEHOLDER @"-"
 
-@interface HMObject : NSObject
+@interface HMObject : NSObject <NSCopying>
 
 @property (nonatomic, readonly) NSArray *bestLetters;
 @property (nonatomic, readonly) NSArray *possibles;//array of arrays
@@ -23,6 +23,8 @@
 
 - (NSSet *)lettersGuessedWrong;
 - (NSSet *)lettersGuessedRight;
+
+- (double)allPhraseCount;
 
 - (int)percentForLetter:(NSString *)letter;
 

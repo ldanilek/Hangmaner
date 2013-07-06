@@ -1,23 +1,26 @@
 //
-//  HMViewController.m
+//  HMGameViewController.m
 //  Hangmaner
 //
-//  Created by Lee Danilek on 6/15/13.
+//  Created by Lee Danilek on 7/2/13.
 //  Copyright (c) 2013 Ship Shape. All rights reserved.
 //
 
+#import "HMGameViewController.h"
+
+
 #import "HMObject.h"
-#import "HMViewController.h"
+#import "HMGameViewController.h"
 #import "HMGuessViewController.h"
 
-@interface HMViewController () <UITableViewDataSource, UITableViewDelegate, GuessDelegateProtocol, UIScrollViewDelegate>
+@interface HMGameViewController () <UITableViewDataSource, UITableViewDelegate, GuessDelegateProtocol, UIScrollViewDelegate>
 
 @property (strong, nonatomic) HMObject *hangman;
 @property (strong, nonatomic) NSArray *wordsTableViews;
 
 @end
 
-@implementation HMViewController
+@implementation HMGameViewController
 
 - (IBAction)pageControlChanged:(UIPageControl *)sender {
     [self.wordsScrollView scrollRectToVisible:CGRectMake(self.wordsScrollView.frame.size.width*sender.currentPage, 0, self.wordsScrollView.frame.size.width, self.wordsScrollView.frame.size.height) animated:YES];
@@ -57,8 +60,8 @@
     }];
 }
 
-- (void)guesser:(HMGuessViewController *)guess completedWithGuesses:(NSSet *)guesses newHangman:(NSString *)hangmanText {
-    self.hangman = [HMObject hangmanWithConfiguration:hangmanText guessedLetters:[self.hangman.guessedLetters setByAddingObjectsFromSet:guesses]];
+- (void)guesser:(HMGuessViewController *)guess completedWithHangman:(HMObject *)hangman {
+    self.hangman = hangman;
 }
 
 - (void)viewDidAppear:(BOOL)animated {
@@ -83,21 +86,27 @@
     HMObject *oldHangman = _hangman;
     _hangman = hangman;
     self.hangmanLabel.text = hangman.hangman;
-    if (![oldHangman sameWordLengthsAsHangman:hangman]) {
-        [self.wordsTableViews makeObjectsPerformSelector:@selector(removeFromSuperview)];
-        self.wordsTableViews=nil;
-    }
+    
     self.pageControl.numberOfPages = hangman.lettersGuessedWrong.count;
     
     [self.indicator startAnimating];
     [hangman loadWithCompletion:^{
+        if (![oldHangman sameWordLengthsAsHangman:hangman]) {
+            [self.wordsTableViews makeObjectsPerformSelector:@selector(removeFromSuperview)];
+            self.wordsTableViews=nil;
+        }
         for (UITableView *tableView in self.wordsTableViews) {
             [tableView reloadData];
         }
         [self.lettersTable reloadData];
+        for (UITableView *view in self.wordsTableViews) {
+            [view flashScrollIndicators];
+        }
         [self.wordsScrollView flashScrollIndicators];
         [self.lettersTable flashScrollIndicators];
         [self.indicator stopAnimating];
+        
+        self.possibilitiesCountLabel.text=[NSString stringWithFormat:@"%g", [hangman allPhraseCount]];
     }];
 }
 
@@ -119,7 +128,7 @@
         return (self.hangman.bestLetters.count>1?@"Best letters":@"Best letter");
     } else {
         int count = [self.hangman.possibles[[self.wordsTableViews indexOfObject:tableView]] count];
-        return count>1?[NSString stringWithFormat:@"Possible words (%d)", count]:@"Possible word";
+        return count>1?(self.wordsTableViews.count>1?[NSString stringWithFormat:@"Possible words (%d)", count]:@"Possible words"):@"Possible word";
     };
 }
 
@@ -160,9 +169,13 @@
     }
 }
 
+- (NSString *)tableView:(UITableView *)tableView titleForDeleteConfirmationButtonForRowAtIndexPath:(NSIndexPath *)indexPath {
+    return @"None";
+}
+
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
     if ([segue.destinationViewController isKindOfClass:[HMGuessViewController class]]) {
-        [segue.destinationViewController setHangmanText:self.hangmanLabel.text];
+        [(HMGuessViewController *)segue.destinationViewController setHangman:[self.hangman copy]];
         if ([self.lettersTable indexPathForSelectedRow]) {
             [segue.destinationViewController setLetter:[self.hangman bestLetters][[self.lettersTable indexPathForSelectedRow].row]];
             [self.lettersTable deselectRowAtIndexPath:[self.lettersTable indexPathForSelectedRow] animated:YES];
@@ -170,6 +183,22 @@
     }
     if ([segue.destinationViewController respondsToSelector:@selector(setDelegate:)]) {
         [segue.destinationViewController setDelegate:self];
+    }
+}
+
+- (BOOL)tableView:(UITableView *)tableView canEditRowAtIndexPath:(NSIndexPath *)indexPath {
+    return tableView==self.lettersTable;
+}
+
+- (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    if (editingStyle == UITableViewCellEditingStyleDelete) {
+        // Delete the row from the data source
+        NSString *letter = [self.hangman bestLetters][indexPath.row];
+        self.hangman=[HMObject hangmanWithConfiguration:self.hangman.hangman guessedLetters:[self.hangman.guessedLetters setByAddingObject:letter]];
+    }
+    else if (editingStyle == UITableViewCellEditingStyleInsert) {
+        // Create a new instance of the appropriate class, insert it into the array, and add a new row to the table view
     }
 }
 

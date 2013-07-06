@@ -5,10 +5,10 @@
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="3682.6"/>
     </dependencies>
     <scenes>
-        <!--View Controller-->
+        <!--Game View Controller-->
         <scene sceneID="5">
             <objects>
-                <viewController id="2" customClass="HMViewController" sceneMemberID="viewController">
+                <viewController id="2" customClass="HMGameViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="3">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="568"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -50,10 +50,6 @@
                                     <outlet property="delegate" destination="2" id="RE5-3x-5pc"/>
                                 </connections>
                             </tableView>
-                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" hidesWhenStopped="YES" style="gray" id="3OI-9N-hvb">
-                                <rect key="frame" x="151" y="11" width="20" height="20"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                            </activityIndicatorView>
                             <pageControl opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" id="8fY-Ax-VAj">
                                 <rect key="frame" x="0.0" y="33" width="320" height="36"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
@@ -73,15 +69,27 @@
                                     <action selector="pageControlChanged:" destination="2" eventType="valueChanged" id="bYO-Ts-Gk9"/>
                                 </connections>
                             </pageControl>
+                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="HJJ-Ua-Mnt">
+                                <rect key="frame" x="103" y="11" width="114" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" hidesWhenStopped="YES" style="gray" id="3OI-9N-hvb">
+                                <rect key="frame" x="151" y="11" width="20" height="20"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </activityIndicatorView>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     </view>
                     <extendedEdge key="edgesForExtendedLayout"/>
+                    <simulatedStatusBarMetrics key="simulatedStatusBarMetrics"/>
                     <connections>
                         <outlet property="hangmanLabel" destination="exy-NY-Q4X" id="y5p-Nf-DDS"/>
                         <outlet property="indicator" destination="3OI-9N-hvb" id="Mdu-Vx-zZK"/>
                         <outlet property="lettersTable" destination="KZc-VL-878" id="4U6-02-Ot1"/>
                         <outlet property="pageControl" destination="8fY-Ax-VAj" id="XG7-4s-o07"/>
+                        <outlet property="possibilitiesCountLabel" destination="HJJ-Ua-Mnt" id="0ua-NM-NKH"/>
                         <outlet property="wordsPageControl" destination="zmG-Bp-Wi4" id="XjB-6o-csI"/>
                         <outlet property="wordsScrollView" destination="x0H-nD-Oq2" id="o2o-dP-7dE"/>
                     </connections>
@@ -281,11 +289,11 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="iiB-c4-zYP">
-                                <rect key="frame" x="0.0" y="60" width="320" height="80"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <rect key="frame" x="0.0" y="63" width="320" height="50"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
                                 <subviews>
                                     <label opaque="NO" clipsSubviews="YES" contentMode="left" text="word" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="AWT-rx-juf">
-                                        <rect key="frame" x="0.0" y="0.0" width="800" height="80"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="800" height="50"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" heightSizable="YES"/>
                                         <gestureRecognizers/>
                                         <fontDescription key="fontDescription" name="CourierNewPS-BoldMT" family="Courier New" pointSize="48"/>
@@ -297,6 +305,39 @@
                                     </label>
                                 </subviews>
                             </scrollView>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="074-ay-aKz">
+                                <rect key="frame" x="0.0" y="143" width="160" height="210"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                <connections>
+                                    <outlet property="dataSource" destination="EJc-4s-pUb" id="Gtq-9d-5Pd"/>
+                                    <outlet property="delegate" destination="EJc-4s-pUb" id="2gD-up-PxY"/>
+                                </connections>
+                            </tableView>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="fQn-Mc-bok">
+                                <rect key="frame" x="160" y="143" width="160" height="210"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                <connections>
+                                    <outlet property="dataSource" destination="EJc-4s-pUb" id="i6i-mM-Lnl"/>
+                                    <outlet property="delegate" destination="EJc-4s-pUb" id="Dtt-oK-C1M"/>
+                                </connections>
+                            </tableView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="lMG-rI-iST">
+                                <rect key="frame" x="101" y="108" width="118" height="44"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                <state key="normal" title="Enter and Repeat">
+                                    <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="enterAndRepeat:" destination="EJc-4s-pUb" eventType="touchUpInside" id="2l8-aZ-lHP"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     </view>
@@ -305,6 +346,8 @@
                         <outlet property="doneButton" destination="OUq-9K-Zcz" id="BVV-5Z-e6F"/>
                         <outlet property="guessField" destination="9R5-vk-bDI" id="Gkw-ho-q3v"/>
                         <outlet property="guessLabel" destination="03X-9r-aOf" id="6FZ-wc-j5N"/>
+                        <outlet property="guessedRight" destination="074-ay-aKz" id="nWV-Y1-PO8"/>
+                        <outlet property="guessedWrong" destination="fQn-Mc-bok" id="M8T-fw-2GP"/>
                         <outlet property="hangmanLabel" destination="AWT-rx-juf" id="ezN-LV-2Ce"/>
                     </connections>
                 </viewController>
@@ -319,6 +362,56 @@
             <point key="canvasLocation" x="2546" y="1142"/>
         </scene>
     </scenes>
+    <classes>
+        <class className="HMAboutViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/HMAboutViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="back:"/>
+                <relationship kind="outlet" name="textView" candidateClass="UITextView"/>
+            </relationships>
+        </class>
+        <class className="HMGameViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/HMGameViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="pageControlChanged:" candidateClass="UIPageControl"/>
+                <relationship kind="outlet" name="hangmanLabel" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="indicator" candidateClass="UIActivityIndicatorView"/>
+                <relationship kind="outlet" name="lettersTable" candidateClass="UITableView"/>
+                <relationship kind="outlet" name="pageControl" candidateClass="UIPageControl"/>
+                <relationship kind="outlet" name="possibilitiesCountLabel" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="wordsPageControl" candidateClass="UIPageControl"/>
+                <relationship kind="outlet" name="wordsScrollView" candidateClass="UIScrollView"/>
+            </relationships>
+        </class>
+        <class className="HMGuessViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/HMGuessViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="cancel:"/>
+                <relationship kind="action" name="done:"/>
+                <relationship kind="action" name="enterAndRepeat:"/>
+                <relationship kind="action" name="tap:" candidateClass="UITapGestureRecognizer"/>
+                <relationship kind="outlet" name="doneButton" candidateClass="UIBarButtonItem"/>
+                <relationship kind="outlet" name="guessField" candidateClass="UITextField"/>
+                <relationship kind="outlet" name="guessLabel" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="guessedRight" candidateClass="UITableView"/>
+                <relationship kind="outlet" name="guessedWrong" candidateClass="UITableView"/>
+                <relationship kind="outlet" name="hangmanLabel" candidateClass="UILabel"/>
+            </relationships>
+        </class>
+        <class className="HMNewGameViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/HMNewGameViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="back:"/>
+                <relationship kind="action" name="chosenRandom:"/>
+                <relationship kind="action" name="done:"/>
+                <relationship kind="action" name="random:"/>
+                <relationship kind="outlet" name="doneButton" candidateClass="UIBarButtonItem"/>
+                <relationship kind="outlet" name="initialConfigField" candidateClass="UITextField"/>
+                <relationship kind="outlet" name="letterCountField" candidateClass="UITextField"/>
+                <relationship kind="outlet" name="randomButton" candidateClass="UIButton"/>
+            </relationships>
+        </class>
+    </classes>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">
         <simulatedStatusBarMetrics key="statusBar"/>
         <simulatedOrientationMetrics key="orientation"/>

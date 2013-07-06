@@ -9,10 +9,11 @@
 #import <UIKit/UIKit.h>
 
 @class HMGuessViewController;
+#import "HMObject.h"
 
 @protocol GuessDelegateProtocol <NSObject>
 
-- (void)guesser:(HMGuessViewController *)guess completedWithGuesses:(NSSet *)guesses newHangman:(NSString *)hangmanText;
+- (void)guesser:(HMGuessViewController *)guess completedWithHangman:(HMObject *)hangmanText;
 
 @end
 
@@ -23,11 +24,13 @@
 - (IBAction)tap:(UITapGestureRecognizer *)sender;
 @property (weak, nonatomic) IBOutlet UITextField *guessField;
 @property (nonatomic, weak) IBOutlet UILabel *hangmanLabel;
-@property (nonatomic, strong) NSString *hangmanText;
+@property (nonatomic, strong) HMObject *hangman;
 @property (nonatomic, weak) id <GuessDelegateProtocol> delegate;
 @property (nonatomic, weak) IBOutlet UIBarButtonItem *doneButton;
 @property (nonatomic, weak) IBOutlet UILabel *guessLabel;
 @property (nonatomic, strong) NSString *letter;
+@property (nonatomic, weak) IBOutlet UITableView *guessedRight;
+@property (nonatomic, weak) IBOutlet UITableView *guessedWrong;
 
 - (IBAction)enterAndRepeat:(id)sender;
 

@@ -19,6 +19,10 @@
 
 @implementation HMObject
 
+- (id)copyWithZone:(NSZone *)zone {
+    return [HMObject hangmanWithConfiguration:self.hangman guessedLetters:self.guessedLetters];
+}
+
 - (NSArray *)words {
     return [self.hangman componentsSeparatedByString:WORD_SEPARATOR];
 }
@@ -68,7 +72,7 @@
     NSMutableSet *guesses = [NSMutableSet setWithCapacity:config.length];
     for (int i = 0; i<config.length; i++) {
         NSString *letter = [config substringWithRange:NSMakeRange(i, 1)];
-        if (![PLACEHOLDERS containsObject:letter]) {
+        if (![PLACEHOLDERS containsObject:letter] && ![letter isEqualToString:WORD_SEPARATOR]) {
             [guesses addObject:letter];
         }
     }
@@ -340,7 +344,8 @@ static BOOL hangmanCouldBeWord(NSString *hangman, NSString *word, NSSet *already
         wordsOfLength = wordsForLength[@(length)];
     } else {
         NSMutableArray *words = [NSMutableArray array];
-        for (NSString *word in [self.class allWords]) {
+        NSArray *allWords = [self.class allWords];
+        for (NSString *word in allWords) {
             if (word.length==length) {
                 [words addObject:word];
             }
