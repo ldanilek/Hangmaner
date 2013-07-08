@@ -8,14 +8,20 @@
 
 #import "HMNewGameViewController.h"
 
-@interface HMNewGameViewController () <UITextFieldDelegate>
+@interface HMNewGameViewController () <UITextFieldDelegate, UIScrollViewDelegate, UIPickerViewDataSource, UIPickerViewDelegate> {
+    int textChanges;
+}
+@property (weak, nonatomic) IBOutlet UIScrollView *scrollView;
+@property (weak, nonatomic) IBOutlet UISegmentedControl *segmentedControl;
+
+@property (nonatomic, strong) NSOperationQueue *queue;
 
 @end
 
 @implementation HMNewGameViewController
 
 - (IBAction)done:(id)sender {
-    [self textFieldDone:self.letterCountField.text.length?self.letterCountField:self.initialConfigField];
+    [self textFieldDone:self.letterCountField.text.length?self.letterCountField:(self.initialConfigField.text.length?self.initialConfigField:self.customField)];
 }
 
 - (IBAction)back:(id)sender {
@@ -29,6 +35,8 @@
             hangman = [HMObject blankHangmanWithWordLetters:textField.text];
         } else if (textField==self.initialConfigField) {
             hangman = [HMObject hangmanWithConfiguration:textField.text];
+        } else if (textField==self.customField) {
+            hangman = [HMObject blankHangmanWithWords:textField.text];
         }
         [self.delegate newGame:self startedWithHangman:hangman];
     }
@@ -39,41 +47,99 @@
     return textField.text.length;
 }
 
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
-{
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
-    if (self) {
-        // Custom initialization
+- (NSOperationQueue *)queue {
+    if (!_queue) {
+        _queue=[[NSOperationQueue alloc] init];
     }
-    return self;
+    return _queue;
 }
 
 - (void)textChanged:(NSNotification *)notification {
     self.doneButton.enabled = [notification.object text].length!=0;
+    if (notification.object==self.customField) {
+        self.customDifficultyLabel.text=nil;
+        [self.customDifficultyIndicator startAnimating];
+        NSString *phrase = [self.customField.text lowercaseString];
+        textChanges++;
+        [self.queue cancelAllOperations];
+        int changeCount = textChanges;
+        [self.queue addOperationWithBlock:^{
+            NSString *difficulty = [NSString stringWithFormat:@"%d", [HMObject wrongGuessesWhenLogicallySolvingForPhrase:phrase]];
+            if ([difficulty hasPrefix:@"-"]) {
+                difficulty = @"∞";
+            }
+            [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                if (changeCount==textChanges) {
+                    self.customDifficultyLabel.text=difficulty;
+                    [self.customDifficultyIndicator stopAnimating];
+                }
+            }];
+        }];
+    }
 }
 
 - (IBAction)random:(id)sender {
-    [self.delegate newGame:self startedWithHangman:[HMObject blankHangmanWithLetters:[HMObject randomWord].length]];
+    [self.delegate newGame:self startedWithHangman:[HMObject blankHangmanWithWords:[HMObject randomWord]]];
 }
 
 - (IBAction)chosenRandom:(id)sender {
-    [self.delegate newGame:self startedWithHangman:[HMObject blankHangmanWithLetters:[sender currentTitle].length]];
+    [self.delegate newGame:self startedWithHangman:[HMObject blankHangmanWithWords:[sender currentTitle]]];
 }
 
 - (void)viewDidLoad
 {
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(textChanged:) name:UITextFieldTextDidChangeNotification object:self.letterCountField];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(textChanged:) name:UITextFieldTextDidChangeNotification object:self.initialConfigField];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(textChanged:) name:UITextFieldTextDidChangeNotification object:nil];
     [self.letterCountField becomeFirstResponder];
-    [self.randomButton setTitle:[HMObject randomWord] forState:UIControlStateNormal];
+    NSString *randomWord = [HMObject randomWord];
+    [self.randomButton setTitle:randomWord forState:UIControlStateNormal];
+    self.randomDifficultyLabel.text=nil;
+    [self.randomDifficultyIndicator startAnimating];
+    [[[NSOperationQueue alloc] init] addOperationWithBlock:^{
+        NSString *difficulty = [NSString stringWithFormat:@"%d", [HMObject wrongGuessesWhenLogicallySolvingForPhrase:randomWord]];
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            self.randomDifficultyLabel.text=difficulty;
+            [self.randomDifficultyIndicator stopAnimating];
+        }];
+    }];
+    self.customDifficultyLabel.text=nil;
+    self.scrollView.contentSize=CGSizeMake(self.scrollView.frame.size.width*3, self.scrollView.frame.size.height);
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
+}
+
+- (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
+    self.segmentedControl.selectedSegmentIndex=scrollView.contentOffset.x/scrollView.frame.size.width;
 }
 
 - (void)didReceiveMemoryWarning
 {
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
+}
+
+- (IBAction)segmentedControlChanged:(UISegmentedControl *)sender {
+    [self.scrollView scrollRectToVisible:CGRectMake(self.scrollView.frame.size.width*[sender selectedSegmentIndex], 0, self.scrollView.frame.size.width, self.scrollView.frame.size.height) animated:YES];
+    [self.initialConfigField resignFirstResponder];
+    [self.letterCountField resignFirstResponder];
+    [self.customField resignFirstResponder];
+}
+
+#define MAX_WORDS 6
+
+- (NSInteger)pickerView:(UIPickerView *)pickerView numberOfRowsInComponent:(NSInteger)component {
+    return MAX_WORDS;
+}
+
+- (NSString *)pickerView:(UIPickerView *)pickerView titleForRow:(NSInteger)row forComponent:(NSInteger)component {
+    return [NSString stringWithFormat:@"%d", row+1];
+}
+
+- (NSInteger)numberOfComponentsInPickerView:(UIPickerView *)pickerView {
+    return 1;
+}
+
+- (void)pickerView:(UIPickerView *)pickerView didSelectRow:(NSInteger)row inComponent:(NSInteger)component {
+    [self.delegate newGame:self startedWithHangman:[HMObject randomWithWordCount:row+1]];
 }
 
 @end

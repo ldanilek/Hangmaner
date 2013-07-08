@@ -19,8 +19,46 @@
 
 @implementation HMObject
 
+- (BOOL)solved {
+    for (NSRange letterRange=NSMakeRange(0, 1); letterRange.location<self.hangman.length; letterRange.location++) {
+        NSString *chr = [self.hangman substringWithRange:letterRange];
+        if ([PLACEHOLDERS containsObject:chr]) {
+            return NO;
+        }
+    }
+    return YES;
+}
+
+- (NSString *)bestLetter {
+    if (self.bestLetters.count) {
+        return self.bestLetters[0];
+    }
+    return nil;
+}
+
+- (void)clearOutMemory {
+    self.possibleLetters=nil;
+    self.wordsOfLength=nil;
+    self.letterCounts=nil;
+    _possibles=nil;
+    _bestLetters=nil;
+}
+
+- (NSSet *)justGuessedLetters {
+    return [self.guessedLetters filteredSetUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+        return [evaluatedObject length]==1;
+    }]];
+}
+
+- (NSSet *)impossibleWords {
+    return [self.guessedLetters filteredSetUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+        return [evaluatedObject length]>1;
+    }]];
+}
+
 - (id)copyWithZone:(NSZone *)zone {
-    return [HMObject hangmanWithConfiguration:self.hangman guessedLetters:self.guessedLetters];
+    HMObject *object = [HMObject hangmanWithConfiguration:self.hangman guessedLetters:self.guessedLetters knownSolution:self.knownSolution];
+    return object;
 }
 
 - (NSArray *)words {
@@ -68,6 +106,20 @@
     return [self hangmanWithConfiguration:[configs componentsJoinedByString:WORD_SEPARATOR]];
 }
 
++ (id)blankHangmanWithWords:(NSString *)words {
+    NSMutableString *config = [NSMutableString string];
+    NSArray *allwords =[words componentsSeparatedByString:WORD_SEPARATOR];
+    for (NSString *word in allwords) {
+        [config appendString:[NSString stringWithFormat:@"%d", word.length]];
+        if (word!=[allwords lastObject]) {
+            [config appendString:WORD_SEPARATOR];
+        }
+    }
+    HMObject *obj = [self blankHangmanWithWordLetters:config];
+    obj.knownSolution=words;
+    return obj;
+}
+
 + (id)hangmanWithConfiguration:(NSString *)config {
     NSMutableSet *guesses = [NSMutableSet setWithCapacity:config.length];
     for (int i = 0; i<config.length; i++) {
@@ -86,6 +138,25 @@
     return hangman;
 }
 
++ (id)hangmanWithConfiguration:(NSString *)config guessedLetters:(NSSet *)guessedLetters knownSolution:(NSString *)solution {
+    HMObject *hangman = [[self alloc] init];
+    hangman.hangman=config;
+    hangman.guessedLetters=guessedLetters;
+    hangman.knownSolution=solution;
+    return hangman;
+}
+
++ (id)randomWithWordCount:(int)wordCount {
+    NSMutableString *words = [NSMutableString string];
+    for (int n=1; n<=wordCount; n++) {
+        [words appendString:[self randomWord]];
+        if (n!=wordCount) {
+            [words appendString:WORD_SEPARATOR];
+        }
+    }
+    return [self blankHangmanWithWords:words];
+}
+
 + (NSArray *)allWords {
     static NSArray *allWords;
     if (!allWords) {
@@ -100,6 +171,9 @@
 }
 
 static BOOL hangmanCouldBeWord(NSString *hangman, NSString *word, NSSet *alreadyGuessed, NSSet *knownIndices) {
+    if (word.length>1 && [alreadyGuessed containsObject:word]) {
+        return NO;
+    }
     if (hangman.length!=word.length) {
         return NO;
     }
@@ -121,15 +195,7 @@ static BOOL hangmanCouldBeWord(NSString *hangman, NSString *word, NSSet *already
 }
 
 @synthesize possibles=_possibles;
-@synthesize allPossibleWords=_allPossibleWords;
 @synthesize bestLetters=_bestLetters;
-
-- (NSArray *)allPossibleWords {
-    if (!_allPossibleWords) {
-        _allPossibleWords = [self.possibles flattened];
-    }
-    return _allPossibleWords;
-}
 
 - (NSArray *)possibles {
     if (!_possibles) {
@@ -221,11 +287,14 @@ static BOOL hangmanCouldBeWord(NSString *hangman, NSString *word, NSSet *already
     //changes self.possibles into array of arrays, each array with 2 numbers, one the number of possible words and the second the number of possible words containing the letter
     NSMutableArray *codes = [NSMutableArray array];
     for (NSArray *words in self.possibles) {
-        NSUInteger count = words.count;
-        NSUInteger countWithLetter = [words filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
-            return [evaluatedObject rangeOfString:letter].length==1;
-        }]].count;
-        [codes addObject:[@[@(count),@(countWithLetter)] mutableCopy]];
+        if (words.count) {
+            NSUInteger count = words.count;
+            NSUInteger countWithLetter = [words filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+                return [evaluatedObject rangeOfString:letter].length==1;
+            }]].count;
+            [codes addObject:[@[@(count),@(countWithLetter)] mutableCopy]];
+        }
+        
     }
     return [codes copy];
 }
@@ -276,11 +345,12 @@ static BOOL hangmanCouldBeWord(NSString *hangman, NSString *word, NSSet *already
     double count = 0;
     NSArray *codes = [self codesForWordsForLetter:letter];
     for (int i=0; i<codes.count; i++) {
-        double countContainingLetter = [codes[i][1] unsignedIntegerValue];
+        double countContainingLetter = [codes[i][1] doubleValue];
         
         for (int j=0; j<codes.count; j++) {
             if (j!=i) {
-                countContainingLetter *= [codes[j][0] unsignedIntegerValue];
+                double other = [codes[j][0] doubleValue];
+                countContainingLetter *= other;
             }
         }
         count+=countContainingLetter;
@@ -323,7 +393,7 @@ static BOOL hangmanCouldBeWord(NSString *hangman, NSString *word, NSSet *already
 - (double)allPhraseCount {
     double count = 1;
     for (NSArray *words in self.possibles) {
-        count *= words.count;
+        if (words.count) count *= words.count;
     }
     return count;
 }
@@ -393,6 +463,37 @@ static BOOL hangmanCouldBeWord(NSString *hangman, NSString *word, NSSet *already
     _bestLetters=nil;
     self.possibleLetters=nil;
     self.letterCounts=nil;
-}   
+}
+
+- (void)guessLetter:(NSString *)letter {
+    if (self.knownSolution) {
+        NSString *currentHangmanText = [self hangman];
+        for (NSRange letterChecking = NSMakeRange(0, 1); letterChecking.location<self.knownSolution.length; letterChecking.location++) {
+            NSString *letterChecked = [self.knownSolution substringWithRange:letterChecking];
+            if ([letterChecked isEqualToString:letter]) {
+                currentHangmanText = [currentHangmanText stringByReplacingCharactersInRange:letterChecking withString:letter];
+            }
+        }
+        self.hangman=currentHangmanText;
+    }
+    self.guessedLetters=[self.guessedLetters setByAddingObject:letter];
+}
+
++ (NSUInteger)wrongGuessesWhenLogicallySolvingForPhrase:(NSString *)phrase {
+    HMObject *hangman = [HMObject blankHangmanWithWords:phrase];
+    while (![hangman solved]) {
+        NSString *letterGuessed = [hangman bestLetter];
+        if (letterGuessed) {
+            [hangman guessLetter:letterGuessed];
+        } else {
+            return NSUIntegerMax;
+        }
+    }
+    return hangman.lettersGuessedWrong.count;
+}
+
+- (NSString *)description {
+    return [NSString stringWithFormat:@"Hangman: %@\nGuessed Letters: %@",self.hangman,self.guessedLetters];
+}
 
 @end

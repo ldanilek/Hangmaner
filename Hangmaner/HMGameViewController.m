@@ -77,7 +77,7 @@
 - (void)viewDidLoad
 {
     self.pageControl.numberOfPages=0;
-    self.hangman = [HMObject hangmanWithConfiguration:@"--- ---- -- ----"];
+    self.hangman = [HMObject blankHangmanWithWords:@"deep thought"];
     [super viewDidLoad];
 	// Do any additional setup after loading the view, typically from a nib.
 }
@@ -89,6 +89,7 @@
     
     self.pageControl.numberOfPages = hangman.lettersGuessedWrong.count;
     
+    self.possibilitiesCountLabel.text=nil;
     [self.indicator startAnimating];
     [hangman loadWithCompletion:^{
         if (![oldHangman sameWordLengthsAsHangman:hangman]) {
@@ -113,6 +114,7 @@
 - (void)didReceiveMemoryWarning
 {
     [super didReceiveMemoryWarning];
+    [self.hangman clearOutMemory];
     // Dispose of any resources that can be recreated.
 }
 
@@ -156,7 +158,12 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (tableView==self.lettersTable) {
-        [self performSegueWithIdentifier:@"guess" sender:nil];
+        if (self.hangman.knownSolution) {
+            [self.hangman guessLetter:[self.hangman bestLetters][indexPath.row]];
+            self.hangman=self.hangman;
+        } else {
+            [self performSegueWithIdentifier:@"guess" sender:nil];
+        }
     } else {
         [tableView deselectRowAtIndexPath:[tableView indexPathForSelectedRow] animated:YES];
         NSString *word = self.hangman.possibles[[self.wordsTableViews indexOfObject:tableView]][indexPath.row];
@@ -187,15 +194,21 @@
 }
 
 - (BOOL)tableView:(UITableView *)tableView canEditRowAtIndexPath:(NSIndexPath *)indexPath {
-    return tableView==self.lettersTable;
+    return !self.hangman.knownSolution && (tableView==self.lettersTable || tableView==[self.wordsTableViews lastObject]);
 }
 
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath
 {
     if (editingStyle == UITableViewCellEditingStyleDelete) {
         // Delete the row from the data source
-        NSString *letter = [self.hangman bestLetters][indexPath.row];
-        self.hangman=[HMObject hangmanWithConfiguration:self.hangman.hangman guessedLetters:[self.hangman.guessedLetters setByAddingObject:letter]];
+        if (tableView==self.lettersTable) {
+            NSString *letter = [self.hangman bestLetters][indexPath.row];
+            self.hangman=[HMObject hangmanWithConfiguration:self.hangman.hangman guessedLetters:[self.hangman.guessedLetters setByAddingObject:letter] knownSolution:self.hangman.knownSolution];
+        } else {
+            [self.hangman guessLetter:[tableView cellForRowAtIndexPath:indexPath].textLabel.text];
+            self.hangman=self.hangman;
+        }
+        
     }
     else if (editingStyle == UITableViewCellEditingStyleInsert) {
         // Create a new instance of the appropriate class, insert it into the array, and add a new row to the table view

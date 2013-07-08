@@ -30,11 +30,11 @@
                                     </barButtonItem>
                                 </items>
                             </toolbar>
-                            <label opaque="NO" clipsSubviews="YES" contentMode="left" text="w-rd" textAlignment="center" lineBreakMode="clip" baselineAdjustment="alignBaselines" minimumScaleFactor="0.050000000000000003" adjustsLetterSpacingToFitWidth="YES" id="exy-NY-Q4X">
-                                <rect key="frame" x="0.0" y="55" width="320" height="35"/>
+                            <label opaque="NO" clipsSubviews="YES" contentMode="left" text="w-rd" textAlignment="center" lineBreakMode="clip" baselineAdjustment="alignBaselines" minimumScaleFactor="0.050000000000000003" id="exy-NY-Q4X">
+                                <rect key="frame" x="0.0" y="60" width="320" height="63"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <gestureRecognizers/>
-                                <fontDescription key="fontDescription" name="CourierNewPS-BoldMT" family="Courier New" pointSize="34"/>
+                                <fontDescription key="fontDescription" name="CourierNewPS-BoldMT" family="Courier New" pointSize="43"/>
                                 <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                 <nil key="highlightedColor"/>
                                 <connections>
@@ -42,7 +42,7 @@
                                 </connections>
                             </label>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="KZc-VL-878">
-                                <rect key="frame" x="0.0" y="91" width="110" height="477"/>
+                                <rect key="frame" x="0.0" y="131" width="110" height="437"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                 <connections>
@@ -57,7 +57,7 @@
                                 <color key="currentPageIndicatorTintColor" red="1" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
                             </pageControl>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="x0H-nD-Oq2">
-                                <rect key="frame" x="125" y="91" width="195" height="477"/>
+                                <rect key="frame" x="125" y="131" width="195" height="437"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" heightSizable="YES"/>
                             </scrollView>
                             <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" hidesForSinglePage="YES" numberOfPages="3" id="zmG-Bp-Wi4">
@@ -129,75 +129,159 @@
                                     </navigationItem>
                                 </items>
                             </navigationBar>
-                            <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="#" minimumFontSize="17" id="9bm-3N-s3x">
-                                <rect key="frame" x="177" y="98" width="123" height="30"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits" keyboardType="numbersAndPunctuation" returnKeyType="go" enablesReturnKeyAutomatically="YES"/>
-                                <connections>
-                                    <outlet property="delegate" destination="6Wa-jL-v1j" id="aEJ-Qg-S1W"/>
-                                </connections>
-                            </textField>
-                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="How many letters:" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="bOd-40-Lu7">
-                                <rect key="frame" x="20" y="102" width="147" height="21"/>
+                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Who Thinks of Hangman Word?" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="uAy-xV-RWm">
+                                <rect key="frame" x="43" y="49" width="235" height="21"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="Initial configuration:" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="dp6-sB-SWF">
-                                <rect key="frame" x="0.0" y="140" width="167" height="21"/>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" id="m95-YM-DMU">
+                                <rect key="frame" x="20" y="78" width="280" height="29"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="Input One" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="np2-NO-DZt">
-                                <rect key="frame" x="125" y="56" width="75" height="21"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="h-ngm-n" minimumFontSize="17" id="GvZ-1M-sdf">
-                                <rect key="frame" x="177" y="136" width="123" height="30"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits" keyboardType="alphabet" returnKeyType="go" enablesReturnKeyAutomatically="YES"/>
+                                <segments>
+                                    <segment title="Opponent"/>
+                                    <segment title="Me"/>
+                                    <segment title="Computer"/>
+                                </segments>
                                 <connections>
-                                    <outlet property="delegate" destination="6Wa-jL-v1j" id="vc9-eZ-M2m"/>
+                                    <action selector="segmentedControlChanged:" destination="6Wa-jL-v1j" eventType="valueChanged" id="1ug-CP-y4A"/>
                                 </connections>
-                            </textField>
-                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Random:" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="y0H-Hw-oXr">
-                                <rect key="frame" x="20" y="183" width="77" height="21"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="bMN-Hp-QeN">
-                                <rect key="frame" x="98" y="172" width="202" height="44"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
-                                <state key="normal" title="Button">
-                                    <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
-                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
-                                </state>
-                                <state key="highlighted">
-                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                                </state>
+                            </segmentedControl>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" pagingEnabled="YES" showsVerticalScrollIndicator="NO" keyboardDismissMode="onDrag" id="co3-7T-Zlf">
+                                <rect key="frame" x="0.0" y="114" width="320" height="153"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
+                                <subviews>
+                                    <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="#" minimumFontSize="17" id="9bm-3N-s3x">
+                                        <rect key="frame" x="163" y="20" width="147" height="30"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits" keyboardType="numbersAndPunctuation" returnKeyType="go" enablesReturnKeyAutomatically="YES"/>
+                                        <connections>
+                                            <outlet property="delegate" destination="6Wa-jL-v1j" id="aEJ-Qg-S1W"/>
+                                        </connections>
+                                    </textField>
+                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="How many letters:" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="bOd-40-Lu7">
+                                        <rect key="frame" x="10" y="24" width="145" height="21"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="Initial configuration:" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="dp6-sB-SWF">
+                                        <rect key="frame" x="10" y="62" width="145" height="21"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="h-ngm-n" minimumFontSize="17" id="GvZ-1M-sdf">
+                                        <rect key="frame" x="163" y="58" width="147" height="30"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits" keyboardType="alphabet" returnKeyType="go" enablesReturnKeyAutomatically="YES"/>
+                                        <connections>
+                                            <outlet property="delegate" destination="6Wa-jL-v1j" id="vc9-eZ-M2m"/>
+                                        </connections>
+                                    </textField>
+                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Random:" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="y0H-Hw-oXr">
+                                        <rect key="frame" x="320" y="62" width="80" height="21"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="bMN-Hp-QeN">
+                                        <rect key="frame" x="405" y="51" width="160" height="44"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                        <state key="normal" title="Button">
+                                            <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                        </state>
+                                        <state key="highlighted">
+                                            <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                        </state>
+                                        <connections>
+                                            <action selector="chosenRandom:" destination="6Wa-jL-v1j" eventType="touchUpInside" id="Jdg-9P-M1W"/>
+                                        </connections>
+                                    </button>
+                                    <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="hangman" minimumFontSize="17" id="rIO-wO-TiC">
+                                        <rect key="frame" x="405" y="15" width="160" height="30"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits" returnKeyType="go"/>
+                                        <connections>
+                                            <outlet property="delegate" destination="6Wa-jL-v1j" id="HFk-1G-YJj"/>
+                                        </connections>
+                                    </textField>
+                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Custom:" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="z1z-Tp-Rat">
+                                        <rect key="frame" x="320" y="20" width="80" height="21"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Difficulty" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="fz5-IX-sJG">
+                                        <rect key="frame" x="577" y="0.0" width="69" height="21"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="aF7-Q3-F9H">
+                                        <rect key="frame" x="601" y="62" width="31" height="21"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="vQe-wF-eCq">
+                                        <rect key="frame" x="601" y="20" width="31" height="21"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="gray" id="IfD-DT-GMK">
+                                        <rect key="frame" x="606" y="63" width="20" height="20"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    </activityIndicatorView>
+                                    <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="gray" id="tY5-yz-bF8">
+                                        <rect key="frame" x="606" y="20" width="20" height="20"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    </activityIndicatorView>
+                                    <pickerView contentMode="scaleToFill" id="ksd-SU-Pup">
+                                        <rect key="frame" x="800" y="-34" width="156" height="216"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
+                                        <connections>
+                                            <outlet property="dataSource" destination="6Wa-jL-v1j" id="1zJ-vz-2Ef"/>
+                                            <outlet property="delegate" destination="6Wa-jL-v1j" id="E9n-An-xYi"/>
+                                        </connections>
+                                    </pickerView>
+                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="How many words?" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="OfK-vp-sa3">
+                                        <rect key="frame" x="650" y="10" width="138" height="21"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
                                 <connections>
-                                    <action selector="chosenRandom:" destination="6Wa-jL-v1j" eventType="touchUpInside" id="Jdg-9P-M1W"/>
+                                    <outlet property="delegate" destination="6Wa-jL-v1j" id="NoH-FP-qW3"/>
                                 </connections>
-                            </button>
+                            </scrollView>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     </view>
                     <extendedEdge key="edgesForExtendedLayout"/>
                     <connections>
+                        <outlet property="customDifficultyIndicator" destination="tY5-yz-bF8" id="zmk-Wh-v8I"/>
+                        <outlet property="customDifficultyLabel" destination="vQe-wF-eCq" id="aQq-3u-HtV"/>
+                        <outlet property="customField" destination="rIO-wO-TiC" id="2VP-zi-FPh"/>
                         <outlet property="doneButton" destination="2hg-qW-h0Y" id="z2f-sW-2bR"/>
                         <outlet property="initialConfigField" destination="GvZ-1M-sdf" id="pzU-P2-rKq"/>
                         <outlet property="letterCountField" destination="9bm-3N-s3x" id="vbH-0u-jrk"/>
+                        <outlet property="pickerView" destination="ksd-SU-Pup" id="CSi-Xq-agv"/>
                         <outlet property="randomButton" destination="bMN-Hp-QeN" id="Tx8-68-JiU"/>
+                        <outlet property="randomDifficultyIndicator" destination="IfD-DT-GMK" id="ayC-vT-klw"/>
+                        <outlet property="randomDifficultyLabel" destination="aF7-Q3-F9H" id="Bk6-Kw-6fF"/>
+                        <outlet property="scrollView" destination="co3-7T-Zlf" id="6nD-p6-rEN"/>
+                        <outlet property="segmentedControl" destination="m95-YM-DMU" id="QaH-w5-KQM"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="lhP-CK-YVY" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -264,7 +348,7 @@
                                                 <action selector="cancel:" destination="EJc-4s-pUb" id="Icz-lM-bKI"/>
                                             </connections>
                                         </barButtonItem>
-                                        <barButtonItem key="rightBarButtonItem" enabled="NO" systemItem="done" id="OUq-9K-Zcz">
+                                        <barButtonItem key="rightBarButtonItem" systemItem="done" id="OUq-9K-Zcz">
                                             <connections>
                                                 <action selector="done:" destination="EJc-4s-pUb" id="EJE-y2-uHo"/>
                                             </connections>
@@ -289,12 +373,12 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="iiB-c4-zYP">
-                                <rect key="frame" x="0.0" y="63" width="320" height="50"/>
+                                <rect key="frame" x="0.0" y="45" width="320" height="73"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
                                 <subviews>
                                     <label opaque="NO" clipsSubviews="YES" contentMode="left" text="word" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="AWT-rx-juf">
-                                        <rect key="frame" x="0.0" y="0.0" width="800" height="50"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" heightSizable="YES"/>
+                                        <rect key="frame" x="0.0" y="22" width="800" height="50"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
                                         <gestureRecognizers/>
                                         <fontDescription key="fontDescription" name="CourierNewPS-BoldMT" family="Courier New" pointSize="48"/>
                                         <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
@@ -306,7 +390,7 @@
                                 </subviews>
                             </scrollView>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="074-ay-aKz">
-                                <rect key="frame" x="0.0" y="143" width="160" height="210"/>
+                                <rect key="frame" x="-6" y="143" width="99" height="210"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                 <connections>
@@ -314,8 +398,17 @@
                                     <outlet property="delegate" destination="EJc-4s-pUb" id="2gD-up-PxY"/>
                                 </connections>
                             </tableView>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="pMf-tA-cDo">
+                                <rect key="frame" x="247" y="143" width="73" height="210"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                <connections>
+                                    <outlet property="dataSource" destination="EJc-4s-pUb" id="RZK-Mf-Zrf"/>
+                                    <outlet property="delegate" destination="EJc-4s-pUb" id="Zvy-ro-pzt"/>
+                                </connections>
+                            </tableView>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="fQn-Mc-bok">
-                                <rect key="frame" x="160" y="143" width="160" height="210"/>
+                                <rect key="frame" x="95" y="143" width="158" height="210"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                 <connections>
@@ -344,11 +437,13 @@
                     <extendedEdge key="edgesForExtendedLayout"/>
                     <connections>
                         <outlet property="doneButton" destination="OUq-9K-Zcz" id="BVV-5Z-e6F"/>
+                        <outlet property="enterRepeat" destination="lMG-rI-iST" id="ifP-Lb-Liu"/>
                         <outlet property="guessField" destination="9R5-vk-bDI" id="Gkw-ho-q3v"/>
                         <outlet property="guessLabel" destination="03X-9r-aOf" id="6FZ-wc-j5N"/>
                         <outlet property="guessedRight" destination="074-ay-aKz" id="nWV-Y1-PO8"/>
                         <outlet property="guessedWrong" destination="fQn-Mc-bok" id="M8T-fw-2GP"/>
                         <outlet property="hangmanLabel" destination="AWT-rx-juf" id="ezN-LV-2Ce"/>
+                        <outlet property="notGuessed" destination="pMf-tA-cDo" id="jOc-7N-dOB"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="RxJ-Ao-XIb" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -373,7 +468,7 @@
         <class className="HMGameViewController" superclassName="UIViewController">
             <source key="sourceIdentifier" type="project" relativePath="./Classes/HMGameViewController.h"/>
             <relationships>
-                <relationship kind="action" name="pageControlChanged:" candidateClass="UIPageControl"/>
+                <relationship kind="action" name="pageControlChanged:"/>
                 <relationship kind="outlet" name="hangmanLabel" candidateClass="UILabel"/>
                 <relationship kind="outlet" name="indicator" candidateClass="UIActivityIndicatorView"/>
                 <relationship kind="outlet" name="lettersTable" candidateClass="UITableView"/>
@@ -391,11 +486,13 @@
                 <relationship kind="action" name="enterAndRepeat:"/>
                 <relationship kind="action" name="tap:" candidateClass="UITapGestureRecognizer"/>
                 <relationship kind="outlet" name="doneButton" candidateClass="UIBarButtonItem"/>
+                <relationship kind="outlet" name="enterRepeat" candidateClass="UIButton"/>
                 <relationship kind="outlet" name="guessField" candidateClass="UITextField"/>
                 <relationship kind="outlet" name="guessLabel" candidateClass="UILabel"/>
                 <relationship kind="outlet" name="guessedRight" candidateClass="UITableView"/>
                 <relationship kind="outlet" name="guessedWrong" candidateClass="UITableView"/>
                 <relationship kind="outlet" name="hangmanLabel" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="notGuessed" candidateClass="UITableView"/>
             </relationships>
         </class>
         <class className="HMNewGameViewController" superclassName="UIViewController">
@@ -405,10 +502,19 @@
                 <relationship kind="action" name="chosenRandom:"/>
                 <relationship kind="action" name="done:"/>
                 <relationship kind="action" name="random:"/>
+                <relationship kind="action" name="segmentedControlChanged:" candidateClass="UISegmentedControl"/>
+                <relationship kind="outlet" name="customDifficultyIndicator" candidateClass="UIActivityIndicatorView"/>
+                <relationship kind="outlet" name="customDifficultyLabel" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="customField" candidateClass="UITextField"/>
                 <relationship kind="outlet" name="doneButton" candidateClass="UIBarButtonItem"/>
                 <relationship kind="outlet" name="initialConfigField" candidateClass="UITextField"/>
                 <relationship kind="outlet" name="letterCountField" candidateClass="UITextField"/>
+                <relationship kind="outlet" name="pickerView" candidateClass="UIPickerView"/>
                 <relationship kind="outlet" name="randomButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="randomDifficultyIndicator" candidateClass="UIActivityIndicatorView"/>
+                <relationship kind="outlet" name="randomDifficultyLabel" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="scrollView" candidateClass="UIScrollView"/>
+                <relationship kind="outlet" name="segmentedControl" candidateClass="UISegmentedControl"/>
             </relationships>
         </class>
     </classes>

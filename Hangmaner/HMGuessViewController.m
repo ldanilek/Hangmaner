@@ -11,6 +11,9 @@
 #import "HMObject.h"
 
 @interface HMGuessViewController () <UITextFieldDelegate, UITableViewDataSource, UITableViewDelegate>
+@property (weak, nonatomic) IBOutlet UIButton *enterRepeat;
+@property (nonatomic) int difficulty;
+@property (nonatomic) BOOL difficultyCalculated;
 
 @end
 
@@ -21,13 +24,25 @@
         self.hangman.guessedLetters = [self.hangman.guessedLetters setByAddingObject:self.letter];
         self.hangman.hangman=self.hangmanLabel.text;
         self.letter=nil;
-        [self.guessedRight reloadData];
-        [self.guessedWrong reloadData];
+        [self reloadFromHangman];
+    }
+}
+
+- (void)reloadFromHangman {
+    [self.guessedRight reloadData];
+    [self.guessedWrong reloadData];
+    [self.notGuessed reloadData];
+    [self.guessedRight flashScrollIndicators];
+    [self.guessedWrong flashScrollIndicators];
+    [self.notGuessed flashScrollIndicators];
+    self.hangmanLabel.text=self.hangman.hangman;
+    if ([self.hangman solved]) {
+        [self done:nil];
     }
 }
 
 - (IBAction)tap:(UITapGestureRecognizer *)sender {
-    if (self.letter) {
+    if (self.letter && !self.hangman.knownSolution) {
         CGPoint point = [sender locationInView:sender.view];
         CGFloat x = point.x;
         CGFloat widthOfALetter = [@"-" sizeWithFont:[(UILabel *)sender.view font]].width;
@@ -53,19 +68,26 @@
         self.hangmanLabel.text = [self.hangmanLabel.text stringByReplacingOccurrencesOfString:_letter withString:DEFAULT_PLACEHOLDER];
     }
     _letter=letter;
-    self.doneButton.enabled = letter!=nil;
-    if (letter) self.guessLabel.text=[NSString stringWithFormat:@"Where are the %@'s?", letter];
-    else self.guessLabel.text=nil;
+    if (letter) {
+        if (self.hangman.knownSolution) {
+            [self.hangman guessLetter:letter];
+            [self reloadFromHangman];
+        } else {
+            self.guessLabel.text=[NSString stringWithFormat:@"Where are the %@'s?", letter];
+        }
+    } else {
+        self.guessLabel.text=nil;
+    }
 }
 
 - (IBAction)done:(id)sender {
     if (self.letter.length) {
         self.hangman.guessedLetters=[self.hangman.guessedLetters setByAddingObject:self.letter];
-        self.hangman.hangman=self.hangmanLabel.text;
-        [self.presentingViewController dismissViewControllerAnimated:YES completion:^{
-            [self.delegate guesser:self completedWithHangman:self.hangman];
-        }];
     }
+    self.hangman.hangman=self.hangmanLabel.text;
+    [self.presentingViewController dismissViewControllerAnimated:YES completion:^{
+        [self.delegate guesser:self completedWithHangman:self.hangman];
+    }];
 }
 
 - (IBAction)cancel:(id)sender {
@@ -98,6 +120,7 @@
     }
     [self.guessedWrong flashScrollIndicators];
     [self.guessedRight flashScrollIndicators];
+    [self.notGuessed flashScrollIndicators];
 }
 
 - (void)viewDidLoad
@@ -112,9 +135,24 @@
     }
     [self.guessField becomeFirstResponder];
     
-    self.doneButton.enabled = self.letter!=nil;
     self.letter=self.letter;
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(guessEntered:) name:UITextFieldTextDidChangeNotification object:self.guessField];
+    if (self.hangman.knownSolution) {
+        self.enterRepeat.hidden=YES;
+        CGFloat yMoved = self.hangmanLabel.superview.frame.origin.y+self.hangmanLabel.superview.frame.size.height;
+        CGFloat heightMoved = self.guessedRight.frame.size.height+(self.guessedRight.frame.origin.y-yMoved);
+        self.guessedRight.frame=CGRectMake(self.guessedRight.frame.origin.x, yMoved, self.guessedRight.frame.size.width, heightMoved);
+        self.guessedWrong.frame=CGRectMake(self.guessedWrong.frame.origin.x, yMoved, self.guessedWrong.frame.size.width, heightMoved);
+        self.notGuessed.frame=CGRectMake(self.notGuessed.frame.origin.x, yMoved, self.notGuessed.frame.size.width, heightMoved);
+        //calculate difficulty
+        [[[NSOperationQueue alloc] init] addOperationWithBlock:^{
+            self.difficulty = [HMObject wrongGuessesWhenLogicallySolvingForPhrase:self.hangman.knownSolution];
+            self.difficultyCalculated=YES;
+            [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                [self.guessedWrong reloadData];
+            }];
+        }];
+    }
 	// Do any additional setup after loading the view.
 }
 
@@ -135,6 +173,7 @@
 - (void)didReceiveMemoryWarning
 {
     [super didReceiveMemoryWarning];
+    [self.hangman clearOutMemory];
     // Dispose of any resources that can be recreated.
 }
 
@@ -168,8 +207,10 @@
     UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"letter"];
     if (tableView==self.guessedRight) {
         cell.textLabel.text=[self guessedRightArray][indexPath.row];
-    } else {
+    } else if (tableView==self.guessedWrong) {
         cell.textLabel.text=[self guessedWrongArray][indexPath.row];
+    } else if (tableView==self.notGuessed) {
+        cell.textLabel.text=[self.hangman possibleLetters][indexPath.row];
     }
     return cell;
 }
@@ -179,11 +220,18 @@
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
-    return tableView==self.guessedRight? @"Guessed Right" : @"Guessed Wrong";
+    if (tableView==self.notGuessed) {
+        return @"Other";
+    }
+    NSString *difficulty = [NSString stringWithFormat:@"%d", self.difficulty];
+    if ([difficulty hasPrefix:@"-"]) {
+        difficulty = @"∞";
+    }
+    return tableView==self.guessedRight? [@"Right" stringByAppendingFormat:@": %d", self.guessedRightArray.count] : (self.difficultyCalculated?[@"Wrong" stringByAppendingFormat:@": %d (par %@)", self.guessedWrongArray.count, difficulty]:[@"Wrong" stringByAppendingFormat:@": %d", self.guessedWrongArray.count]);
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return tableView==self.guessedRight ? self.hangman.lettersGuessedRight.count:self.hangman.lettersGuessedWrong.count;
+    return tableView==self.guessedRight ? self.hangman.lettersGuessedRight.count:(tableView==self.guessedWrong?self.hangman.lettersGuessedWrong.count:self.hangman.possibleLetters.count);
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {

@@ -7,8 +7,18 @@
 //
 
 #import "HangmanerTests.h"
+#import "HMObject.h"
 
 @implementation HangmanerTests
+
+- (void)testWordLettersGuessedWrong {
+    int wrong = [HMObject wrongGuessesWhenLogicallySolvingForPhrase:@"super"];
+    STAssertEquals(wrong, 4, @"four wrong guesses");
+    wrong=[HMObject wrongGuessesWhenLogicallySolvingForPhrase:@"back to the future"];
+    STAssertEquals(wrong, 5, @"5");
+    wrong = [HMObject wrongGuessesWhenLogicallySolvingForPhrase:@"zill"];
+    STAssertEquals(wrong, 19, @"don't panic");
+}
 
 - (void)setUp
 {
@@ -22,11 +32,6 @@
     // Tear-down code here.
     
     [super tearDown];
-}
-
-- (void)testExample
-{
-    STFail(@"Unit tests are not implemented yet in HangmanerTests");
 }
 
 @end

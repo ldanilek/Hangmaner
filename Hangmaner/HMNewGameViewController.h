@@ -21,6 +21,7 @@
 
 @property (nonatomic, weak) IBOutlet UITextField *letterCountField;
 @property (nonatomic, weak) IBOutlet UITextField *initialConfigField;
+@property (nonatomic, weak) IBOutlet UITextField *customField;
 
 @property (nonatomic, weak) IBOutlet UIBarButtonItem *doneButton;
 -(IBAction)done:(id)sender;
@@ -28,9 +29,16 @@
 - (IBAction)back:(id)sender;
 
 @property (weak) id <NewGameDelegate> delegate;
+@property (weak, nonatomic) IBOutlet UIPickerView *pickerView;
 
 @property (weak, nonatomic) IBOutlet UIButton *randomButton;
 - (IBAction)chosenRandom:(id)sender;
 - (IBAction)random:(id)sender;
+
+@property (weak, nonatomic) IBOutlet UIActivityIndicatorView *randomDifficultyIndicator;
+@property (weak, nonatomic) IBOutlet UIActivityIndicatorView *customDifficultyIndicator;
+@property (weak, nonatomic) IBOutlet UILabel *randomDifficultyLabel;
+@property (weak, nonatomic) IBOutlet UILabel *customDifficultyLabel;
+- (IBAction)segmentedControlChanged:(id)sender;
 
 @end

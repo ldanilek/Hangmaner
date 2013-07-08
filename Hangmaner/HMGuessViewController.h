@@ -31,6 +31,7 @@
 @property (nonatomic, strong) NSString *letter;
 @property (nonatomic, weak) IBOutlet UITableView *guessedRight;
 @property (nonatomic, weak) IBOutlet UITableView *guessedWrong;
+@property (nonatomic, weak) IBOutlet UITableView *notGuessed;
 
 - (IBAction)enterAndRepeat:(id)sender;
 
