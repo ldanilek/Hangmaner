@@ -90,7 +90,7 @@
 {
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(textChanged:) name:UITextFieldTextDidChangeNotification object:nil];
     [self.letterCountField becomeFirstResponder];
-    NSString *randomWord = [HMObject randomWord];
+    NSString *randomWord =[HMObject randomWord];
     [self.randomButton setTitle:randomWord forState:UIControlStateNormal];
     self.randomDifficultyLabel.text=nil;
     [self.randomDifficultyIndicator startAnimating];

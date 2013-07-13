@@ -8,10 +8,16 @@
 
 #import <UIKit/UIKit.h>
 
+typedef enum {
+    AboutGeneral,
+}HMAboutType;
+
 @interface HMAboutViewController : UIViewController
 
 - (IBAction)back:(id)sender;
 
 @property (weak, nonatomic) IBOutlet UITextView *textView;
+
+@property (nonatomic) HMAboutType type;
 
 @end

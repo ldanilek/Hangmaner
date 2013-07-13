@@ -8,11 +8,12 @@
 
 #import <UIKit/UIKit.h>
 #import "HMNewGameViewController.h"
+#import "HMKeyboardView.h"
 
-@interface HMGameViewController : UIViewController <NewGameDelegate>
+@interface HMGameViewController : UIViewController <NewGameDelegate, HMKeyboardDataSource, HMKeyboardDelegate>
 
-@property (nonatomic, weak) IBOutlet UITableView *lettersTable;
 @property (nonatomic, weak) IBOutlet UIScrollView *wordsScrollView;
+@property (nonatomic, weak) IBOutlet HMKeyboardView *keyboardView;
 
 @property (nonatomic, weak) IBOutlet UILabel *hangmanLabel;
 @property (nonatomic, weak) IBOutlet UIActivityIndicatorView *indicator;

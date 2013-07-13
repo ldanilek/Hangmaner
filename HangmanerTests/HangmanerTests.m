@@ -20,6 +20,17 @@
     STAssertEquals(wrong, 19, @"don't panic");
 }
 
+- (void)testLongestWord {
+    NSString *longest;
+    for (NSString *word in [HMObject allWords]) {
+        if (word.length>longest.length) {
+            longest=word;
+        }
+    }
+    NSLog(@"longest word is %@, %d", longest, longest.length);
+    NSLog(nil);
+}
+
 - (void)setUp
 {
     [super setUp];

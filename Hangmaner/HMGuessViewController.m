@@ -227,7 +227,7 @@
     if ([difficulty hasPrefix:@"-"]) {
         difficulty = @"∞";
     }
-    return tableView==self.guessedRight? [@"Right" stringByAppendingFormat:@": %d", self.guessedRightArray.count] : (self.difficultyCalculated?[@"Wrong" stringByAppendingFormat:@": %d (par %@)", self.guessedWrongArray.count, difficulty]:[@"Wrong" stringByAppendingFormat:@": %d", self.guessedWrongArray.count]);
+    return tableView==self.guessedRight? /*[*/@"Right"/* stringByAppendingFormat:@": %d", self.guessedRightArray.count] */: (self.difficultyCalculated?[@"Wrong" stringByAppendingFormat:@": %d (par %@)", self.guessedWrongArray.count, difficulty]:[@"Wrong" stringByAppendingFormat:@": %d", self.guessedWrongArray.count]);
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {

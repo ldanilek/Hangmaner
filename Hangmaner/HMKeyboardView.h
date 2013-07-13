@@ -1,0 +1,35 @@
+//
+//  HMKeyboardView.h
+//  Hangmaner
+//
+//  Created by Lee Danilek on 7/12/13.
+//  Copyright (c) 2013 Ship Shape. All rights reserved.
+//
+
+#import <UIKit/UIKit.h>
+
+@protocol HMKeyboardDataSource <NSObject>
+
+- (NSString *)bestLetter;
+- (int)percentageForLetter:(NSString *)letter;
+- (BOOL)letterWasGuessedRight:(NSString *)letter;
+- (BOOL)letterWasGuessedWrong:(NSString *)letter;
+
+- (int)rowCount;
+- (NSArray *)lettersForRow:(int)row;
+- (int)maxColumnCount;
+
+@end
+
+@protocol HMKeyboardDelegate <NSObject>
+
+- (void)keyPressed:(NSString *)key;
+
+@end
+
+@interface HMKeyboardView : UIView
+
+@property (nonatomic, weak) IBOutlet id <HMKeyboardDataSource> dataSource;
+@property (nonatomic, weak) IBOutlet id <HMKeyboardDelegate> delegate;
+
+@end

@@ -29,9 +29,16 @@
     return self;
 }
 
+- (NSString *)text {
+    if (self.type==AboutGeneral) {
+        return @"Hangmaner is the best app to use when you want to cheat at hangman.\nSimply enter the current state of your hangman game and Hangmaner will tell you all possible solutions. It then statistically calculates your best possible guesses.\nTell Hangmaner which letters you are guessing as you play your hangman game. Then tap on the placeholders (-) where the letter should be, and tap Done. Hangmaner will update its calculations and advice accordingly.";
+    }
+    return nil;
+}
+
 - (void)viewDidLoad
 {
-    self.textView.text = [self.textView.text stringByReplacingOccurrencesOfString:@"\\n" withString:@"\n"];
+    self.textView.text = [self text];
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
 }
