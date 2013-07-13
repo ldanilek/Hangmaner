@@ -7,10 +7,11 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "HMSettings.h"
 
 @protocol HMKeyboardDataSource <NSObject>
 
-- (NSString *)bestLetter;
+- (BOOL)letterIsBest:(NSString *)letter;
 - (int)percentageForLetter:(NSString *)letter;
 - (BOOL)letterWasGuessedRight:(NSString *)letter;
 - (BOOL)letterWasGuessedWrong:(NSString *)letter;
@@ -31,5 +32,9 @@
 
 @property (nonatomic, weak) IBOutlet id <HMKeyboardDataSource> dataSource;
 @property (nonatomic, weak) IBOutlet id <HMKeyboardDelegate> delegate;
+
+- (void)reloadData;
+
+@property (nonatomic) HMKeyboardLayout layout;
 
 @end

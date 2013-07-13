@@ -26,11 +26,14 @@
 		9B315697176CCFAB00FA60B6 /* HangmanerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B315696176CCFAB00FA60B6 /* HangmanerTests.m */; };
 		9B3156A2176CD4F100FA60B6 /* HMObject.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3156A1176CD4F100FA60B6 /* HMObject.m */; };
 		9B3156A4176CD62400FA60B6 /* words.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9B3156A3176CD62400FA60B6 /* words.txt */; };
-		9B3156A7176CF6CC00FA60B6 /* HMGuessViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3156A6176CF6CC00FA60B6 /* HMGuessViewController.m */; };
 		9B3156AA176CF9CF00FA60B6 /* HMAboutViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3156A9176CF9CF00FA60B6 /* HMAboutViewController.m */; };
 		9B3156AD176D27DE00FA60B6 /* HMNewGameViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3156AC176D27DE00FA60B6 /* HMNewGameViewController.m */; };
 		9B62187A1781E9100035CD99 /* NSArray+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B6218791781E9100035CD99 /* NSArray+Convenience.m */; };
 		9B62187F17837E690035CD99 /* HMGameViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B62187E17837E690035CD99 /* HMGameViewController.m */; };
+		9B64C7E817911A1000C85F44 /* HMSettings.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B64C7E717911A1000C85F44 /* HMSettings.m */; };
+		9B64C7E917911A1000C85F44 /* HMSettings.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B64C7E717911A1000C85F44 /* HMSettings.m */; };
+		9B64C7EC17911FE000C85F44 /* HMSettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B64C7EB17911FE000C85F44 /* HMSettingsViewController.m */; };
+		9B64C7ED17911FE000C85F44 /* HMSettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B64C7EB17911FE000C85F44 /* HMSettingsViewController.m */; };
 		9B7DBA241790D3C8002CE6BC /* HMKeyboardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7DBA231790D3C8002CE6BC /* HMKeyboardView.m */; };
 		9B7DBA251790D3C8002CE6BC /* HMKeyboardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7DBA231790D3C8002CE6BC /* HMKeyboardView.m */; };
 /* End PBXBuildFile section */
@@ -71,8 +74,6 @@
 		9B3156A0176CD4F100FA60B6 /* HMObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMObject.h; sourceTree = "<group>"; };
 		9B3156A1176CD4F100FA60B6 /* HMObject.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMObject.m; sourceTree = "<group>"; };
 		9B3156A3176CD62400FA60B6 /* words.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = words.txt; sourceTree = "<group>"; };
-		9B3156A5176CF6CB00FA60B6 /* HMGuessViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMGuessViewController.h; sourceTree = "<group>"; };
-		9B3156A6176CF6CC00FA60B6 /* HMGuessViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMGuessViewController.m; sourceTree = "<group>"; };
 		9B3156A8176CF9CF00FA60B6 /* HMAboutViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMAboutViewController.h; sourceTree = "<group>"; };
 		9B3156A9176CF9CF00FA60B6 /* HMAboutViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMAboutViewController.m; sourceTree = "<group>"; };
 		9B3156AB176D27DD00FA60B6 /* HMNewGameViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMNewGameViewController.h; sourceTree = "<group>"; };
@@ -81,6 +82,10 @@
 		9B6218791781E9100035CD99 /* NSArray+Convenience.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSArray+Convenience.m"; sourceTree = "<group>"; };
 		9B62187D17837E690035CD99 /* HMGameViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMGameViewController.h; sourceTree = "<group>"; };
 		9B62187E17837E690035CD99 /* HMGameViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMGameViewController.m; sourceTree = "<group>"; };
+		9B64C7E617911A1000C85F44 /* HMSettings.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMSettings.h; sourceTree = "<group>"; };
+		9B64C7E717911A1000C85F44 /* HMSettings.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMSettings.m; sourceTree = "<group>"; };
+		9B64C7EA17911FE000C85F44 /* HMSettingsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMSettingsViewController.h; sourceTree = "<group>"; };
+		9B64C7EB17911FE000C85F44 /* HMSettingsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMSettingsViewController.m; sourceTree = "<group>"; };
 		9B7DBA221790D3C8002CE6BC /* HMKeyboardView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMKeyboardView.h; sourceTree = "<group>"; };
 		9B7DBA231790D3C8002CE6BC /* HMKeyboardView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMKeyboardView.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -152,14 +157,16 @@
 				9B3156A9176CF9CF00FA60B6 /* HMAboutViewController.m */,
 				9B3156AB176D27DD00FA60B6 /* HMNewGameViewController.h */,
 				9B3156AC176D27DE00FA60B6 /* HMNewGameViewController.m */,
-				9B3156A5176CF6CB00FA60B6 /* HMGuessViewController.h */,
-				9B3156A6176CF6CC00FA60B6 /* HMGuessViewController.m */,
 				9B7DBA221790D3C8002CE6BC /* HMKeyboardView.h */,
 				9B7DBA231790D3C8002CE6BC /* HMKeyboardView.m */,
 				9B3156A0176CD4F100FA60B6 /* HMObject.h */,
 				9B3156A1176CD4F100FA60B6 /* HMObject.m */,
 				9B6218781781E9100035CD99 /* NSArray+Convenience.h */,
 				9B6218791781E9100035CD99 /* NSArray+Convenience.m */,
+				9B64C7E617911A1000C85F44 /* HMSettings.h */,
+				9B64C7E717911A1000C85F44 /* HMSettings.m */,
+				9B64C7EA17911FE000C85F44 /* HMSettingsViewController.h */,
+				9B64C7EB17911FE000C85F44 /* HMSettingsViewController.m */,
 				9B3156A3176CD62400FA60B6 /* words.txt */,
 				9B1BFD9C176DEB230029CB8B /* enable1.txt */,
 				9B315669176CCFAA00FA60B6 /* Supporting Files */,
@@ -314,12 +321,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9B64C7EC17911FE000C85F44 /* HMSettingsViewController.m in Sources */,
 				9B7DBA241790D3C8002CE6BC /* HMKeyboardView.m in Sources */,
 				9B62187A1781E9100035CD99 /* NSArray+Convenience.m in Sources */,
 				9B31566F176CCFAA00FA60B6 /* main.m in Sources */,
 				9B315673176CCFAB00FA60B6 /* HMAppDelegate.m in Sources */,
 				9B3156A2176CD4F100FA60B6 /* HMObject.m in Sources */,
-				9B3156A7176CF6CC00FA60B6 /* HMGuessViewController.m in Sources */,
+				9B64C7E817911A1000C85F44 /* HMSettings.m in Sources */,
 				9B3156AA176CF9CF00FA60B6 /* HMAboutViewController.m in Sources */,
 				9B3156AD176D27DE00FA60B6 /* HMNewGameViewController.m in Sources */,
 				9B62187F17837E690035CD99 /* HMGameViewController.m in Sources */,
@@ -332,6 +340,8 @@
 			files = (
 				9B7DBA251790D3C8002CE6BC /* HMKeyboardView.m in Sources */,
 				9B315697176CCFAB00FA60B6 /* HangmanerTests.m in Sources */,
+				9B64C7ED17911FE000C85F44 /* HMSettingsViewController.m in Sources */,
+				9B64C7E917911A1000C85F44 /* HMSettings.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

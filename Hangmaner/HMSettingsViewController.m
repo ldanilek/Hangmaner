@@ -1,0 +1,72 @@
+//
+//  HMSettingsViewController.m
+//  Hangmaner
+//
+//  Created by Lee Danilek on 7/13/13.
+//  Copyright (c) 2013 Ship Shape. All rights reserved.
+//
+
+#import "HMSettingsViewController.h"
+#import "HMSettings.h"
+
+@interface HMSettingsViewController ()
+
+@end
+
+@implementation HMSettingsViewController
+
+- (NSInteger)numberOfComponentsInPickerView:(UIPickerView *)pickerView {
+    return 1;
+}
+
+- (NSInteger)pickerView:(UIPickerView *)pickerView numberOfRowsInComponent:(NSInteger)component {
+    return 2;
+}
+
+- (NSString *)pickerView:(UIPickerView *)pickerView titleForRow:(NSInteger)row forComponent:(NSInteger)component {
+    switch (row) {
+        case HMKeyboardDvorak:
+            return @"Dvorak";
+            break;
+            
+        case HMKeyboardQwerty:
+            return @"Qwerty";
+            break;
+            
+        default:
+            return nil;
+            break;
+    }
+}
+
+- (void)pickerView:(UIPickerView *)pickerView didSelectRow:(NSInteger)row inComponent:(NSInteger)component {
+    [HMSettings setKeyboardLayout:row];
+}
+
+- (IBAction)back:(id)sender {
+    [self.presentingViewController dismissViewControllerAnimated:YES completion:nil];
+}
+
+- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
+{
+    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
+    if (self) {
+        // Custom initialization
+    }
+    return self;
+}
+
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+    [self.picker selectRow:[HMSettings keyboardLayout] inComponent:0 animated:NO];
+	// Do any additional setup after loading the view.
+}
+
+- (void)didReceiveMemoryWarning
+{
+    [super didReceiveMemoryWarning];
+    // Dispose of any resources that can be recreated.
+}
+
+@end

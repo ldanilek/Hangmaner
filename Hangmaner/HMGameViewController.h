@@ -22,4 +22,8 @@
 @property (nonatomic, weak) IBOutlet UILabel *possibilitiesCountLabel;
 - (IBAction)pageControlChanged:(id)sender;
 
+- (IBAction)tap:(UITapGestureRecognizer *)sender;
+@property (nonatomic, weak) IBOutlet UILabel *guessLabel;
+@property (nonatomic, strong) NSString *letter;
+
 @end

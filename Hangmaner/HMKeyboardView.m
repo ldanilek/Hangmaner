@@ -8,7 +8,26 @@
 
 #import "HMKeyboardView.h"
 
+@interface HMKeyboardView ()
+
+@property (strong, nonatomic) NSArray *keys;//array of rows of keys
+
+@end
+
 @implementation HMKeyboardView
+
+- (HMKeyboardLayout)layout {
+    if (_layout!=HMKeyboardQwerty && _layout!=HMKeyboardDvorak) {
+        _layout=[HMSettings keyboardLayout];
+    }
+    return _layout;
+}
+
+- (int)offsetForRow:(int)row {
+    int columnsInRow = [self.dataSource lettersForRow:row].count;
+    int totalKeyWidth = [self keyWidth]*columnsInRow;
+    return (self.frame.size.width-totalKeyWidth)/2;
+}
 
 - (int)keyWidth {
     return self.frame.size.width/[self.dataSource maxColumnCount];
@@ -22,35 +41,77 @@
 - (CGRect)rectForColumn:(int)column row:(int)row {
     int keyWidth = [self keyWidth];
     int keyHeight = [self keyHeight];
-    return CGRectMake(column*keyWidth, row*keyHeight, keyWidth, keyHeight);
+    return CGRectMake(column*keyWidth+[self offsetForRow:row], row*keyHeight, keyWidth, keyHeight);
 }
 
 - (NSString *)letterForPoint:(CGPoint)point {
     int row = point.y/[self keyHeight];
-    int column = point.x/[self keyWidth];
+    int column = (point.x-[self offsetForRow:row])/[self keyWidth];
     return [self.dataSource lettersForRow:row][column];
 }
 
-- (void)setDataSource:(id<HMKeyboardDataSource>)dataSource {
-    _dataSource=dataSource;
-    
-    int rowCount = [self.dataSource rowCount];
-    
-    for (int row=0; row<rowCount; row++) {
+- (NSArray *)keys {
+    if (!_keys) {
+        NSMutableArray *keys = [NSMutableArray arrayWithCapacity:[self.dataSource rowCount]];
+        int rowCount = [self.dataSource rowCount];
+        for (int row=0; row<rowCount; row++) {
+            NSArray *letters = [self.dataSource lettersForRow:row];
+            NSMutableArray *rowArray = [NSMutableArray arrayWithCapacity:letters.count];
+            for (int column=0; column<letters.count; column++) {
+                NSString *letter = letters[column];
+                //UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
+                UILabel *label = [[UILabel alloc] initWithFrame:[self rectForColumn:column row:row]];
+                label.text=letter;
+                label.textAlignment=NSTextAlignmentCenter;
+                [self addSubview:label];
+                [rowArray addObject:label];
+            }
+            [keys addObject:[rowArray copy]];
+        }
+        _keys=[keys copy];
+        [self reloadData];
+    }
+    return _keys;
+}
+
+- (void)reloadData {
+    if (self.layout!=[HMSettings keyboardLayout]) {
+        [self.subviews makeObjectsPerformSelector:@selector(removeFromSuperview)];
+        self.keys=nil;
+        self.layout=[HMSettings keyboardLayout];
+    }
+    for (int row=0; row<[self.dataSource rowCount]; row++) {
         NSArray *letters = [self.dataSource lettersForRow:row];
+        NSArray *labels = self.keys[row];
         for (int column=0; column<letters.count; column++) {
             NSString *letter = letters[column];
-            //UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
-            UILabel *label = [[UILabel alloc] initWithFrame:[self rectForColumn:column row:row]];
-            label.text=letter;
-            label.textAlignment=NSTextAlignmentCenter;
-            [self addSubview:label];
+            UILabel *label = labels[column];
+            
+            label.textColor=[UIColor blackColor];
+            int fontSize = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()?30:18;
+            label.font=[UIFont systemFontOfSize:fontSize];
+            label.alpha=1;
+            
+            if ([self.dataSource letterWasGuessedRight:letter]) {
+                label.textColor=[UIColor greenColor];
+            } else if ([self.dataSource letterWasGuessedWrong:letter]) {
+                label.textColor=[UIColor redColor];
+                label.font=[UIFont systemFontOfSize:fontSize*.8];
+            } else if ([self.dataSource letterIsBest:letter]) {
+                label.textColor=[UIColor blueColor];
+                label.font=[UIFont boldSystemFontOfSize:fontSize*1.2];
+            }
         }
     }
 }
 
+- (void)setDataSource:(id<HMKeyboardDataSource>)dataSource {
+    _dataSource=dataSource;
+}
+
 - (id)initWithCoder:(NSCoder *)aDecoder {
     if (self=[super initWithCoder:aDecoder]) {
+        self.layout=100;
         UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(tap:)];
         [self addGestureRecognizer:tap];
     }
