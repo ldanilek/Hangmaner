@@ -10,7 +10,7 @@
 #import "HMNewGameViewController.h"
 #import "HMKeyboardView.h"
 
-@interface HMGameViewController : UIViewController <NewGameDelegate, HMKeyboardDataSource, HMKeyboardDelegate>
+@interface HMGameViewController : UIViewController <NewGameDelegate, HMKeyboardDataSource, HMKeyboardDelegate, UITableViewDataSource, UITableViewDelegate, UIScrollViewDelegate>
 
 @property (nonatomic, weak) IBOutlet UIScrollView *wordsScrollView;
 @property (nonatomic, weak) IBOutlet HMKeyboardView *keyboardView;

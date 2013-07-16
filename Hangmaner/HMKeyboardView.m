@@ -17,7 +17,7 @@
 @implementation HMKeyboardView
 
 - (HMKeyboardLayout)layout {
-    if (_layout!=HMKeyboardQwerty && _layout!=HMKeyboardDvorak) {
+    if (_layout!=HMKeyboardQwerty && _layout!=HMKeyboardDvorak && _layout!=HMKeyboardColemak) {
         _layout=[HMSettings keyboardLayout];
     }
     return _layout;
@@ -47,7 +47,11 @@
 - (NSString *)letterForPoint:(CGPoint)point {
     int row = point.y/[self keyHeight];
     int column = (point.x-[self offsetForRow:row])/[self keyWidth];
-    return [self.dataSource lettersForRow:row][column];
+    NSArray *letters = [self.dataSource lettersForRow:row];
+    if (column<letters.count) {
+        return letters[column];
+    }
+    return nil;
 }
 
 - (NSArray *)keys {
@@ -59,7 +63,6 @@
             NSMutableArray *rowArray = [NSMutableArray arrayWithCapacity:letters.count];
             for (int column=0; column<letters.count; column++) {
                 NSString *letter = letters[column];
-                //UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
                 UILabel *label = [[UILabel alloc] initWithFrame:[self rectForColumn:column row:row]];
                 label.text=letter;
                 label.textAlignment=NSTextAlignmentCenter;
@@ -83,6 +86,7 @@
     for (int row=0; row<[self.dataSource rowCount]; row++) {
         NSArray *letters = [self.dataSource lettersForRow:row];
         NSArray *labels = self.keys[row];
+        
         for (int column=0; column<letters.count; column++) {
             NSString *letter = letters[column];
             UILabel *label = labels[column];
@@ -97,9 +101,12 @@
             } else if ([self.dataSource letterWasGuessedWrong:letter]) {
                 label.textColor=[UIColor redColor];
                 label.font=[UIFont systemFontOfSize:fontSize*.8];
-            } else if ([self.dataSource letterIsBest:letter]) {
-                label.textColor=[UIColor blueColor];
-                label.font=[UIFont boldSystemFontOfSize:fontSize*1.2];
+            } else if (self.displaysStats) {
+                if ([self.dataSource letterIsBest:letter]) {
+                    label.textColor=[UIColor blueColor];
+                    label.font=[UIFont boldSystemFontOfSize:fontSize*1.2];
+                }
+                label.alpha = .1+.9*([self.dataSource percentageForLetter:letter]/100.0);
             }
         }
     }

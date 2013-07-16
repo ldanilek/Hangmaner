@@ -20,6 +20,11 @@
     STAssertEquals(wrong, 19, @"don't panic");
 }
 
+- (void)testPar {
+    int par = [HMObject parForPhrase:@"nonmanagement glutinously sleddings intercut placarding accessible mentioned voyeuristically"];
+    STAssertEquals(par, 18, @"minimum to guess all letters in this phrase is 18");
+}
+
 - (void)testLongestWord {
     NSString *longest;
     for (NSString *word in [HMObject allWords]) {

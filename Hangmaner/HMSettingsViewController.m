@@ -20,7 +20,7 @@
 }
 
 - (NSInteger)pickerView:(UIPickerView *)pickerView numberOfRowsInComponent:(NSInteger)component {
-    return 2;
+    return 3;
 }
 
 - (NSString *)pickerView:(UIPickerView *)pickerView titleForRow:(NSInteger)row forComponent:(NSInteger)component {
@@ -31,6 +31,10 @@
             
         case HMKeyboardQwerty:
             return @"Qwerty";
+            break;
+            
+        case HMKeyboardColemak:
+            return @"Colemak";
             break;
             
         default:

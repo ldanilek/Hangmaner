@@ -15,6 +15,7 @@
 @interface HMObject : NSObject <NSCopying>
 
 + (NSArray *)allWords;
+- (NSArray *)words;
 
 //used for accessing and displaying stats
 @property (nonatomic, readonly) NSArray *bestLetters;
@@ -55,6 +56,7 @@
 - (void)clearOutMemory;
 
 + (NSUInteger)wrongGuessesWhenLogicallySolvingForPhrase:(NSString *)phrase;
++ (NSUInteger)parForPhrase:(NSString *)phrase;
 
 - (NSArray *)possibleLetters;
 

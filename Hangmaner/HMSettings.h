@@ -10,7 +10,8 @@
 
 typedef enum {
     HMKeyboardQwerty,
-    HMKeyboardDvorak
+    HMKeyboardDvorak,
+    HMKeyboardColemak,
 } HMKeyboardLayout;
 
 @interface HMSettings : NSObject

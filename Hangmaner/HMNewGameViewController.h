@@ -13,7 +13,7 @@
 
 @protocol NewGameDelegate <NSObject>
 
-- (void)newGame:(HMNewGameViewController *)game startedWithHangman:(HMObject *)hangman;
+- (void)newGame:(HMNewGameViewController *)game startedWithHangman:(HMObject *)hangman createdByComputer:(BOOL)computer;
 
 @end
 
@@ -33,7 +33,7 @@
 
 @property (weak, nonatomic) IBOutlet UIButton *randomButton;
 - (IBAction)chosenRandom:(id)sender;
-- (IBAction)random:(id)sender;
+- (IBAction)randomize:(id)sender;
 
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *randomDifficultyIndicator;
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *customDifficultyIndicator;

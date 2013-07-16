@@ -33,6 +33,8 @@
 @property (nonatomic, weak) IBOutlet id <HMKeyboardDataSource> dataSource;
 @property (nonatomic, weak) IBOutlet id <HMKeyboardDelegate> delegate;
 
+@property (nonatomic) BOOL displaysStats;
+
 - (void)reloadData;
 
 @property (nonatomic) HMKeyboardLayout layout;

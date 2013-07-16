@@ -38,7 +38,7 @@
         } else if (textField==self.customField) {
             hangman = [HMObject blankHangmanWithWords:textField.text];
         }
-        [self.delegate newGame:self startedWithHangman:hangman];
+        [self.delegate newGame:self startedWithHangman:hangman createdByComputer:NO];
     }
 }
 
@@ -54,6 +54,24 @@
     return _queue;
 }
 
+- (void)loadCustomWordDifficulty:(NSString *)phrase {
+    int changeCount = textChanges;
+    [self.queue addOperationWithBlock:^{
+        NSString *difficulty = [NSString stringWithFormat:@"%d", [HMObject wrongGuessesWhenLogicallySolvingForPhrase:phrase]];
+        if ([difficulty hasPrefix:@"-"]) {
+            difficulty = @"∞";
+        }
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            if (changeCount==textChanges) {
+                self.customDifficultyLabel.text=difficulty;
+                [self.customDifficultyIndicator stopAnimating];
+            }
+        }];
+    }];
+}
+
+#define WAIT_BEFORE_LOAD_DIFFICULTY 1.0 //wait this long before assume that word entering is complete
+
 - (void)textChanged:(NSNotification *)notification {
     self.doneButton.enabled = [notification.object text].length!=0;
     if (notification.object==self.customField) {
@@ -62,34 +80,21 @@
         NSString *phrase = [self.customField.text lowercaseString];
         textChanges++;
         [self.queue cancelAllOperations];
-        int changeCount = textChanges;
-        [self.queue addOperationWithBlock:^{
-            NSString *difficulty = [NSString stringWithFormat:@"%d", [HMObject wrongGuessesWhenLogicallySolvingForPhrase:phrase]];
-            if ([difficulty hasPrefix:@"-"]) {
-                difficulty = @"∞";
-            }
-            [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-                if (changeCount==textChanges) {
-                    self.customDifficultyLabel.text=difficulty;
-                    [self.customDifficultyIndicator stopAnimating];
-                }
-            }];
-        }];
+        
+        [NSObject cancelPreviousPerformRequestsWithTarget:self];
+        [self performSelector:@selector(loadCustomWordDifficulty:) withObject:phrase afterDelay:WAIT_BEFORE_LOAD_DIFFICULTY];
     }
 }
 
 - (IBAction)random:(id)sender {
-    [self.delegate newGame:self startedWithHangman:[HMObject blankHangmanWithWords:[HMObject randomWord]]];
+    [self.delegate newGame:self startedWithHangman:[HMObject blankHangmanWithWords:[HMObject randomWord]] createdByComputer:YES];
 }
 
 - (IBAction)chosenRandom:(id)sender {
-    [self.delegate newGame:self startedWithHangman:[HMObject blankHangmanWithWords:[sender currentTitle]]];
+    [self.delegate newGame:self startedWithHangman:[HMObject blankHangmanWithWords:[sender currentTitle]] createdByComputer:NO];
 }
 
-- (void)viewDidLoad
-{
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(textChanged:) name:UITextFieldTextDidChangeNotification object:nil];
-    [self.letterCountField becomeFirstResponder];
+- (IBAction)randomize:(id)sender {
     NSString *randomWord =[HMObject randomWord];
     [self.randomButton setTitle:randomWord forState:UIControlStateNormal];
     self.randomDifficultyLabel.text=nil;
@@ -101,6 +106,13 @@
             [self.randomDifficultyIndicator stopAnimating];
         }];
     }];
+}
+
+- (void)viewDidLoad
+{
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(textChanged:) name:UITextFieldTextDidChangeNotification object:nil];
+    [self.letterCountField becomeFirstResponder];
+    [self randomize:nil];
     self.customDifficultyLabel.text=nil;
     self.scrollView.contentSize=CGSizeMake(self.scrollView.frame.size.width*3, self.scrollView.frame.size.height);
     [super viewDidLoad];
@@ -124,7 +136,7 @@
     [self.customField resignFirstResponder];
 }
 
-#define MAX_WORDS 6
+#define MAX_WORDS 20
 
 - (NSInteger)pickerView:(UIPickerView *)pickerView numberOfRowsInComponent:(NSInteger)component {
     return MAX_WORDS;
@@ -139,7 +151,7 @@
 }
 
 - (void)pickerView:(UIPickerView *)pickerView didSelectRow:(NSInteger)row inComponent:(NSInteger)component {
-    [self.delegate newGame:self startedWithHangman:[HMObject randomWithWordCount:row+1]];
+    [self.delegate newGame:self startedWithHangman:[HMObject randomWithWordCount:row+1] createdByComputer:YES];
 }
 
 @end

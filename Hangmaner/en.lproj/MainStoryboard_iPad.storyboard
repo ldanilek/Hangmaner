@@ -23,9 +23,9 @@
                                         </connections>
                                     </barButtonItem>
                                     <barButtonItem style="plain" systemItem="flexibleSpace" id="aMA-nf-UXx"/>
-                                    <barButtonItem title="About" id="gKV-gQ-TPm">
+                                    <barButtonItem title="Settings" id="gKV-gQ-TPm">
                                         <connections>
-                                            <segue destination="hA0-CO-JoB" kind="modal" id="2LA-9M-Rrb"/>
+                                            <segue destination="IMW-Xu-3Ph" kind="modal" id="ZOI-G0-fdw"/>
                                         </connections>
                                     </barButtonItem>
                                 </items>
@@ -93,16 +93,49 @@
                                 <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
+                            <tableView hidden="YES" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="6aE-uj-Eod">
+                                <rect key="frame" x="0.0" y="44" width="768" height="649"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                <connections>
+                                    <outlet property="dataSource" destination="2" id="KMw-CH-vW8"/>
+                                    <outlet property="delegate" destination="2" id="1eQ-n9-LUk"/>
+                                </connections>
+                            </tableView>
+                            <label hidden="YES" opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="7ye-SF-MuX">
+                                <rect key="frame" x="112" y="19" width="545" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="infoLight" showsTouchWhenHighlighted="YES" lineBreakMode="middleTruncation" id="MnJ-F9-1yd">
+                                <rect key="frame" x="726" y="53" width="22" height="22"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                <state key="normal">
+                                    <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <segue destination="hA0-CO-JoB" kind="modal" id="ok5-Eo-QOp"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     </view>
                     <extendedEdge key="edgesForExtendedLayout"/>
                     <connections>
+                        <outlet property="computerWordsTableView" destination="6aE-uj-Eod" id="1ni-85-pEl"/>
                         <outlet property="guessLabel" destination="QhV-cX-i4G" id="A3B-E5-O2V"/>
                         <outlet property="hangmanLabel" destination="GWb-V9-atl" id="GxG-ya-5JG"/>
                         <outlet property="indicator" destination="FAx-pk-Fzo" id="T9Q-3M-EgK"/>
                         <outlet property="keyboardView" destination="MRZ-uu-H0O" id="hzZ-6N-beK"/>
                         <outlet property="pageControl" destination="z2B-qb-XJ5" id="AZI-z1-fj5"/>
+                        <outlet property="parLabel" destination="7ye-SF-MuX" id="vQO-er-IkO"/>
                         <outlet property="possibilitiesCountLabel" destination="XcT-F9-xoX" id="Vam-Oi-x3c"/>
                         <outlet property="wordsPageControl" destination="706-jC-hgO" id="Ywo-78-Ya1"/>
                         <outlet property="wordsScrollView" destination="qRw-wB-336" id="SxH-Yv-q95"/>
@@ -335,6 +368,52 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="KmI-Ym-mcF" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1955" y="-262"/>
+        </scene>
+        <!--Settings View Controller-->
+        <scene sceneID="VoL-wj-GLt">
+            <objects>
+                <viewController id="IMW-Xu-3Ph" customClass="HMSettingsViewController" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="mzU-RL-egC">
+                        <rect key="frame" x="0.0" y="0.0" width="768" height="1024"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <subviews>
+                            <navigationBar contentMode="scaleToFill" id="t1Z-xb-pmw">
+                                <rect key="frame" x="0.0" y="0.0" width="768" height="44"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
+                                <items>
+                                    <navigationItem title="Settings" id="4v7-fT-Lnb">
+                                        <barButtonItem key="leftBarButtonItem" title="Back" id="PrL-nK-w2d">
+                                            <connections>
+                                                <action selector="back:" destination="IMW-Xu-3Ph" id="Znp-94-08V"/>
+                                            </connections>
+                                        </barButtonItem>
+                                    </navigationItem>
+                                </items>
+                            </navigationBar>
+                            <pickerView contentMode="scaleToFill" id="tLT-nc-CrG">
+                                <rect key="frame" x="223" y="277" width="545" height="216"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
+                                <connections>
+                                    <outlet property="dataSource" destination="IMW-Xu-3Ph" id="d9x-vU-b5s"/>
+                                    <outlet property="delegate" destination="IMW-Xu-3Ph" id="lWj-oY-xQn"/>
+                                </connections>
+                            </pickerView>
+                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Keyboard Layout:" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="b3M-FP-tkB">
+                                <rect key="frame" x="20" y="374" width="195" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
+                    </view>
+                    <connections>
+                        <outlet property="picker" destination="tLT-nc-CrG" id="bGq-um-RkP"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NUv-A1-tYh" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1937" y="1249"/>
         </scene>
     </scenes>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">

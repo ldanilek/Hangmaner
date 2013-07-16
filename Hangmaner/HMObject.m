@@ -281,6 +281,8 @@ static BOOL hangmanCouldBeWord(NSString *hangman, NSString *word, NSSet *already
     return [words copy];
 }*/
 
+
+
 //for example, possibles of [[aa,ab,cd,dn],[ia,bc,an]] for letter 'a' would have codes [[4 (number of words in 0th possible),3 (number of words in 0th possible with a)],[3,2]]
 //subarrays are mutable
 - (NSArray *)codesForWordsForLetter:(NSString *)letter {
@@ -479,17 +481,35 @@ static BOOL hangmanCouldBeWord(NSString *hangman, NSString *word, NSSet *already
     self.guessedLetters=[self.guessedLetters setByAddingObject:letter];
 }
 
-+ (NSUInteger)wrongGuessesWhenLogicallySolvingForPhrase:(NSString *)phrase {
+#define IMPOSSIBLE_TO_SOLVE_LOGICALLY @"impossible"
+
++ (HMObject *)logicallySolveForPhrase:(NSString *)phrase {
     HMObject *hangman = [HMObject blankHangmanWithWords:phrase];
     while (![hangman solved]) {
         NSString *letterGuessed = [hangman bestLetter];
         if (letterGuessed) {
             [hangman guessLetter:letterGuessed];
         } else {
-            return NSUIntegerMax;
+            [hangman guessLetter:IMPOSSIBLE_TO_SOLVE_LOGICALLY];
         }
     }
+    return hangman;
+}
+
++ (NSUInteger)wrongGuessesWhenLogicallySolvingForPhrase:(NSString *)phrase {
+    HMObject *hangman = [self logicallySolveForPhrase:phrase];
+    if ([hangman.guessedLetters containsObject:IMPOSSIBLE_TO_SOLVE_LOGICALLY]) {
+        return NSUIntegerMax;
+    }
     return hangman.lettersGuessedWrong.count;
+}
+
++ (NSUInteger)parForPhrase:(NSString *)phrase {
+    HMObject *hangman = [self logicallySolveForPhrase:phrase];
+    if ([hangman.guessedLetters containsObject:IMPOSSIBLE_TO_SOLVE_LOGICALLY]) {
+        return NSUIntegerMax;
+    }
+    return hangman.guessedLetters.count;
 }
 
 - (NSString *)description {
