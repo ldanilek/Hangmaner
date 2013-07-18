@@ -14,7 +14,8 @@
 @property (weak, nonatomic) IBOutlet UIScrollView *scrollView;
 @property (weak, nonatomic) IBOutlet UISegmentedControl *segmentedControl;
 
-@property (nonatomic, strong) NSOperationQueue *queue;
+@property (nonatomic, strong) NSOperationQueue *queue;//for custom difficulty calculation
+@property (atomic) int randomizeCounter;
 
 @end
 
@@ -70,7 +71,7 @@
     }];
 }
 
-#define WAIT_BEFORE_LOAD_DIFFICULTY 1.0 //wait this long before assume that word entering is complete
+#define WAIT_BEFORE_LOAD_DIFFICULTY 1.5 //wait this long before assume that word entering is complete
 
 - (void)textChanged:(NSNotification *)notification {
     self.doneButton.enabled = [notification.object text].length!=0;
@@ -95,15 +96,24 @@
 }
 
 - (IBAction)randomize:(id)sender {
-    NSString *randomWord =[HMObject randomWord];
+    NSString *randomWord = [HMObject randomWord];
     [self.randomButton setTitle:randomWord forState:UIControlStateNormal];
     self.randomDifficultyLabel.text=nil;
     [self.randomDifficultyIndicator startAnimating];
-    [[[NSOperationQueue alloc] init] addOperationWithBlock:^{
+    static NSOperationQueue *queue;
+    if (!queue) {
+        queue=[[NSOperationQueue alloc] init];
+    }
+    self.randomizeCounter++;
+    int currentRandomizeCount = self.randomizeCounter;
+    [queue cancelAllOperations];
+    [queue addOperationWithBlock:^{
         NSString *difficulty = [NSString stringWithFormat:@"%d", [HMObject wrongGuessesWhenLogicallySolvingForPhrase:randomWord]];
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            self.randomDifficultyLabel.text=difficulty;
-            [self.randomDifficultyIndicator stopAnimating];
+            if (currentRandomizeCount==self.randomizeCounter) {
+                self.randomDifficultyLabel.text=difficulty;
+                [self.randomDifficultyIndicator stopAnimating];
+            }
         }];
     }];
 }
@@ -121,6 +131,21 @@
 
 - (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
     self.segmentedControl.selectedSegmentIndex=scrollView.contentOffset.x/scrollView.frame.size.width;
+    [self setKeyboardForIndex:self.segmentedControl.selectedSegmentIndex delay:NO];
+}
+
+- (void)dismissKeyboard {
+    if ([self.initialConfigField isFirstResponder]) [self.initialConfigField resignFirstResponder];
+    if ([self.letterCountField isFirstResponder])[self.letterCountField resignFirstResponder];
+    if ([self.customField isFirstResponder]) [self.customField resignFirstResponder];
+}
+
+- (void)scrollViewDidScroll:(UIScrollView *)scrollView {
+    int currentIndex = scrollView.contentOffset.x/scrollView.frame.size.width;
+    BOOL scrollingRight = scrollView.contentOffset.x > currentIndex*scrollView.frame.size.width;
+    if (currentIndex==1 && scrollingRight) {//will get rid of keyboard
+        [self dismissKeyboard];
+    }
 }
 
 - (void)didReceiveMemoryWarning
@@ -129,11 +154,32 @@
     // Dispose of any resources that can be recreated.
 }
 
+- (void)openKeyboardForIndex:(NSNumber *)index {//delay
+    if ([index intValue]==0) {
+        if (self.initialConfigField.text.length) {
+            [self.initialConfigField becomeFirstResponder];
+        } else {
+            [self.letterCountField becomeFirstResponder];
+        }
+    } else if ([index intValue]==1) {
+        [self.customField becomeFirstResponder];
+    }
+}
+
+#define KEYBOARD_DELAY .5
+
+- (void)setKeyboardForIndex:(int)index delay:(BOOL)delay {
+    if (index==2) {//will get rid of keyboard
+        [self dismissKeyboard];
+    } else {
+        if (delay) [self performSelector:@selector(openKeyboardForIndex:) withObject:@(index) afterDelay:KEYBOARD_DELAY];
+        else [self openKeyboardForIndex:@(index)];
+    }
+}
+
 - (IBAction)segmentedControlChanged:(UISegmentedControl *)sender {
     [self.scrollView scrollRectToVisible:CGRectMake(self.scrollView.frame.size.width*[sender selectedSegmentIndex], 0, self.scrollView.frame.size.width, self.scrollView.frame.size.height) animated:YES];
-    [self.initialConfigField resignFirstResponder];
-    [self.letterCountField resignFirstResponder];
-    [self.customField resignFirstResponder];
+    [self setKeyboardForIndex:[sender selectedSegmentIndex] delay:YES];
 }
 
 #define MAX_WORDS 20

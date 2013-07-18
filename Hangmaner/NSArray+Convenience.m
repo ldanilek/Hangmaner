@@ -22,4 +22,14 @@
     return [flattened copy];
 }
 
+- (NSUInteger)countOfObjectsPassing:(BOOL (^)(id))filter {
+    NSUInteger count = 0;
+    for (id obj in self) {
+        if (filter(obj)) {
+            count++;
+        }
+    }
+    return count;
+}
+
 @end

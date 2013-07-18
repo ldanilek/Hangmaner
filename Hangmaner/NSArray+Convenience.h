@@ -11,5 +11,6 @@
 @interface NSArray (Convenience)
 
 - (NSArray *)flattened;
+- (NSUInteger)countOfObjectsPassing:(BOOL(^)(id object))filter;
 
 @end

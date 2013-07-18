@@ -8,9 +8,8 @@
 
 #import <Foundation/Foundation.h>
 
-#define PLACEHOLDERS @[@"_", @"-"]
 #define WORD_SEPARATOR @" "
-#define DEFAULT_PLACEHOLDER @"-"
+#define PLACEHOLDER @"-"
 
 @interface HMObject : NSObject <NSCopying>
 
@@ -38,6 +37,7 @@
 
 - (BOOL)sameWordLengthsAsHangman:(HMObject *)hangman;
 
++ (void)randomize;
 + (NSString *)randomWord;
 + (id)randomWithWordCount:(int)wordCount;
 

@@ -101,12 +101,15 @@
             } else if ([self.dataSource letterWasGuessedWrong:letter]) {
                 label.textColor=[UIColor redColor];
                 label.font=[UIFont systemFontOfSize:fontSize*.8];
-            } else if (self.displaysStats) {
-                if ([self.dataSource letterIsBest:letter]) {
-                    label.textColor=[UIColor blueColor];
-                    label.font=[UIFont boldSystemFontOfSize:fontSize*1.2];
+            } else {
+                if (self.displaysStats) {
+                    if ([self.dataSource letterIsBest:letter]) {
+                        label.textColor=[UIColor blueColor];
+                        label.font=[UIFont boldSystemFontOfSize:fontSize*1.2];
+                    }
+                    label.alpha = .1+.9*([self.dataSource percentageForLetter:letter]/100.0);
                 }
-                label.alpha = .1+.9*([self.dataSource percentageForLetter:letter]/100.0);
+                label.alpha*=[self.dataSource enableLetter:letter];
             }
         }
     }
@@ -128,7 +131,7 @@
 - (void)tap:(UITapGestureRecognizer *)tap {
     CGPoint point = [tap locationInView:tap.view];
     NSString *letter = [self letterForPoint:point];
-    [self.delegate keyPressed:letter];
+    if ([self.dataSource enableLetter:letter]) [self.delegate keyPressed:letter];
 }
 
 /*

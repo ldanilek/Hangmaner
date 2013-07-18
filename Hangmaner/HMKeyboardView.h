@@ -15,6 +15,7 @@
 - (int)percentageForLetter:(NSString *)letter;
 - (BOOL)letterWasGuessedRight:(NSString *)letter;
 - (BOOL)letterWasGuessedWrong:(NSString *)letter;
+- (BOOL)enableLetter:(NSString *)letter;//if not enabled, letter will not show unless guessed right or wrong. Also letter cannot be pressed if disabled
 
 - (int)rowCount;
 - (NSArray *)lettersForRow:(int)row;
