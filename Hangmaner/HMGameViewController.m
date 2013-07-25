@@ -122,6 +122,28 @@
         }
             break;
             
+        case HMKeyboardAlphabet:
+        {
+            switch (row) {
+                case 0:
+                    return @[@"A", @"B", @"C", @"D", @"E", @"F", @"G", @"H", @"I"];
+                    break;
+                    
+                case 1:
+                    return @[@"J", @"K", @"L", @"M", @"N", @"O", @"P", @"Q", @"R"];
+                    break;
+                    
+                case 2:
+                    return @[@"S", @"T", @"U", @"V", @"W", @"X", @"Y", @"Z"];
+                    break;
+                    
+                default:
+                    return nil;
+                    break;
+            }
+        }
+            break;
+            
         default:
             return nil;
             break;
@@ -130,7 +152,11 @@
 }
 
 - (int)maxColumnCount {
-    return 10;
+    int max = 0;
+    for (int row=0; row<[self rowCount]; row++) {
+        max = MAX(max, [self lettersForRow:row].count);
+    }
+    return max;
 }
 
 - (int)rowCount {
@@ -173,14 +199,18 @@
     NSString *letter = [self.hangmanLabel.text substringWithRange:NSMakeRange(letterIndexTapped, 1)];
     
     if (self.letter && !self.hangman.knownSolution) {
-        
+        BOOL changed = NO;
         if ([letter isEqualToString:self.letter]) {
             self.hangmanLabel.text = [[self.hangmanLabel.text substringToIndex:letterIndexTapped] stringByAppendingString:[PLACEHOLDER stringByAppendingString:[self.hangmanLabel.text substringFromIndex:letterIndexTapped+1]]];
+            changed=YES;
         } else if ([PLACEHOLDER isEqualToString:letter]) {
             self.hangmanLabel.text = [[self.hangmanLabel.text substringToIndex:letterIndexTapped] stringByAppendingString:[self.letter stringByAppendingString:[self.hangmanLabel.text substringFromIndex:letterIndexTapped+1]]];
+            changed=YES;
         }
-        self.hangman.hangman=self.hangmanLabel.text;
-        self.hangman=self.hangman;
+        if (changed) {
+            self.hangman.hangman=self.hangmanLabel.text;
+            self.hangman=self.hangman;
+        }
         
     } else {
         //find out what word was tapped and if word is completed, display definition.

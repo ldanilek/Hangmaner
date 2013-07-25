@@ -10,6 +10,7 @@
 
 typedef enum {
     HMKeyboardQwerty,
+    HMKeyboardAlphabet,
     HMKeyboardDvorak,
     HMKeyboardColemak,
 } HMKeyboardLayout;

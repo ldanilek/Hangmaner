@@ -17,7 +17,7 @@
 @implementation HMKeyboardView
 
 - (HMKeyboardLayout)layout {
-    if (_layout!=HMKeyboardQwerty && _layout!=HMKeyboardDvorak && _layout!=HMKeyboardColemak) {
+    if (_layout!=HMKeyboardQwerty && _layout!=HMKeyboardDvorak && _layout!=HMKeyboardColemak && _layout!=HMKeyboardAlphabet) {
         _layout=[HMSettings keyboardLayout];
     }
     return _layout;

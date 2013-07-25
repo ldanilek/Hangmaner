@@ -15,8 +15,7 @@
 @property (strong, nonatomic) NSArray *wordsOfLength;//array of arrays of strings, one sub array per word in hangman
 @property (strong, nonatomic) NSDictionary *letterCounts;
 
-//@property (nonatomic) BOOL restrictiveChange;//only yes if all changes have been restrictive (decreasing list of possible words)
-//@property (strong, nonatomic) NSArray *previousPossibles;//for use in determining if change/guess was restrictive
+@property (strong, nonatomic) NSArray *previousPossibles;//if not nil and not equal to possibles, all changes have been restrictive and previouspossibles should be used instead of wordsOfLenths
 
 @end
 
@@ -259,11 +258,17 @@
             NSArray *possiblesForWord = [self wordsOfLength][i];
             NSString *hangmanWord = [self words][i];
             
-            NSDictionary *indices = [self.class knownIndicesForWord:hangmanWord];
-            
-            for (NSString *word in possiblesForWord) {
-                if ([self hangman:hangmanWord couldBeWord:word knownIndices:indices]) {
-                    [forThisWord addObject:word];
+            if ([hangmanWord rangeOfString:PLACEHOLDER].length!=1) {//hangman word is known
+                if ([possiblesForWord containsObject:hangmanWord]) {
+                    [forThisWord addObject:hangmanWord];
+                }//otherwise no possibles
+            } else {
+                NSDictionary *indices = [self.class knownIndicesForWord:hangmanWord];
+                
+                for (NSString *word in possiblesForWord) {
+                    if ([self hangman:hangmanWord couldBeWord:word knownIndices:indices]) {
+                        [forThisWord addObject:word];
+                    }
                 }
             }
             [possiblesForWords addObject:[forThisWord copy]];
@@ -478,7 +483,11 @@
     return wordsOfLength;
 }
 
+//array of array of words: possible words based on length or previous possibles, not necessarily completely going along with self.hangman
 - (NSArray *)wordsOfLength {
+    if (self.previousPossibles) {
+        return self.previousPossibles;
+    }
     if (!_wordsOfLength) {
         NSMutableArray *wordsOfLength = [NSMutableArray array];
         for (NSString *word in [self words]) {
@@ -488,23 +497,41 @@
     }
     return _wordsOfLength;
 }
-/*
+
 - (BOOL)hangmanChangeIsRestrictive:(NSString *)newHangman {
+    //if knownSolution, always restrictive
+    if (self.knownSolution) {
+        return YES;
+    }
+    
     //known indices have not changed or have only been appended to
     for (NSRange letterRange=NSMakeRange(0, 1); letterRange.location<self.hangman.length; letterRange.location++) {
         NSString *hangmanLetter = [self.hangman substringWithRange:letterRange];
         NSString *newHangmanLetter = [newHangman substringWithRange:letterRange];
-        
+        if ([hangmanLetter isEqualToString:newHangmanLetter]) {
+            ;//changing ha-- to han- is restrictive for h, a, and final -
+        } else if ([hangmanLetter isEqualToString:PLACEHOLDER]) {
+            ;//changing ---- to h--- is restrictive for first letter
+            //if h was guessed, changing ---- to h--- is not restrictive
+            if ([self.guessedLetters containsObject:newHangmanLetter]) {
+                return NO;
+            }
+        } else {
+            return NO;
+        }
     }
-}*/
+    return YES;
+}
 
 - (void)setHangman:(NSString *)hangman {
     if (![self.class words:self.words sameLengthsAs:[hangman componentsSeparatedByString:WORD_SEPARATOR]]) {
         self.wordsOfLength=nil;
-    }/* else if ([self hangmanChangeIsRestrictive:hangman]) {
+        self.possibleLetters=nil;
+    } else if (_possibles&&[self hangmanChangeIsRestrictive:hangman]) {
         self.previousPossibles=_possibles;
-        self.restrictiveChange=YES;
-    }*/
+    } else {
+        self.possibleLetters = nil;
+    }
     _hangman=hangman;
     _possibles=nil;
     _bestLetters=nil;
@@ -521,8 +548,17 @@
     return _guessedLetters;
 }
 
+- (void)setPreviousPossibles:(NSArray *)previousPossibles {
+    _previousPossibles=previousPossibles;
+}
+
 - (void)setGuessedLetters:(NSSet *)guessedLetters {
     _guessedLetters=guessedLetters;
+    //always restrictive
+    if (_possibles) {
+        self.previousPossibles=_possibles;
+    }
+    
     _possibles=nil;
     _bestLetters=nil;
     self.possibleLetters=nil;
