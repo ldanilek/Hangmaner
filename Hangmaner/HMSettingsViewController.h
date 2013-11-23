@@ -14,4 +14,7 @@
 
 @property (nonatomic, weak) IBOutlet UIPickerView *picker;
 
+@property (nonatomic, weak) IBOutlet UISwitch *displayStatsSwitch;
+- (IBAction)displayStatsChanged:(UISwitch *)sender;
+
 @end

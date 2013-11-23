@@ -90,24 +90,39 @@
         for (int column=0; column<letters.count; column++) {
             NSString *letter = letters[column];
             UILabel *label = labels[column];
+            label.backgroundColor=[UIColor clearColor];
             
-            label.textColor=[UIColor blackColor];
             int fontSize = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()?30:18;
-            label.font=[UIFont systemFontOfSize:fontSize];
-            label.alpha=1;
             
             if ([self.dataSource letterWasGuessedRight:letter]) {
+                label.transform=CGAffineTransformIdentity;
+                label.font=[UIFont systemFontOfSize:fontSize];
+                label.alpha=1;
                 label.textColor=[UIColor greenColor];
             } else if ([self.dataSource letterWasGuessedWrong:letter]) {
+                label.transform=CGAffineTransformIdentity;
+                label.font=[UIFont systemFontOfSize:fontSize];
+                label.alpha=1;
                 label.textColor=[UIColor redColor];
                 label.font=[UIFont systemFontOfSize:fontSize*.8];
             } else {
-                if (self.displaysStats) {
+                if (self.displaysStats&&[self.dataSource hasLoaded]) {
+                    label.textColor=[UIColor blackColor];
+                    label.font=[UIFont systemFontOfSize:fontSize];
+                    label.alpha=1;
                     if ([self.dataSource letterIsBest:letter]) {
                         label.textColor=[UIColor blueColor];
                         label.font=[UIFont boldSystemFontOfSize:fontSize*1.2];
                     }
-                    label.alpha = .1+.9*([self.dataSource percentageForLetter:letter]/100.0);
+                    double percentage = [self.dataSource percentageForLetter:letter]/100.0;
+                    label.alpha = .2+.8*(percentage);
+                    double scale =0.8+percentage;
+                    label.transform=CGAffineTransformMakeScale(scale, scale);
+                } else if (!self.displaysStats) {
+                    label.alpha=1;
+                    label.textColor=[UIColor blackColor];
+                    label.font=[UIFont systemFontOfSize:fontSize];
+                    label.transform=CGAffineTransformIdentity;
                 }
                 label.alpha*=[self.dataSource enableLetter:letter];
             }

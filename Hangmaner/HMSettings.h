@@ -20,4 +20,7 @@ typedef enum {
 + (HMKeyboardLayout)keyboardLayout;
 + (BOOL)setKeyboardLayout:(HMKeyboardLayout)layout;
 
++ (BOOL)displayStats;
++ (BOOL)setDisplayStats:(BOOL)displayStats;
+
 @end

@@ -14,12 +14,24 @@
 @property (strong, nonatomic) NSArray *possibleLetters;
 @property (strong, nonatomic) NSArray *wordsOfLength;//array of arrays of strings, one sub array per word in hangman
 @property (strong, nonatomic) NSDictionary *letterCounts;
+@property (nonatomic) double allPhraseCount;
 
 @property (strong, nonatomic) NSArray *previousPossibles;//if not nil and not equal to possibles, all changes have been restrictive and previouspossibles should be used instead of wordsOfLenths
 
 @end
 
 @implementation HMObject
+
+#define SPECIAL_PHRASES @[@"deep thought", @"bare necessities", @"imagine", @"if only", @"would you believe", @"forty two", @"noises off", @"ladies and gentlemen", @"forgotten dreams", @"maple leaf rag", @"boldly go", @"white rabbit", @"share and enjoy", @"why not", @"flux capacitor", @"entertainer", @"chess mate", @"directive", @"battle school", @"quantum electrodynamics", @"screw gravity", @"global warming"]
+
++ (NSString *)randomSpecialPhrase {
+    static NSArray *phrases;
+    if (!phrases) {
+        phrases = SPECIAL_PHRASES;
+    }
+    int randomIndex = [self randomize]()%phrases.count;
+    return phrases[randomIndex];
+}
 
 #define RANDOMIZE_FACTOR 100000
 
@@ -44,7 +56,7 @@
     return indices;
 }
 
-+ (void)randomize {
++ (int(^)(void))randomize {
     @autoreleasepool {
         NSDate *currentDate = [NSDate date];
         int times = (int)[currentDate timeIntervalSinceReferenceDate]%RANDOMIZE_FACTOR;
@@ -53,6 +65,9 @@
         }
         //NSLog(@"randomize took %g seconds", [[NSDate date] timeIntervalSinceDate:currentDate]);
     }
+    return ^{
+        return rand();
+    };
 }
 
 - (BOOL)solved {
@@ -83,6 +98,7 @@
     self.possibleLetters=nil;
     self.wordsOfLength=nil;
     self.letterCounts=nil;
+    self.allPhraseCount=0;
     _possibles=nil;
     _bestLetters=nil;
 }
@@ -109,9 +125,9 @@
 }
 
 + (NSString *)randomWord {
-    [self randomize];
+    int rand = [self randomize]();
     NSArray *allWords = [self allWords];
-    return allWords[rand()%allWords.count];
+    return allWords[rand%allWords.count];
 }
 
 - (BOOL)hasLoaded {
@@ -448,16 +464,23 @@
 }
 
 - (double)allPhraseCount {
-    double count = 1;
-    for (NSArray *words in self.possibles) {
-        if (words.count) count *= words.count;
+    if (!_allPhraseCount) {
+        double count = 1;
+        for (NSArray *words in self.possibles) {
+            if (words.count) count *= words.count;
+        }
+        _allPhraseCount=count;
     }
-    return count;
+    
+    return _allPhraseCount;
 }
 
 - (int)percentForLetter:(NSString *)letter {
     double wordCount = [self.letterCounts[letter] doubleValue];
     double allPhraseCount = [self allPhraseCount];
+    if (wordCount>allPhraseCount) {
+        NSLog(@"not working");
+    }
     return allPhraseCount?MIN(101,100*wordCount/allPhraseCount):0;
 }
 
@@ -524,6 +547,7 @@
 }
 
 - (void)setHangman:(NSString *)hangman {
+    self.previousPossibles=nil;
     if (![self.class words:self.words sameLengthsAs:[hangman componentsSeparatedByString:WORD_SEPARATOR]]) {
         self.wordsOfLength=nil;
         self.possibleLetters=nil;
@@ -537,6 +561,7 @@
     _bestLetters=nil;
     self.possibleLetters=nil;
     self.letterCounts=nil;
+    self.allPhraseCount=0;
 }
 
 @synthesize guessedLetters=_guessedLetters;
@@ -563,6 +588,7 @@
     _bestLetters=nil;
     self.possibleLetters=nil;
     self.letterCounts=nil;
+    self.allPhraseCount=0;
 }
 
 - (void)guessLetter:(NSString *)letter {

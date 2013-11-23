@@ -41,4 +41,8 @@
 @property (weak, nonatomic) IBOutlet UILabel *customDifficultyLabel;
 - (IBAction)segmentedControlChanged:(id)sender;
 
+@property (nonatomic) int selectedComputerWordCount;
+
+- (IBAction)newComputerGame:(id)sender;
+
 @end

@@ -35,6 +35,70 @@
     NSLog(@"longest word is %@, %d", longest, longest.length);
     NSLog(nil);
 }
+/*
+- (void)testEulerNonBouncy {
+    BOOL(^isIncreasing)(int) = ^(int num) {
+        int prevDigit = 9;
+        while (num) {
+            int lastDigit=num%10;
+            if (lastDigit>prevDigit) {
+                return NO;
+            }
+            num/=10;
+            prevDigit=lastDigit;
+        }
+        return YES;
+    };
+    BOOL(^isDecreasing)(int) = ^(int num) {
+        int prevDigit = 0;
+        while (num) {
+            int lastDigit=num%10;
+            if (lastDigit<prevDigit) {
+                return NO;
+            }
+            num/=10;
+            prevDigit=lastDigit;
+        }
+        return YES;
+    };
+    BOOL(^notBouncy)(int ) = ^(int num) {
+        int prevDigit = -1;
+        BOOL increasing=YES;
+        BOOL decreasing=YES;
+        while (num) {
+            int lastDigit=num%10;
+            if (prevDigit!=-1) {
+                if (lastDigit>prevDigit) {
+                    if (!decreasing) {
+                        return NO;
+                    }
+                    increasing=NO;
+                }
+                if (lastDigit<prevDigit) {
+                    if (!increasing) {
+                        return NO;
+                    }
+                    decreasing=NO;
+                }
+            }
+            num/=10;
+            
+            prevDigit=lastDigit;
+        }
+        return YES;
+    };
+    int numCount = 0;
+    int num = 1;
+    int maxNum=1e10;
+    while (num<maxNum) {
+        if (notBouncy(num)) {
+            numCount++;
+        }
+        num++;
+    }
+    NSLog(@"%d", numCount);
+    NSLog(Nil);
+}*/
 
 - (void)setUp
 {

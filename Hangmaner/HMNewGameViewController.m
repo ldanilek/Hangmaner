@@ -21,6 +21,13 @@
 
 @implementation HMNewGameViewController
 
+- (int)selectedComputerWordCount {
+    if (!_selectedComputerWordCount) {
+        _selectedComputerWordCount=1;
+    }
+    return _selectedComputerWordCount;
+}
+
 - (IBAction)done:(id)sender {
     [self textFieldDone:self.letterCountField.text.length?self.letterCountField:(self.initialConfigField.text.length?self.initialConfigField:self.customField)];
 }
@@ -196,8 +203,12 @@
     return 1;
 }
 
+- (IBAction)newComputerGame:(id)sender {
+    [self.delegate newGame:self startedWithHangman:[HMObject randomWithWordCount:self.selectedComputerWordCount] createdByComputer:YES];
+}
+
 - (void)pickerView:(UIPickerView *)pickerView didSelectRow:(NSInteger)row inComponent:(NSInteger)component {
-    [self.delegate newGame:self startedWithHangman:[HMObject randomWithWordCount:row+1] createdByComputer:YES];
+    self.selectedComputerWordCount=row+1;
 }
 
 @end

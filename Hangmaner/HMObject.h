@@ -13,6 +13,8 @@
 
 @interface HMObject : NSObject <NSCopying>
 
++ (NSString *)randomSpecialPhrase;
+
 + (NSArray *)allWords;
 - (NSArray *)words;
 
@@ -37,7 +39,7 @@
 
 - (BOOL)sameWordLengthsAsHangman:(HMObject *)hangman;
 
-+ (void)randomize;
+//+ (int(^)(void))randomize;
 + (NSString *)randomWord;
 + (id)randomWithWordCount:(int)wordCount;
 
@@ -48,6 +50,8 @@
 + (id)hangmanWithConfiguration:(NSString *)config guessedLetters:(NSSet *)guessedLetters;
 + (id)hangmanWithConfiguration:(NSString *)config guessedLetters:(NSSet *)guessedLetters knownSolution:(NSString *)solution;
 
+//calculates possibles and best letters
+//not necessary unless displaying statistics
 - (void)loadWithCompletion:(void(^)(void))completion;
 
 - (BOOL)hasLoaded;

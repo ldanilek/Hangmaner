@@ -17,7 +17,6 @@
 @property (strong, nonatomic) HMObject *hangman;
 @property (strong, nonatomic) NSArray *wordsTableViews;
 @property (weak, nonatomic) IBOutlet UITableView *computerWordsTableView;
-@property (weak, nonatomic) IBOutlet UILabel *parLabel;
 
 @property (atomic) BOOL parCalculated;
 @property (atomic) int par;
@@ -34,6 +33,10 @@
 
 - (BOOL)letterWasGuessedWrong:(NSString *)letter {
     return [self.hangman.lettersGuessedWrong containsObject:[letter lowercaseString]];
+}
+
+- (BOOL)hasLoaded {
+    return [self.hangman hasLoaded];
 }
 
 - (int)percentageForLetter:(NSString *)letter {
@@ -198,39 +201,22 @@
     
     NSString *letter = [self.hangmanLabel.text substringWithRange:NSMakeRange(letterIndexTapped, 1)];
     
-    if (self.letter && !self.hangman.knownSolution) {
-        BOOL changed = NO;
-        if ([letter isEqualToString:self.letter]) {
-            self.hangmanLabel.text = [[self.hangmanLabel.text substringToIndex:letterIndexTapped] stringByAppendingString:[PLACEHOLDER stringByAppendingString:[self.hangmanLabel.text substringFromIndex:letterIndexTapped+1]]];
-            changed=YES;
-        } else if ([PLACEHOLDER isEqualToString:letter]) {
-            self.hangmanLabel.text = [[self.hangmanLabel.text substringToIndex:letterIndexTapped] stringByAppendingString:[self.letter stringByAppendingString:[self.hangmanLabel.text substringFromIndex:letterIndexTapped+1]]];
-            changed=YES;
+    if ([letter isEqualToString:WORD_SEPARATOR]) {
+        return;//tapped space
+    }
+    //count preceding spaces
+    int spaceCount = 0;
+    int indexChecking = letterIndexTapped;
+    while (indexChecking>0) {
+        indexChecking--;//this is first because a space cannot be tapped
+        if ([[self.hangmanLabel.text substringWithRange:NSMakeRange(indexChecking, 1)] isEqualToString:WORD_SEPARATOR]) {
+            spaceCount++;
         }
-        if (changed) {
-            self.hangman.hangman=self.hangmanLabel.text;
-            self.hangman=self.hangman;
-        }
-        
-    } else {
-        //find out what word was tapped and if word is completed, display definition.
-        //also scroll to possiblewordtable for word tapped
-        
-        if ([letter isEqualToString:WORD_SEPARATOR]) {
-            return;//tapped space
-        }
-        
-        //count preceding spaces
-        int spaceCount = 0;
-        int indexChecking = letterIndexTapped;
-        while (indexChecking>0) {
-            indexChecking--;//this is first because a space cannot be tapped
-            if ([[self.hangmanLabel.text substringWithRange:NSMakeRange(indexChecking, 1)] isEqualToString:WORD_SEPARATOR]) {
-                spaceCount++;
-            }
-        }
-        int wordIndex = spaceCount;
-        NSString *wordTapped = self.hangman.words[wordIndex];
+    }
+    int wordIndex = spaceCount;
+    NSString *wordTapped = self.hangman.words[wordIndex];
+    
+    void(^defineOrScroll)(void) = ^(void) {
         if ([wordTapped rangeOfString:PLACEHOLDER].length!=1) {//define
             if ([UIReferenceLibraryViewController dictionaryHasDefinitionForTerm:wordTapped]) {
                 UIReferenceLibraryViewController *dict = [[UIReferenceLibraryViewController alloc] initWithTerm:wordTapped];
@@ -241,6 +227,32 @@
             [self.wordsScrollView scrollRectToVisible:CGRectMake(self.wordsScrollView.frame.size.width*wordIndex, 0, self.wordsScrollView.frame.size.width, self.wordsScrollView.frame.size.height) animated:YES];
             self.wordsPageControl.currentPage=wordIndex;
         }
+    };
+    
+    if (self.letter && !self.hangman.knownSolution) {
+        BOOL changed = NO;
+        if ([letter isEqualToString:self.letter]) {
+            [self setAttributedStringForWord:[[self.hangmanLabel.text substringToIndex:letterIndexTapped] stringByAppendingString:[PLACEHOLDER stringByAppendingString:[self.hangmanLabel.text substringFromIndex:letterIndexTapped+1]]] inLabel:nil font:nil];
+            changed=YES;
+        } else if ([PLACEHOLDER isEqualToString:letter]) {
+            [self setAttributedStringForWord:[[self.hangmanLabel.text substringToIndex:letterIndexTapped] stringByAppendingString:[self.letter stringByAppendingString:[self.hangmanLabel.text substringFromIndex:letterIndexTapped+1]]] inLabel:nil font:nil];
+            changed=YES;
+        } else {
+            defineOrScroll();
+        }
+        if ([wordTapped rangeOfString:PLACEHOLDER].length==1) {
+            defineOrScroll();
+        }
+        if (changed) {
+            self.hangman.hangman=self.hangmanLabel.text;
+            self.hangman=self.hangman;
+        }
+        
+    } else {
+        //find out what word was tapped and if word is completed, display definition.
+        //also scroll to possiblewordtable for word tapped
+        
+        defineOrScroll();
     }
 }
 
@@ -274,9 +286,38 @@
 }
 
 - (void)viewWillAppear:(BOOL)animated {
+    self.keyboardView.displaysStats=[HMSettings displayStats]&&!self.computerThought;
+    self.wordsScrollView.hidden=(self.computerThought || ![HMSettings displayStats]);
+    if (self.computerThought||![HMSettings displayStats]){
+        [self.wordsPageControl removeFromSuperview];
+    }
+    else if (!self.wordsPageControl.superview) {
+        [self.view addSubview:self.wordsPageControl];
+    }
     [self.keyboardView reloadData];
     [super viewWillAppear:animated];
     [self changeHangmanLabelSize];
+    if ([HMSettings displayStats] && !self.computerThought) {
+        [self.indicator startAnimating];
+        [self.wordsTableViews makeObjectsPerformSelector:@selector(removeFromSuperview)];
+        self.wordsTableViews=nil;
+        [self.hangman loadWithCompletion:^{
+            for (UITableView *tableView in self.wordsTableViews) {
+                [tableView reloadData];
+            }
+            for (UITableView *view in self.wordsTableViews) {
+                [view flashScrollIndicators];
+            }
+            [self.wordsScrollView flashScrollIndicators];
+            [self.indicator stopAnimating];
+            [self.keyboardView reloadData];
+            
+            self.title=[NSString stringWithFormat:@"%g", [self.hangman allPhraseCount]];
+        }];
+    }
+    if (!self.computerThought) {
+        self.title=nil;
+    }
 }
 
 - (NSArray *)wordsTableViews {
@@ -310,16 +351,19 @@
 - (void)newGame:(HMNewGameViewController *)game startedWithHangman:(HMObject *)hangman createdByComputer:(BOOL)computer {
     self.parCalculated=NO;
     [self dismissViewControllerAnimated:YES completion:^{
-        self.keyboardView.displaysStats=!computer;
-        self.wordsScrollView.hidden=computer;
-        self.possibilitiesCountLabel.hidden=computer;
-        if (computer) [self.wordsPageControl removeFromSuperview];
-        else [self.view addSubview:self.wordsPageControl];
+        self.computerThought=computer;
+        self.keyboardView.displaysStats=(!computer && [HMSettings displayStats]);
+        self.wordsScrollView.hidden=(computer || ![HMSettings displayStats]);
+        if (computer||![HMSettings displayStats]){
+            [self.wordsPageControl removeFromSuperview];
+        }
+        else {
+            [self.view addSubview:self.wordsPageControl];
+        }
         self.hangmanLabel.superview.hidden=computer;
         self.computerWordsTableView.hidden=!computer;
-        self.parLabel.hidden=!computer;
-        if (!self.parLabel.hidden) {
-            self.parLabel.text=nil;
+        if (computer) {
+            self.title=nil;
             [[[NSOperationQueue alloc] init] addOperationWithBlock:^{
                 NSString *start = hangman.knownSolution;
                 int par = [HMObject parForPhrase:start];//this takes a while
@@ -340,9 +384,9 @@
 
 - (void)updateParLabel {
     if (self.parCalculated && self.par>=0) {
-        self.parLabel.text=[NSString stringWithFormat:@"%d (par %d)", self.hangman.guessedLetters.count, self.par];
+        self.title=[NSString stringWithFormat:@"%d (par %d)", self.hangman.guessedLetters.count, self.par];
     } else {
-        self.parLabel.text=[NSString stringWithFormat:@"%d", self.hangman.guessedLetters.count];
+        self.title=[NSString stringWithFormat:@"%d", self.hangman.guessedLetters.count];
     }
 }
 
@@ -366,44 +410,84 @@
 
 - (void)viewDidLoad
 {
-    self.keyboardView.displaysStats=YES;
+    self.keyboardView.displaysStats=[HMSettings displayStats];
     
-    self.pageControl.numberOfPages=0;
-    self.hangman = [HMObject blankHangmanWithWords:@"deep thought"];
+    [self.drawerView removeAllParts];
+    self.hangman = [HMObject blankHangmanWithWords:[HMObject randomSpecialPhrase]];
     [self.hangmanLabel addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(tap:)]];
+    self.guessLabel.text=nil;
+    
+    UIActivityIndicatorView *indicator = self.indicator;
+    [indicator removeFromSuperview];
+    [self.navigationController.navigationBar addSubview:indicator];
+    indicator.center=CGPointMake(self.navigationController.navigationBar.bounds.size.width/2, self.navigationController.navigationBar.bounds.size.height/2);
     
     [super viewDidLoad];
 	// Do any additional setup after loading the view, typically from a nib.
 }
 
+//label can be nil, default is for hangmanlabel. font can be nil, default is label's font
+- (void)setAttributedStringForWord:(NSString *)word inLabel:(UILabel *)label font:(UIFont *)font {
+    if (!label) {
+        label=self.hangmanLabel;
+    }
+    if (!font) {
+        font=label.font;
+    }
+    
+    if ([label respondsToSelector:@selector(setAttributedText:)]) {
+        NSMutableAttributedString *attributedWord = [[NSMutableAttributedString alloc] initWithString:word attributes:@{ NSFontAttributeName : font, NSForegroundColorAttributeName : [UIColor blackColor]}];
+        for (NSRange range=NSMakeRange(0, 1); range.location<word.length; range.location++) {
+            NSString *character = [word substringWithRange:range];
+            if ([character isEqualToString:PLACEHOLDER]) {
+                [attributedWord removeAttribute:NSForegroundColorAttributeName range:range];
+                [attributedWord addAttributes:@{NSForegroundColorAttributeName: [UIColor redColor]} range:range];
+            } else if ([character isEqualToString:self.letter]) {
+                [attributedWord removeAttribute:NSForegroundColorAttributeName range:range];
+                [attributedWord addAttributes:@{NSForegroundColorAttributeName: [UIColor blueColor]} range:range];
+            }
+        }
+        label.attributedText=[attributedWord copy];
+    }
+    
+    else {
+        label.font=font;
+        label.text=word;
+    }
+}
+
 - (void)setHangman:(HMObject *)hangman {
     HMObject *oldHangman = _hangman;
     _hangman = hangman;
-    self.hangmanLabel.text = hangman.hangman;
+    [self setAttributedStringForWord:hangman.hangman inLabel:self.hangmanLabel font:self.hangmanLabel.font];
     
-    self.pageControl.numberOfPages = hangman.lettersGuessedWrong.count;
+    [self.drawerView setPartCount:hangman.lettersGuessedWrong.count];
     
-    if (self.keyboardView.displaysStats) {
+    if (!self.computerThought) {
         
-        self.possibilitiesCountLabel.text=nil;
-        [self.indicator startAnimating];
-        [hangman loadWithCompletion:^{
-            if (![oldHangman sameWordLengthsAsHangman:hangman]) {
-                [self.wordsTableViews makeObjectsPerformSelector:@selector(removeFromSuperview)];
-                self.wordsTableViews=nil;
-            }
-            for (UITableView *tableView in self.wordsTableViews) {
-                [tableView reloadData];
-            }
-            for (UITableView *view in self.wordsTableViews) {
-                [view flashScrollIndicators];
-            }
-            [self.wordsScrollView flashScrollIndicators];
-            [self.indicator stopAnimating];
-            [self.keyboardView reloadData];
-            
-            self.possibilitiesCountLabel.text=[NSString stringWithFormat:@"%g", [hangman allPhraseCount]];
-        }];
+        self.title=nil;
+        
+        if ([HMSettings displayStats]) {
+            [self.indicator startAnimating];
+            [hangman loadWithCompletion:^{
+                if (![oldHangman sameWordLengthsAsHangman:hangman]) {
+                    [self.wordsTableViews makeObjectsPerformSelector:@selector(removeFromSuperview)];
+                    self.wordsTableViews=nil;
+                }
+                for (UITableView *tableView in self.wordsTableViews) {
+                    [tableView reloadData];
+                }
+                for (UITableView *view in self.wordsTableViews) {
+                    [view flashScrollIndicators];
+                }
+                [self.wordsScrollView flashScrollIndicators];
+                [self.indicator stopAnimating];
+                [self.keyboardView reloadData];
+                
+                self.title=[NSString stringWithFormat:@"%g", [hangman allPhraseCount]];
+            }];
+        }
+        
     } else {
         [self.computerWordsTableView reloadData];
         [self.computerWordsTableView flashScrollIndicators];
@@ -449,13 +533,18 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"hi"];
     if (tableView==self.computerWordsTableView) {
-        cell.textLabel.text=self.hangman.words[indexPath.row];
-        cell.textLabel.font=[self.hangmanLabel.font fontWithSize:cell.textLabel.font.pointSize];
+        //cell.textLabel.text=self.hangman.words[indexPath.row];
+        NSString *word = self.hangman.words[indexPath.row];
+        UIFont *font = [self.hangmanLabel.font fontWithSize:cell.textLabel.font.pointSize];
+        
+        [self setAttributedStringForWord:word inLabel:cell.textLabel font:font];
         cell.textLabel.textAlignment=NSTextAlignmentCenter;
+        
     } else if (self.hangman.hasLoaded) {
         NSArray *possibles = [self.hangman possibles][[self.wordsTableViews indexOfObject:tableView]];
         if (indexPath.row<possibles.count) {
-            cell.textLabel.text = possibles[indexPath.row];
+            //cell.textLabel.text = possibles[indexPath.row];
+            [self setAttributedStringForWord:possibles[indexPath.row] inLabel:cell.textLabel font:[self.hangmanLabel.font fontWithSize:cell.textLabel.font.pointSize]];
         }
     }
     
@@ -511,9 +600,16 @@
 }
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
-    if ([segue.destinationViewController respondsToSelector:@selector(setDelegate:)]) {
-        [segue.destinationViewController setDelegate:self];
+    id delegateResponder;
+    if ([segue.destinationViewController isKindOfClass:[UINavigationController class]]) {
+        UIViewController *controller = [[segue.destinationViewController viewControllers] lastObject];
+        if ([controller respondsToSelector:@selector(setDelegate:)]) {
+            delegateResponder=controller;
+        }
+    } else if ([segue.destinationViewController respondsToSelector:@selector(setDelegate:)]) {
+        delegateResponder=segue.destinationViewController;
     }
+    [delegateResponder setDelegate:self];
 }
 
 - (void)copy:(id)sender {

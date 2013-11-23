@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9B0AF57117F38C7B001BF638 /* HMDrawerView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B0AF57017F38C7B001BF638 /* HMDrawerView.m */; };
+		9B0AF57217F38C7B001BF638 /* HMDrawerView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B0AF57017F38C7B001BF638 /* HMDrawerView.m */; };
 		9B1BFD9D176DEB230029CB8B /* enable1.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9B1BFD9C176DEB230029CB8B /* enable1.txt */; };
 		9B315663176CCFAA00FA60B6 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315662176CCFAA00FA60B6 /* UIKit.framework */; };
 		9B315665176CCFAA00FA60B6 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315664176CCFAA00FA60B6 /* Foundation.framework */; };
@@ -49,6 +51,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		9B0AF56F17F38C7B001BF638 /* HMDrawerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMDrawerView.h; sourceTree = "<group>"; };
+		9B0AF57017F38C7B001BF638 /* HMDrawerView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMDrawerView.m; sourceTree = "<group>"; };
 		9B1BFD9C176DEB230029CB8B /* enable1.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = enable1.txt; sourceTree = "<group>"; };
 		9B31565F176CCFAA00FA60B6 /* Hangmaner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Hangmaner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B315662176CCFAA00FA60B6 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
@@ -167,6 +171,8 @@
 				9B64C7E717911A1000C85F44 /* HMSettings.m */,
 				9B64C7EA17911FE000C85F44 /* HMSettingsViewController.h */,
 				9B64C7EB17911FE000C85F44 /* HMSettingsViewController.m */,
+				9B0AF56F17F38C7B001BF638 /* HMDrawerView.h */,
+				9B0AF57017F38C7B001BF638 /* HMDrawerView.m */,
 				9B3156A3176CD62400FA60B6 /* words.txt */,
 				9B1BFD9C176DEB230029CB8B /* enable1.txt */,
 				9B315669176CCFAA00FA60B6 /* Supporting Files */,
@@ -255,6 +261,11 @@
 				CLASSPREFIX = HM;
 				LastUpgradeCheck = 0460;
 				ORGANIZATIONNAME = "Ship Shape";
+				TargetAttributes = {
+					9B31565E176CCFAA00FA60B6 = {
+						DevelopmentTeam = DH36U6763S;
+					};
+				};
 			};
 			buildConfigurationList = 9B31565A176CCFAA00FA60B6 /* Build configuration list for PBXProject "Hangmaner" */;
 			compatibilityVersion = "Xcode 3.2";
@@ -322,6 +333,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				9B64C7EC17911FE000C85F44 /* HMSettingsViewController.m in Sources */,
+				9B0AF57117F38C7B001BF638 /* HMDrawerView.m in Sources */,
 				9B7DBA241790D3C8002CE6BC /* HMKeyboardView.m in Sources */,
 				9B62187A1781E9100035CD99 /* NSArray+Convenience.m in Sources */,
 				9B31566F176CCFAA00FA60B6 /* main.m in Sources */,
@@ -341,6 +353,7 @@
 				9B7DBA251790D3C8002CE6BC /* HMKeyboardView.m in Sources */,
 				9B315697176CCFAB00FA60B6 /* HangmanerTests.m in Sources */,
 				9B64C7ED17911FE000C85F44 /* HMSettingsViewController.m in Sources */,
+				9B0AF57217F38C7B001BF638 /* HMDrawerView.m in Sources */,
 				9B64C7E917911A1000C85F44 /* HMSettings.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -403,8 +416,8 @@
 				CLANG_WARN_ENUM_CONVERSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek";
 				COPY_PHASE_STRIP = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -419,6 +432,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				ONLY_ACTIVE_ARCH = YES;
+				PROVISIONING_PROFILE = "";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -436,8 +450,8 @@
 				CLANG_WARN_ENUM_CONVERSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek";
 				COPY_PHASE_STRIP = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
@@ -445,6 +459,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
+				PROVISIONING_PROFILE = "";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
@@ -454,11 +469,14 @@
 		9B31569B176CCFAB00FA60B6 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Hangmaner/Hangmaner-Prefix.pch";
 				INFOPLIST_FILE = "Hangmaner/Hangmaner-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Debug;
@@ -466,11 +484,14 @@
 		9B31569C176CCFAB00FA60B6 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Hangmaner/Hangmaner-Prefix.pch";
 				INFOPLIST_FILE = "Hangmaner/Hangmaner-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;

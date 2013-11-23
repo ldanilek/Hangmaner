@@ -21,6 +21,8 @@
 - (NSArray *)lettersForRow:(int)row;
 - (int)maxColumnCount;
 
+- (BOOL)hasLoaded;//don't make all letters flash into a certain state while loading and then flash back
+
 @end
 
 @protocol HMKeyboardDelegate <NSObject>
