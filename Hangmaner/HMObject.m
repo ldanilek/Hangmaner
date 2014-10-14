@@ -165,7 +165,7 @@
     NSArray *separated = [letters componentsSeparatedByString:WORD_SEPARATOR];
     NSMutableArray *configs = [NSMutableArray array];
     for (NSString *num in separated) {
-        [configs addObject:[self placeholderWithLength:[num integerValue]]];
+        [configs addObject:[self placeholderWithLength:(int)[num integerValue]]];
     }
     return [self hangmanWithConfiguration:[configs componentsJoinedByString:WORD_SEPARATOR]];
 }
@@ -174,7 +174,7 @@
     NSMutableString *config = [NSMutableString string];
     NSArray *allwords =[words componentsSeparatedByString:WORD_SEPARATOR];
     for (NSString *word in allwords) {
-        [config appendString:[NSString stringWithFormat:@"%d", word.length]];
+        [config appendString:[NSString stringWithFormat:@"%d", (int)word.length]];
         if (word!=[allwords lastObject]) {
             [config appendString:WORD_SEPARATOR];
         }
@@ -514,7 +514,7 @@
     if (!_wordsOfLength) {
         NSMutableArray *wordsOfLength = [NSMutableArray array];
         for (NSString *word in [self words]) {
-            [wordsOfLength addObject:[self wordsOfLength:word.length]];
+            [wordsOfLength addObject:[self wordsOfLength:(int)word.length]];
         }
         _wordsOfLength = [wordsOfLength copy];
     }

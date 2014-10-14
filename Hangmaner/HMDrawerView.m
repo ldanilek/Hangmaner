@@ -27,7 +27,7 @@
 }
 
 - (void)addPart {
-    [self addPart:self.partPaths.count];
+    [self addPart:(int)self.partPaths.count];
 }
 
 - (void)removePart {
@@ -294,7 +294,7 @@
 }
 
 - (int)partCount {
-    return self.partPaths.count;
+    return (int)self.partPaths.count;
 }
 
 // Only override drawRect: if you perform custom drawing.

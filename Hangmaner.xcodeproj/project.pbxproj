@@ -21,13 +21,11 @@
 		9B315679176CCFAB00FA60B6 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B315678176CCFAB00FA60B6 /* Default-568h@2x.png */; };
 		9B31567C176CCFAB00FA60B6 /* MainStoryboard_iPhone.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9B31567A176CCFAB00FA60B6 /* MainStoryboard_iPhone.storyboard */; };
 		9B31567F176CCFAB00FA60B6 /* MainStoryboard_iPad.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9B31567D176CCFAB00FA60B6 /* MainStoryboard_iPad.storyboard */; };
-		9B31568A176CCFAB00FA60B6 /* SenTestingKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315689176CCFAB00FA60B6 /* SenTestingKit.framework */; };
 		9B31568B176CCFAB00FA60B6 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315662176CCFAA00FA60B6 /* UIKit.framework */; };
 		9B31568C176CCFAB00FA60B6 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315664176CCFAA00FA60B6 /* Foundation.framework */; };
 		9B315694176CCFAB00FA60B6 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9B315692176CCFAB00FA60B6 /* InfoPlist.strings */; };
 		9B315697176CCFAB00FA60B6 /* HangmanerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B315696176CCFAB00FA60B6 /* HangmanerTests.m */; };
 		9B3156A2176CD4F100FA60B6 /* HMObject.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3156A1176CD4F100FA60B6 /* HMObject.m */; };
-		9B3156A4176CD62400FA60B6 /* words.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9B3156A3176CD62400FA60B6 /* words.txt */; };
 		9B3156AA176CF9CF00FA60B6 /* HMAboutViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3156A9176CF9CF00FA60B6 /* HMAboutViewController.m */; };
 		9B3156AD176D27DE00FA60B6 /* HMNewGameViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B3156AC176D27DE00FA60B6 /* HMNewGameViewController.m */; };
 		9B62187A1781E9100035CD99 /* NSArray+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B6218791781E9100035CD99 /* NSArray+Convenience.m */; };
@@ -38,6 +36,8 @@
 		9B64C7ED17911FE000C85F44 /* HMSettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B64C7EB17911FE000C85F44 /* HMSettingsViewController.m */; };
 		9B7DBA241790D3C8002CE6BC /* HMKeyboardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7DBA231790D3C8002CE6BC /* HMKeyboardView.m */; };
 		9B7DBA251790D3C8002CE6BC /* HMKeyboardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7DBA231790D3C8002CE6BC /* HMKeyboardView.m */; };
+		9B81DAD718F34AA000EACE29 /* iAd.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B81DAD618F34AA000EACE29 /* iAd.framework */; };
+		9BC648441841373900653623 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9BC648431841373900653623 /* Images.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -69,15 +69,13 @@
 		9B315678176CCFAB00FA60B6 /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
 		9B31567B176CCFAB00FA60B6 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPhone.storyboard; sourceTree = "<group>"; };
 		9B31567E176CCFAB00FA60B6 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPad.storyboard; sourceTree = "<group>"; };
-		9B315688176CCFAB00FA60B6 /* HangmanerTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HangmanerTests.octest; sourceTree = BUILT_PRODUCTS_DIR; };
-		9B315689176CCFAB00FA60B6 /* SenTestingKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SenTestingKit.framework; path = Library/Frameworks/SenTestingKit.framework; sourceTree = DEVELOPER_DIR; };
+		9B315688176CCFAB00FA60B6 /* HangmanerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HangmanerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B315691176CCFAB00FA60B6 /* HangmanerTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "HangmanerTests-Info.plist"; sourceTree = "<group>"; };
 		9B315693176CCFAB00FA60B6 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		9B315695176CCFAB00FA60B6 /* HangmanerTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HangmanerTests.h; sourceTree = "<group>"; };
 		9B315696176CCFAB00FA60B6 /* HangmanerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HangmanerTests.m; sourceTree = "<group>"; };
 		9B3156A0176CD4F100FA60B6 /* HMObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMObject.h; sourceTree = "<group>"; };
 		9B3156A1176CD4F100FA60B6 /* HMObject.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMObject.m; sourceTree = "<group>"; };
-		9B3156A3176CD62400FA60B6 /* words.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = words.txt; sourceTree = "<group>"; };
 		9B3156A8176CF9CF00FA60B6 /* HMAboutViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMAboutViewController.h; sourceTree = "<group>"; };
 		9B3156A9176CF9CF00FA60B6 /* HMAboutViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMAboutViewController.m; sourceTree = "<group>"; };
 		9B3156AB176D27DD00FA60B6 /* HMNewGameViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMNewGameViewController.h; sourceTree = "<group>"; };
@@ -92,6 +90,8 @@
 		9B64C7EB17911FE000C85F44 /* HMSettingsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMSettingsViewController.m; sourceTree = "<group>"; };
 		9B7DBA221790D3C8002CE6BC /* HMKeyboardView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMKeyboardView.h; sourceTree = "<group>"; };
 		9B7DBA231790D3C8002CE6BC /* HMKeyboardView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMKeyboardView.m; sourceTree = "<group>"; };
+		9B81DAD618F34AA000EACE29 /* iAd.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = iAd.framework; path = System/Library/Frameworks/iAd.framework; sourceTree = SDKROOT; };
+		9BC648431841373900653623 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,6 +99,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9B81DAD718F34AA000EACE29 /* iAd.framework in Frameworks */,
 				9B315663176CCFAA00FA60B6 /* UIKit.framework in Frameworks */,
 				9B315665176CCFAA00FA60B6 /* Foundation.framework in Frameworks */,
 				9B315667176CCFAA00FA60B6 /* CoreGraphics.framework in Frameworks */,
@@ -109,7 +110,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9B31568A176CCFAB00FA60B6 /* SenTestingKit.framework in Frameworks */,
 				9B31568B176CCFAB00FA60B6 /* UIKit.framework in Frameworks */,
 				9B31568C176CCFAB00FA60B6 /* Foundation.framework in Frameworks */,
 			);
@@ -132,7 +132,7 @@
 			isa = PBXGroup;
 			children = (
 				9B31565F176CCFAA00FA60B6 /* Hangmaner.app */,
-				9B315688176CCFAB00FA60B6 /* HangmanerTests.octest */,
+				9B315688176CCFAB00FA60B6 /* HangmanerTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -140,10 +140,10 @@
 		9B315661176CCFAA00FA60B6 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				9B81DAD618F34AA000EACE29 /* iAd.framework */,
 				9B315662176CCFAA00FA60B6 /* UIKit.framework */,
 				9B315664176CCFAA00FA60B6 /* Foundation.framework */,
 				9B315666176CCFAA00FA60B6 /* CoreGraphics.framework */,
-				9B315689176CCFAB00FA60B6 /* SenTestingKit.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -173,8 +173,8 @@
 				9B64C7EB17911FE000C85F44 /* HMSettingsViewController.m */,
 				9B0AF56F17F38C7B001BF638 /* HMDrawerView.h */,
 				9B0AF57017F38C7B001BF638 /* HMDrawerView.m */,
-				9B3156A3176CD62400FA60B6 /* words.txt */,
 				9B1BFD9C176DEB230029CB8B /* enable1.txt */,
+				9BC648431841373900653623 /* Images.xcassets */,
 				9B315669176CCFAA00FA60B6 /* Supporting Files */,
 			);
 			path = Hangmaner;
@@ -249,8 +249,8 @@
 			);
 			name = HangmanerTests;
 			productName = HangmanerTests;
-			productReference = 9B315688176CCFAB00FA60B6 /* HangmanerTests.octest */;
-			productType = "com.apple.product-type.bundle";
+			productReference = 9B315688176CCFAB00FA60B6 /* HangmanerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -259,6 +259,7 @@
 			isa = PBXProject;
 			attributes = {
 				CLASSPREFIX = HM;
+				LastTestingUpgradeCheck = 0600;
 				LastUpgradeCheck = 0460;
 				ORGANIZATIONNAME = "Ship Shape";
 				TargetAttributes = {
@@ -290,6 +291,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9BC648441841373900653623 /* Images.xcassets in Resources */,
 				9B31566D176CCFAA00FA60B6 /* InfoPlist.strings in Resources */,
 				9B1BFD9D176DEB230029CB8B /* enable1.txt in Resources */,
 				9B315675176CCFAB00FA60B6 /* Default.png in Resources */,
@@ -297,7 +299,6 @@
 				9B315679176CCFAB00FA60B6 /* Default-568h@2x.png in Resources */,
 				9B31567C176CCFAB00FA60B6 /* MainStoryboard_iPhone.storyboard in Resources */,
 				9B31567F176CCFAB00FA60B6 /* MainStoryboard_iPad.storyboard in Resources */,
-				9B3156A4176CD62400FA60B6 /* words.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -469,8 +470,10 @@
 		9B31569B176CCFAB00FA60B6 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Hangmaner/Hangmaner-Prefix.pch";
 				INFOPLIST_FILE = "Hangmaner/Hangmaner-Info.plist";
@@ -484,8 +487,10 @@
 		9B31569C176CCFAB00FA60B6 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Hangmaner/Hangmaner-Prefix.pch";
 				INFOPLIST_FILE = "Hangmaner/Hangmaner-Info.plist";
@@ -503,13 +508,13 @@
 				FRAMEWORK_SEARCH_PATHS = (
 					"\"$(SDKROOT)/Developer/Library/Frameworks\"",
 					"\"$(DEVELOPER_LIBRARY_DIR)/Frameworks\"",
+					"$(inherited)",
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Hangmaner/Hangmaner-Prefix.pch";
 				INFOPLIST_FILE = "HangmanerTests/HangmanerTests-Info.plist";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUNDLE_LOADER)";
-				WRAPPER_EXTENSION = octest;
 			};
 			name = Debug;
 		};
@@ -520,13 +525,13 @@
 				FRAMEWORK_SEARCH_PATHS = (
 					"\"$(SDKROOT)/Developer/Library/Frameworks\"",
 					"\"$(DEVELOPER_LIBRARY_DIR)/Frameworks\"",
+					"$(inherited)",
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Hangmaner/Hangmaner-Prefix.pch";
 				INFOPLIST_FILE = "HangmanerTests/HangmanerTests-Info.plist";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUNDLE_LOADER)";
-				WRAPPER_EXTENSION = octest;
 			};
 			name = Release;
 		};

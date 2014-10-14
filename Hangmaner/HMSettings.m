@@ -14,7 +14,7 @@
 #define DISPLAY_STATS_KEY @"display statistics"
 
 + (HMKeyboardLayout)keyboardLayout {
-    return [[NSUserDefaults standardUserDefaults] integerForKey:KEYBOARD_KEY];
+    return (HMKeyboardLayout)[[NSUserDefaults standardUserDefaults] integerForKey:KEYBOARD_KEY];
 }
 
 + (BOOL)setKeyboardLayout:(HMKeyboardLayout)layout {

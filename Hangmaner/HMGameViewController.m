@@ -157,7 +157,7 @@
 - (int)maxColumnCount {
     int max = 0;
     for (int row=0; row<[self rowCount]; row++) {
-        max = MAX(max, [self lettersForRow:row].count);
+        max = (int)MAX(max, [self lettersForRow:row].count);
     }
     return max;
 }
@@ -322,7 +322,7 @@
 
 - (NSArray *)wordsTableViews {
     if (!_wordsTableViews) {
-        NSMutableArray *tableViews = [NSMutableArray array];
+        _wordsTableViews = [NSArray array];
         int tableViewWidth = self.wordsScrollView.frame.size.width;
         double pagesPerTable = 1;
         if (tableViewWidth>500 && self.hangman.possibles.count>1) {
@@ -333,9 +333,9 @@
             UITableView *tableView = [[UITableView alloc] initWithFrame:CGRectMake(i*tableViewWidth, 0, tableViewWidth, self.wordsScrollView.frame.size.height) style:UITableViewStylePlain];
             tableView.dataSource=self;
             tableView.delegate=self;
+            _wordsTableViews = [_wordsTableViews arrayByAddingObject:tableView];
             [self.wordsScrollView addSubview:tableView];
             [self.wordsScrollView setContentSize:CGSizeMake(tableViewWidth*(i+1), self.wordsScrollView.frame.size.height)];
-            [tableViews addObject:tableView];
             
             self.self.self.wordsPageControl.numberOfPages=i*pagesPerTable+1;
         }
@@ -343,7 +343,6 @@
         self.wordsScrollView.delegate=self;
         self.wordsScrollView.showsHorizontalScrollIndicator=NO;
         self.wordsScrollView.showsVerticalScrollIndicator=NO;
-        _wordsTableViews=[tableViews copy];
     }
     return _wordsTableViews;
 }
@@ -366,7 +365,7 @@
             self.title=nil;
             [[[NSOperationQueue alloc] init] addOperationWithBlock:^{
                 NSString *start = hangman.knownSolution;
-                int par = [HMObject parForPhrase:start];//this takes a while
+                int par = (int)[HMObject parForPhrase:start];//this takes a while
                 if ([self.hangman.knownSolution isEqualToString:start]) {//a new game might have started in the meantime with a different par
                     self.par=par;
                     self.parCalculated=YES;
@@ -384,9 +383,9 @@
 
 - (void)updateParLabel {
     if (self.parCalculated && self.par>=0) {
-        self.title=[NSString stringWithFormat:@"%d (par %d)", self.hangman.guessedLetters.count, self.par];
+        self.title=[NSString stringWithFormat:@"%d (par %d)", (int)self.hangman.guessedLetters.count, self.par];
     } else {
-        self.title=[NSString stringWithFormat:@"%d", self.hangman.guessedLetters.count];
+        self.title=[NSString stringWithFormat:@"%d", (int)self.hangman.guessedLetters.count];
     }
 }
 
@@ -461,7 +460,7 @@
     _hangman = hangman;
     [self setAttributedStringForWord:hangman.hangman inLabel:self.hangmanLabel font:self.hangmanLabel.font];
     
-    [self.drawerView setPartCount:hangman.lettersGuessedWrong.count];
+    [self.drawerView setPartCount:(int)hangman.lettersGuessedWrong.count];
     
     if (!self.computerThought) {
         
@@ -516,18 +515,18 @@
     if (!self.hangman.hasLoaded) {
         return @"Possible words";
     }
-    int count = [self.hangman.possibles[[self.wordsTableViews indexOfObject:tableView]] count];
+    int count = (int)[self.hangman.possibles[[self.wordsTableViews indexOfObject:tableView]] count];
     return count>1?(self.wordsTableViews.count>1?[NSString stringWithFormat:@"Possible words (%d)", count]:@"Possible words"):@"Possible word";
 }
 
-- (int)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     if (tableView==self.computerWordsTableView) {
-        return self.hangman.words.count;
+        return (int)self.hangman.words.count;
     }
     if (!self.hangman.hasLoaded) {
         return 0;
     }
-    return /*tableView==self.lettersTable? [self.hangman bestLetters].count : */[self.hangman.possibles[[self.wordsTableViews indexOfObject:tableView]] count];
+    return [self.hangman.possibles[[self.wordsTableViews indexOfObject:tableView]] count];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -609,7 +608,7 @@
     } else if ([segue.destinationViewController respondsToSelector:@selector(setDelegate:)]) {
         delegateResponder=segue.destinationViewController;
     }
-    [delegateResponder setDelegate:self];
+    [(HMNewGameViewController *)delegateResponder setDelegate:self];
 }
 
 - (void)copy:(id)sender {

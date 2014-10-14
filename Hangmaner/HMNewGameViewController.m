@@ -7,8 +7,9 @@
 //
 
 #import "HMNewGameViewController.h"
+#import <iAd/iAd.h>
 
-@interface HMNewGameViewController () <UITextFieldDelegate, UIScrollViewDelegate, UIPickerViewDataSource, UIPickerViewDelegate> {
+@interface HMNewGameViewController () <UITextFieldDelegate, UIScrollViewDelegate, UIPickerViewDataSource, UIPickerViewDelegate, ADBannerViewDelegate> {
     int textChanges;
 }
 @property (weak, nonatomic) IBOutlet UIScrollView *scrollView;
@@ -20,6 +21,11 @@
 @end
 
 @implementation HMNewGameViewController
+
+- (void)bannerView:(ADBannerView *)banner didFailToReceiveAdWithError:(NSError *)error {
+    NSLog(@"Error loading ad: %@", error);
+    [banner removeFromSuperview];
+}
 
 - (int)selectedComputerWordCount {
     if (!_selectedComputerWordCount) {
@@ -65,7 +71,7 @@
 - (void)loadCustomWordDifficulty:(NSString *)phrase {
     int changeCount = textChanges;
     [self.queue addOperationWithBlock:^{
-        NSString *difficulty = [NSString stringWithFormat:@"%d", [HMObject wrongGuessesWhenLogicallySolvingForPhrase:phrase]];
+        NSString *difficulty = [NSString stringWithFormat:@"%d", (int)[HMObject wrongGuessesWhenLogicallySolvingForPhrase:phrase]];
         if ([difficulty hasPrefix:@"-"]) {
             difficulty = @"∞";
         }
@@ -115,7 +121,7 @@
     int currentRandomizeCount = self.randomizeCounter;
     [queue cancelAllOperations];
     [queue addOperationWithBlock:^{
-        NSString *difficulty = [NSString stringWithFormat:@"%d", [HMObject wrongGuessesWhenLogicallySolvingForPhrase:randomWord]];
+        NSString *difficulty = [NSString stringWithFormat:@"%d", (int)[HMObject wrongGuessesWhenLogicallySolvingForPhrase:randomWord]];
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             if (currentRandomizeCount==self.randomizeCounter) {
                 self.randomDifficultyLabel.text=difficulty;
@@ -127,6 +133,7 @@
 
 - (void)viewDidLoad
 {
+    self.canDisplayBannerAds=YES;
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(textChanged:) name:UITextFieldTextDidChangeNotification object:nil];
     [self.letterCountField becomeFirstResponder];
     [self randomize:nil];
@@ -138,7 +145,7 @@
 
 - (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
     self.segmentedControl.selectedSegmentIndex=scrollView.contentOffset.x/scrollView.frame.size.width;
-    [self setKeyboardForIndex:self.segmentedControl.selectedSegmentIndex delay:NO];
+    [self setKeyboardForIndex:(int)self.segmentedControl.selectedSegmentIndex delay:NO];
 }
 
 - (void)dismissKeyboard {
@@ -186,7 +193,7 @@
 
 - (IBAction)segmentedControlChanged:(UISegmentedControl *)sender {
     [self.scrollView scrollRectToVisible:CGRectMake(self.scrollView.frame.size.width*[sender selectedSegmentIndex], 0, self.scrollView.frame.size.width, self.scrollView.frame.size.height) animated:YES];
-    [self setKeyboardForIndex:[sender selectedSegmentIndex] delay:YES];
+    [self setKeyboardForIndex:(int)[sender selectedSegmentIndex] delay:YES];
 }
 
 #define MAX_WORDS 20
@@ -196,7 +203,7 @@
 }
 
 - (NSString *)pickerView:(UIPickerView *)pickerView titleForRow:(NSInteger)row forComponent:(NSInteger)component {
-    return [NSString stringWithFormat:@"%d", row+1];
+    return [NSString stringWithFormat:@"%d", (int)row+1];
 }
 
 - (NSInteger)numberOfComponentsInPickerView:(UIPickerView *)pickerView {
@@ -208,7 +215,7 @@
 }
 
 - (void)pickerView:(UIPickerView *)pickerView didSelectRow:(NSInteger)row inComponent:(NSInteger)component {
-    self.selectedComputerWordCount=row+1;
+    self.selectedComputerWordCount=(int)row+1;
 }
 
 @end

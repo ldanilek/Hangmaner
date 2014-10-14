@@ -33,7 +33,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "9B315687176CCFAB00FA60B6"
-               BuildableName = "HangmanerTests.octest"
+               BuildableName = "HangmanerTests.xctest"
                BlueprintName = "HangmanerTests"
                ReferencedContainer = "container:Hangmaner.xcodeproj">
             </BuildableReference>

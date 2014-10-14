@@ -6,8 +6,8 @@
 //  Copyright (c) 2013 Ship Shape. All rights reserved.
 //
 
-#import <SenTestingKit/SenTestingKit.h>
+#import <XCTest/XCTest.h>
 
-@interface HangmanerTests : SenTestCase
+@interface HangmanerTests : XCTestCase
 
 @end

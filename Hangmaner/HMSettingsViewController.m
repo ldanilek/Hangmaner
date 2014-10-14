@@ -48,7 +48,7 @@
 }
 
 - (void)pickerView:(UIPickerView *)pickerView didSelectRow:(NSInteger)row inComponent:(NSInteger)component {
-    [HMSettings setKeyboardLayout:row];
+    [HMSettings setKeyboardLayout:(HMKeyboardLayout)row];
 }
 
 - (IBAction)back:(id)sender {

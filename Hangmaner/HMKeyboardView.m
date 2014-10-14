@@ -24,7 +24,7 @@
 }
 
 - (int)offsetForRow:(int)row {
-    int columnsInRow = [self.dataSource lettersForRow:row].count;
+    int columnsInRow = (int)[self.dataSource lettersForRow:row].count;
     int totalKeyWidth = [self keyWidth]*columnsInRow;
     return (self.frame.size.width-totalKeyWidth)/2;
 }
