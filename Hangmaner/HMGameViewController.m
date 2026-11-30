@@ -479,7 +479,9 @@
     CGFloat labelWidth = MAX(availableWidth, ceil(textWidth) + horizontalPadding);
     self.hangmanLabel.frame = CGRectMake(0.0, self.hangmanLabel.frame.origin.y, labelWidth, self.hangmanLabel.frame.size.height);
     [scrollSuperview setContentSize:CGSizeMake(labelWidth, scrollSuperview.bounds.size.height)];
-    [scrollSuperview setContentOffset:CGPointZero animated:NO];
+    CGFloat maxOffsetX = MAX(0.0, labelWidth - availableWidth);
+    CGFloat clampedOffsetX = MIN(MAX(0.0, scrollSuperview.contentOffset.x), maxOffsetX);
+    [scrollSuperview setContentOffset:CGPointMake(clampedOffsetX, 0.0) animated:NO];
 }
 
 - (void)viewDidAppear:(BOOL)animated {
