@@ -730,6 +730,7 @@
 }
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    segue.destinationViewController.modalPresentationStyle = UIModalPresentationFullScreen;
     id delegateResponder = nil;
     if ([segue.destinationViewController isKindOfClass:[UINavigationController class]]) {
         UIViewController *controller = [[(UINavigationController *)segue.destinationViewController viewControllers] lastObject];
