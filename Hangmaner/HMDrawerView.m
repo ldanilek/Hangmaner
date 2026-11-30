@@ -11,10 +11,24 @@
 @interface HMDrawerView ()
 
 @property (nonatomic, strong) NSMutableArray *partPaths;
+@property (nonatomic) CGFloat lastLayoutWidth;
 
 @end
 
 @implementation HMDrawerView
+
+- (void)layoutSubviews {
+    [super layoutSubviews];
+    if (self.bounds.size.width != self.lastLayoutWidth) {
+        int count = self.partCount;
+        self.lastLayoutWidth = self.bounds.size.width;
+        [self.partPaths removeAllObjects];
+        for (int i = 0; i < count; i++) {
+            [self addPart:(unsigned int)i];
+        }
+        [self setNeedsDisplay];
+    }
+}
 
 - (void)setPartCount:(int)partCount {
     while (self.partCount>partCount) {
@@ -92,8 +106,8 @@
     CGFloat centerX = self.bounds.size.width/2;
     UIBezierPath *part = [UIBezierPath bezierPath];
     BOOL filled = NO;
-    UIColor *color = [UIColor blackColor];
-    BOOL iPad = UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad;
+    UIColor *color = [UIColor labelColor];
+    BOOL iPad = ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad);
     double scale = 1+iPad*IPAD_SCALE_INCREASE;
     
     CGPoint bodyTop = CGPointMake(centerX, scale*(HEAD_Y+HEAD_RADIUS));
