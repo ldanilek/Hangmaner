@@ -71,10 +71,11 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    self.view.backgroundColor = [UIColor systemBackgroundColor];
     [self.picker selectRow:[HMSettings keyboardLayout] inComponent:0 animated:NO];
-    self.picker.showsSelectionIndicator = YES;
-    self.displayStatsSwitch.on=[HMSettings displayStats];
-	// Do any additional setup after loading the view.
+    self.picker.accessibilityIdentifier = @"keyboardLayoutPicker";
+    self.displayStatsSwitch.on = [HMSettings displayStats];
+    self.displayStatsSwitch.accessibilityIdentifier = @"displayStatsSwitch";
 }
 
 - (void)didReceiveMemoryWarning
