@@ -20,6 +20,7 @@
 @property (nonatomic) NSUInteger loadGeneration;
 @property (nonatomic) CGSize lastLayoutSize;
 @property (nonatomic) CGFloat lastSafeAreaBottom;
+@property (nonatomic, strong) UIFont *baseHangmanFont;
 
 @end
 
@@ -383,6 +384,7 @@
         NSMutableArray *tables = [NSMutableArray array];
         for (NSUInteger i = 0; i < self.hangman.possibles.count; i++) {
             UITableView *tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
+            tableView.accessibilityIdentifier = [NSString stringWithFormat:@"possibleWordsTable_%lu", (unsigned long)i];
             [tables addObject:tableView];
         }
         _wordsTableViews = [tables copy];
@@ -451,13 +453,33 @@
     if (!self.hangmanLabel.text.length || !self.hangmanLabel.font) {
         return;
     }
-    CGFloat textWidth = [self.hangmanLabel.text sizeWithAttributes:@{NSFontAttributeName: self.hangmanLabel.font}].width;
-    self.hangmanLabel.frame = CGRectMake(self.hangmanLabel.frame.origin.x, self.hangmanLabel.frame.origin.y, textWidth + 10.0, self.hangmanLabel.frame.size.height);
     UIScrollView *scrollSuperview = (UIScrollView *)self.hangmanLabel.superview;
-    [scrollSuperview setContentSize:self.hangmanLabel.bounds.size];
-    if (self.hangmanLabel.frame.size.width <= self.view.frame.size.width) {
-        [scrollSuperview setContentOffset:CGPointMake((self.hangmanLabel.bounds.size.width - scrollSuperview.bounds.size.width) / 2.0, 0) animated:NO];
+    CGFloat availableWidth = scrollSuperview.bounds.size.width > 0 ? scrollSuperview.bounds.size.width : self.view.bounds.size.width;
+    if (availableWidth <= 0) {
+        return;
     }
+
+    UIFont *baseFont = self.baseHangmanFont ?: self.hangmanLabel.font;
+    CGFloat baseWidth = [self.hangmanLabel.text sizeWithAttributes:@{NSFontAttributeName: baseFont}].width;
+    CGFloat horizontalPadding = 16.0;
+    CGFloat maxContentWidth = MAX(1.0, availableWidth - horizontalPadding);
+    UIFont *chosenFont = baseFont;
+    if (baseWidth > maxContentWidth && baseWidth > 0) {
+        CGFloat scaledSize = floor(baseFont.pointSize * (maxContentWidth / baseWidth));
+        scaledSize = MAX(16.0, MIN(baseFont.pointSize, scaledSize));
+        chosenFont = [UIFont fontWithName:baseFont.fontName size:scaledSize] ?: [UIFont monospacedSystemFontOfSize:scaledSize weight:UIFontWeightBold];
+    }
+
+    if (![self.hangmanLabel.font isEqual:chosenFont]) {
+        self.hangmanLabel.font = chosenFont;
+        [self setAttributedStringForWord:self.hangman.hangman inLabel:self.hangmanLabel font:chosenFont];
+    }
+
+    CGFloat textWidth = [self.hangmanLabel.text sizeWithAttributes:@{NSFontAttributeName: chosenFont}].width;
+    CGFloat labelWidth = MAX(availableWidth, ceil(textWidth) + horizontalPadding);
+    self.hangmanLabel.frame = CGRectMake(0.0, self.hangmanLabel.frame.origin.y, labelWidth, self.hangmanLabel.frame.size.height);
+    [scrollSuperview setContentSize:CGSizeMake(labelWidth, scrollSuperview.bounds.size.height)];
+    [scrollSuperview setContentOffset:CGPointZero animated:NO];
 }
 
 - (void)viewDidAppear:(BOOL)animated {
@@ -472,6 +494,9 @@
     [super viewDidLoad];
     self.view.backgroundColor = [UIColor systemBackgroundColor];
     self.computerWordsTableView.backgroundColor = [UIColor systemBackgroundColor];
+    self.baseHangmanFont = self.hangmanLabel.font;
+    self.wordsPageControl.currentPageIndicatorTintColor = [UIColor labelColor];
+    self.wordsPageControl.pageIndicatorTintColor = [UIColor secondaryLabelColor];
     self.hangmanLabel.accessibilityIdentifier = @"hangmanLabel";
     self.guessLabel.accessibilityIdentifier = @"guessLabel";
     self.computerWordsTableView.accessibilityIdentifier = @"computerWordsTableView";
@@ -581,7 +606,20 @@
         return @"Possible words";
     }
     int count = (int)[self.hangman.possibles[tableIndex] count];
-    return count > 1 ? (self.wordsTableViews.count > 1 ? [NSString stringWithFormat:@"Possible words (%d)", count] : @"Possible words") : @"Possible word";
+    NSUInteger wordLength = (tableIndex < self.hangman.words.count) ? [self.hangman.words[tableIndex] length] : 0;
+    if (self.wordsTableViews.count > 1) {
+        NSString *letterUnit = (wordLength == 1) ? @"letter" : @"letters";
+        return [NSString stringWithFormat:@"Word %lu of %lu (%lu %@) — %d possible",
+                (unsigned long)(tableIndex + 1),
+                (unsigned long)self.wordsTableViews.count,
+                (unsigned long)wordLength,
+                letterUnit,
+                count];
+    }
+    if (count == 0) {
+        return @"No possible words";
+    }
+    return count == 1 ? @"Possible word (1)" : [NSString stringWithFormat:@"Possible words (%d)", count];
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {

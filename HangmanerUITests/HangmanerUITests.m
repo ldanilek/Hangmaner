@@ -107,4 +107,41 @@
     XCTAssertTrue([self.app.buttons[@"New Game"] waitForExistenceWithTimeout:5.0]);
 }
 
+- (void)testHangmanLabelFitsWithinScreenAndMatchesPossibleWords {
+    XCUIElement *hangmanLabel = [self hangmanLabelElement];
+    XCTAssertTrue([hangmanLabel waitForExistenceWithTimeout:5.0]);
+
+    CGRect windowFrame = self.app.windows.firstMatch.frame;
+    CGRect labelFrame = hangmanLabel.frame;
+    XCTAssertGreaterThanOrEqual(labelFrame.origin.x, windowFrame.origin.x - 1.0,
+                                @"hangmanLabel clipped past left edge of screen");
+    XCTAssertLessThanOrEqual(labelFrame.origin.x + labelFrame.size.width,
+                             windowFrame.origin.x + windowFrame.size.width + 1.0,
+                             @"hangmanLabel clipped past right edge of screen");
+
+    NSArray<NSString *> *words = [hangmanLabel.label componentsSeparatedByString:@" "];
+    XCTAssertGreaterThan(words.count, (NSUInteger)0);
+    NSUInteger firstWordLength = words.firstObject.length;
+    XCTAssertGreaterThan(firstWordLength, (NSUInteger)0);
+
+    XCUIElement *firstTable = self.app.tables[@"possibleWordsTable_0"];
+    XCTAssertTrue([firstTable waitForExistenceWithTimeout:10.0]);
+    if (words.count > 1) {
+        NSString *expectedPrefix = [NSString stringWithFormat:@"Word 1 of %lu (%lu ",
+                                    (unsigned long)words.count, (unsigned long)firstWordLength];
+        NSPredicate *headerPredicate = [NSPredicate predicateWithFormat:@"label BEGINSWITH %@", expectedPrefix];
+        XCUIElement *header = [[firstTable.otherElements matchingPredicate:headerPredicate] firstMatch];
+        XCTAssertTrue([header waitForExistenceWithTimeout:5.0],
+                      @"Expected section header starting with '%@'", expectedPrefix);
+    }
+
+    XCUIElement *firstCell = firstTable.cells.firstMatch;
+    XCTAssertTrue([firstCell waitForExistenceWithTimeout:5.0]);
+    XCUIElement *firstWordText = firstCell.staticTexts.firstMatch;
+    XCTAssertTrue(firstWordText.exists);
+    XCTAssertEqual(firstWordText.label.length, firstWordLength,
+                   @"First possible word '%@' should match first dash group length %lu",
+                   firstWordText.label, (unsigned long)firstWordLength);
+}
+
 @end
