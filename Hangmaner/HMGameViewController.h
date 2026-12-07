@@ -17,7 +17,7 @@
 @property (nonatomic, weak) IBOutlet HMKeyboardView *keyboardView;
 
 @property (nonatomic, weak) IBOutlet UILabel *hangmanLabel;
-@property (nonatomic, weak) IBOutlet UIActivityIndicatorView *indicator;
+@property (nonatomic, strong) IBOutlet UIActivityIndicatorView *indicator;//strong because titleView is cleared when hidden
 @property (nonatomic, strong) IBOutlet UIPageControl *wordsPageControl;//strong because i am removing it and don't want it to go away
 - (IBAction)pageControlChanged:(id)sender;
 

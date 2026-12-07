@@ -19,12 +19,12 @@
 
 + (BOOL)setKeyboardLayout:(HMKeyboardLayout)layout {
     [[NSUserDefaults standardUserDefaults] setInteger:layout forKey:KEYBOARD_KEY];
-    return [[NSUserDefaults standardUserDefaults] synchronize];
+    return YES;
 }
 
 + (BOOL)setDisplayStats:(BOOL)displayStats {
-    [[NSUserDefaults standardUserDefaults] setObject:[NSNumber numberWithBool:displayStats] forKey:DISPLAY_STATS_KEY];
-    return [[NSUserDefaults standardUserDefaults] synchronize];
+    [[NSUserDefaults standardUserDefaults] setObject:@(displayStats) forKey:DISPLAY_STATS_KEY];
+    return YES;
 }
 
 + (BOOL)displayStats {

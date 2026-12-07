@@ -71,9 +71,16 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    self.view.backgroundColor = [UIColor systemBackgroundColor];
+    for (UIView *subview in self.view.subviews) {
+        if ([subview isKindOfClass:[UILabel class]]) {
+            ((UILabel *)subview).textColor = [UIColor labelColor];
+        }
+    }
     [self.picker selectRow:[HMSettings keyboardLayout] inComponent:0 animated:NO];
-    self.displayStatsSwitch.on=[HMSettings displayStats];
-	// Do any additional setup after loading the view.
+    self.picker.accessibilityIdentifier = @"keyboardLayoutPicker";
+    self.displayStatsSwitch.on = [HMSettings displayStats];
+    self.displayStatsSwitch.accessibilityIdentifier = @"displayStatsSwitch";
 }
 
 - (void)didReceiveMemoryWarning

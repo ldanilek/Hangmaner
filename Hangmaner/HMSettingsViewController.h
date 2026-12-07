@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-@interface HMSettingsViewController : UIViewController <UIPickerViewDataSource, UIPageViewControllerDelegate>
+@interface HMSettingsViewController : UIViewController <UIPickerViewDataSource, UIPickerViewDelegate>
 
 - (IBAction)back:(id)sender;
 

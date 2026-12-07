@@ -26,48 +26,44 @@
 
 + (NSString *)randomSpecialPhrase {
     static NSArray *phrases;
-    if (!phrases) {
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
         phrases = SPECIAL_PHRASES;
-    }
-    int randomIndex = [self randomize]()%phrases.count;
+    });
+    NSUInteger randomIndex = arc4random_uniform((uint32_t)phrases.count);
     return phrases[randomIndex];
 }
 
-#define RANDOMIZE_FACTOR 100000
-
 + (NSDictionary *)knownIndicesForWord:(NSString *)hangmanWord {
+    if (!hangmanWord.length) {
+        return nil;
+    }
     static NSMutableDictionary *stored;
-    if (!stored) {
-        stored=[NSMutableDictionary dictionary];
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        stored = [NSMutableDictionary dictionary];
+    });
+    @synchronized(stored) {
+        NSDictionary *cached = stored[hangmanWord];
+        if (cached) {
+            return cached;
+        }
     }
-    if (stored[hangmanWord]) {
-        return stored[hangmanWord];
-    }
-    
-    NSMutableDictionary *knownIndices=[NSMutableDictionary dictionaryWithCapacity:hangmanWord.length];
-    for (int i=0; i<hangmanWord.length; i++) {
+
+    NSMutableDictionary *knownIndices = [NSMutableDictionary dictionaryWithCapacity:hangmanWord.length];
+    for (NSUInteger i = 0; i < hangmanWord.length; i++) {
         NSString *letter = [hangmanWord substringWithRange:NSMakeRange(i, 1)];
         if (![PLACEHOLDER isEqualToString:letter] && ![WORD_SEPARATOR isEqualToString:letter]) {
             [knownIndices setObject:letter forKey:@(i)];
         }
     }
-    NSDictionary *indices = knownIndices.count?[knownIndices copy]:nil;
-    if (indices) [stored setObject:indices forKey:hangmanWord];
-    return indices;
-}
-
-+ (int(^)(void))randomize {
-    @autoreleasepool {
-        NSDate *currentDate = [NSDate date];
-        int times = (int)[currentDate timeIntervalSinceReferenceDate]%RANDOMIZE_FACTOR;
-        for (int date=0; date<times; date++) {
-            rand();
+    NSDictionary *indices = knownIndices.count ? [knownIndices copy] : nil;
+    if (indices) {
+        @synchronized(stored) {
+            stored[hangmanWord] = indices;
         }
-        //NSLog(@"randomize took %g seconds", [[NSDate date] timeIntervalSinceDate:currentDate]);
     }
-    return ^{
-        return rand();
-    };
+    return indices;
 }
 
 - (BOOL)solved {
@@ -125,9 +121,11 @@
 }
 
 + (NSString *)randomWord {
-    int rand = [self randomize]();
     NSArray *allWords = [self allWords];
-    return allWords[rand%allWords.count];
+    if (!allWords.count) {
+        return @"";
+    }
+    return allWords[arc4random_uniform((uint32_t)allWords.count)];
 }
 
 - (BOOL)hasLoaded {
@@ -162,37 +160,49 @@
 }
 
 + (id)blankHangmanWithWordLetters:(NSString *)letters {
-    NSArray *separated = [letters componentsSeparatedByString:WORD_SEPARATOR];
+    NSArray *separated = [letters componentsSeparatedByCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
     NSMutableArray *configs = [NSMutableArray array];
     for (NSString *num in separated) {
-        [configs addObject:[self placeholderWithLength:(int)[num integerValue]]];
+        int count = (int)[num integerValue];
+        if (count > 0) {
+            [configs addObject:[self placeholderWithLength:count]];
+        }
     }
     return [self hangmanWithConfiguration:[configs componentsJoinedByString:WORD_SEPARATOR]];
 }
 
 + (id)blankHangmanWithWords:(NSString *)words {
-    NSMutableString *config = [NSMutableString string];
-    NSArray *allwords =[words componentsSeparatedByString:WORD_SEPARATOR];
-    for (NSString *word in allwords) {
-        [config appendString:[NSString stringWithFormat:@"%d", (int)word.length]];
-        if (word!=[allwords lastObject]) {
-            [config appendString:WORD_SEPARATOR];
+    NSArray *rawWords = [[words lowercaseString] componentsSeparatedByCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    NSMutableArray *cleanWords = [NSMutableArray arrayWithCapacity:rawWords.count];
+    NSMutableArray *lengths = [NSMutableArray arrayWithCapacity:rawWords.count];
+    for (NSString *word in rawWords) {
+        if (word.length > 0) {
+            [cleanWords addObject:word];
+            [lengths addObject:[NSString stringWithFormat:@"%lu", (unsigned long)word.length]];
         }
     }
-    HMObject *obj = [self blankHangmanWithWordLetters:config];
-    obj.knownSolution=words;
+    HMObject *obj = [self blankHangmanWithWordLetters:[lengths componentsJoinedByString:WORD_SEPARATOR]];
+    obj.knownSolution = [cleanWords componentsJoinedByString:WORD_SEPARATOR];
     return obj;
 }
 
 + (id)hangmanWithConfiguration:(NSString *)config {
-    NSMutableSet *guesses = [NSMutableSet setWithCapacity:config.length];
-    for (int i = 0; i<config.length; i++) {
-        NSString *letter = [config substringWithRange:NSMakeRange(i, 1)];
+    NSArray *rawParts = [[config lowercaseString] componentsSeparatedByCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    NSMutableArray *cleanParts = [NSMutableArray arrayWithCapacity:rawParts.count];
+    for (NSString *part in rawParts) {
+        if (part.length > 0) {
+            [cleanParts addObject:part];
+        }
+    }
+    NSString *normalizedConfig = [cleanParts componentsJoinedByString:WORD_SEPARATOR];
+    NSMutableSet *guesses = [NSMutableSet setWithCapacity:normalizedConfig.length];
+    for (NSUInteger i = 0; i < normalizedConfig.length; i++) {
+        NSString *letter = [normalizedConfig substringWithRange:NSMakeRange(i, 1)];
         if (![PLACEHOLDER isEqualToString:letter] && ![letter isEqualToString:WORD_SEPARATOR]) {
             [guesses addObject:letter];
         }
     }
-    return [self hangmanWithConfiguration:config guessedLetters:[guesses copy]];
+    return [self hangmanWithConfiguration:normalizedConfig guessedLetters:[guesses copy]];
 }
 
 + (id)hangmanWithConfiguration:(NSString *)config guessedLetters:(NSSet *)guessedLetters {
@@ -223,14 +233,19 @@
 
 + (NSArray *)allWords {
     static NSArray *allWords;
-    if (!allWords) {
-        NSError *error;
-        NSString *wordstxt = [NSString stringWithContentsOfFile:[[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:LEXICON] encoding:NSStringEncodingConversionAllowLossy error:&error];
-        if (error) {
-            NSLog(@"error: %@", error);
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        NSError *error = nil;
+        NSString *path = [[NSBundle bundleForClass:self] pathForResource:@"enable1" ofType:@"txt"];
+        if (!path) {
+            path = [[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:LEXICON];
         }
-        allWords = [wordstxt componentsSeparatedByString:ALL_WORD_SEPARATOR];
-    }
+        NSString *wordstxt = [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:&error];
+        if (error) {
+            NSLog(@"error loading lexicon: %@", error);
+        }
+        allWords = wordstxt.length ? [wordstxt componentsSeparatedByString:ALL_WORD_SEPARATOR] : @[];
+    });
     return allWords;
 }
 
@@ -466,10 +481,14 @@
 - (double)allPhraseCount {
     if (!_allPhraseCount) {
         double count = 1;
+        BOOL hasAnyPossibles = NO;
         for (NSArray *words in self.possibles) {
-            if (words.count) count *= words.count;
+            if (words.count) {
+                count *= words.count;
+                hasAnyPossibles = YES;
+            }
         }
-        _allPhraseCount=count;
+        _allPhraseCount = hasAnyPossibles ? count : 0;
     }
     
     return _allPhraseCount;
@@ -478,32 +497,36 @@
 - (int)percentForLetter:(NSString *)letter {
     double wordCount = [self.letterCounts[letter] doubleValue];
     double allPhraseCount = [self allPhraseCount];
-    if (wordCount>allPhraseCount) {
+    if (wordCount > allPhraseCount) {
         NSLog(@"not working");
     }
-    return allPhraseCount?MIN(101,100*wordCount/allPhraseCount):0;
+    return allPhraseCount ? MIN(100, (int)(100 * wordCount / allPhraseCount)) : 0;
 }
 
 - (NSArray *)wordsOfLength:(int)length {
-    NSArray *wordsOfLength;
     static NSMutableDictionary *wordsForLength;
-    if (!wordsForLength) {
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
         wordsForLength = [NSMutableDictionary dictionary];
-    }
-    if (wordsForLength[@(length)]) {
-        wordsOfLength = wordsForLength[@(length)];
-    } else {
-        NSMutableArray *words = [NSMutableArray array];
-        NSArray *allWords = [self.class allWords];
-        for (NSString *word in allWords) {
-            if (word.length==length) {
-                [words addObject:word];
-            }
+    });
+    @synchronized(wordsForLength) {
+        NSArray *cached = wordsForLength[@(length)];
+        if (cached) {
+            return cached;
         }
-        wordsOfLength=[words copy];
-        wordsForLength[@(length)]=wordsOfLength;
     }
-    return wordsOfLength;
+    NSMutableArray *words = [NSMutableArray array];
+    NSArray *allWords = [self.class allWords];
+    for (NSString *word in allWords) {
+        if (word.length == (NSUInteger)length) {
+            [words addObject:word];
+        }
+    }
+    NSArray *result = [words copy];
+    @synchronized(wordsForLength) {
+        wordsForLength[@(length)] = result;
+    }
+    return result;
 }
 
 //array of array of words: possible words based on length or previous possibles, not necessarily completely going along with self.hangman
@@ -522,6 +545,9 @@
 }
 
 - (BOOL)hangmanChangeIsRestrictive:(NSString *)newHangman {
+    if (self.hangman.length != newHangman.length) {
+        return NO;
+    }
     //if knownSolution, always restrictive
     if (self.knownSolution) {
         return YES;
@@ -608,30 +634,43 @@
 #define IMPOSSIBLE_TO_SOLVE_LOGICALLY @"impossible"
 
 + (HMObject *)logicallySolveForPhrase:(NSString *)phrase {
+    NSString *normalized = [[phrase lowercaseString] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    if (!normalized.length) {
+        HMObject *empty = [HMObject blankHangmanWithWords:@""];
+        [empty guessLetter:IMPOSSIBLE_TO_SOLVE_LOGICALLY];
+        return empty;
+    }
     static NSMutableDictionary *stored;
-    if (!stored) {
-        stored=[NSMutableDictionary dictionary];
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        stored = [NSMutableDictionary dictionary];
+    });
+    @synchronized(stored) {
+        HMObject *cached = stored[normalized];
+        if (cached) {
+            return cached;
+        }
     }
-    if ([stored objectForKey:phrase]) {
-        return [stored objectForKey:phrase];
-    }
-    
-    HMObject *hangman = [HMObject blankHangmanWithWords:phrase];
+
+    HMObject *hangman = [HMObject blankHangmanWithWords:normalized];
     @autoreleasepool {
-        
         while (![hangman solved]) {
             NSString *letterGuessed = [hangman bestLetter];
             if (letterGuessed) {
                 [hangman guessLetter:letterGuessed];
             } else {
                 [hangman guessLetter:IMPOSSIBLE_TO_SOLVE_LOGICALLY];
-                [stored setObject:hangman forKey:phrase];
-                return hangman;//ha ha ! it was infinite looping
+                @synchronized(stored) {
+                    stored[normalized] = hangman;
+                }
+                return hangman;
             }
         }
     }
-    
-    [stored setObject:hangman forKey:phrase];
+
+    @synchronized(stored) {
+        stored[normalized] = hangman;
+    }
     return hangman;
 }
 

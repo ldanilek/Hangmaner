@@ -34,11 +34,19 @@
 		9B7DBA241790D3C8002CE6BC /* HMKeyboardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7DBA231790D3C8002CE6BC /* HMKeyboardView.m */; };
 		9BC648441841373900653623 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9BC648431841373900653623 /* Images.xcassets */; };
 		9B99000218F34AA000EACE29 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9B99000118F34AA000EACE29 /* LaunchScreen.storyboard */; };
+		9B99010218F34AA000EACE29 /* HangmanerUITests.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B99010118F34AA000EACE29 /* HangmanerUITests.m */; };
 		9B99020218F34AA000EACE29 /* HMSceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B99020118F34AA000EACE29 /* HMSceneDelegate.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
 		9B31568D176CCFAB00FA60B6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9B315657176CCFAA00FA60B6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9B31565E176CCFAA00FA60B6;
+			remoteInfo = Hangmaner;
+		};
+		9B99010818F34AA000EACE29 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 9B315657176CCFAA00FA60B6 /* Project object */;
 			proxyType = 1;
@@ -89,6 +97,9 @@
 		9B7DBA231790D3C8002CE6BC /* HMKeyboardView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMKeyboardView.m; sourceTree = "<group>"; };
 		9BC648431841373900653623 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		9B99000118F34AA000EACE29 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		9B99010118F34AA000EACE29 /* HangmanerUITests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HangmanerUITests.m; sourceTree = "<group>"; };
+		9B99010318F34AA000EACE29 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9B99010418F34AA000EACE29 /* HangmanerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HangmanerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B99020018F34AA000EACE29 /* HMSceneDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMSceneDelegate.h; sourceTree = "<group>"; };
 		9B99020118F34AA000EACE29 /* HMSceneDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMSceneDelegate.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -113,6 +124,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9B99010618F34AA000EACE29 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -121,6 +139,7 @@
 			children = (
 				9B315668176CCFAA00FA60B6 /* Hangmaner */,
 				9B31568F176CCFAB00FA60B6 /* HangmanerTests */,
+				9B99010A18F34AA000EACE29 /* HangmanerUITests */,
 				9B315661176CCFAA00FA60B6 /* Frameworks */,
 				9B315660176CCFAA00FA60B6 /* Products */,
 			);
@@ -131,6 +150,7 @@
 			children = (
 				9B31565F176CCFAA00FA60B6 /* Hangmaner.app */,
 				9B315688176CCFAB00FA60B6 /* HangmanerTests.xctest */,
+				9B99010418F34AA000EACE29 /* HangmanerUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -213,6 +233,15 @@
 			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
+		9B99010A18F34AA000EACE29 /* HangmanerUITests */ = {
+			isa = PBXGroup;
+			children = (
+				9B99010118F34AA000EACE29 /* HangmanerUITests.m */,
+				9B99010318F34AA000EACE29 /* Info.plist */,
+			);
+			path = HangmanerUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -251,6 +280,24 @@
 			productReference = 9B315688176CCFAB00FA60B6 /* HangmanerTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		9B99010518F34AA000EACE29 /* HangmanerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9B99010D18F34AA000EACE29 /* Build configuration list for PBXNativeTarget "HangmanerUITests" */;
+			buildPhases = (
+				9B99010B18F34AA000EACE29 /* Sources */,
+				9B99010618F34AA000EACE29 /* Frameworks */,
+				9B99010718F34AA000EACE29 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9B99010918F34AA000EACE29 /* PBXTargetDependency */,
+			);
+			name = HangmanerUITests;
+			productName = HangmanerUITests;
+			productReference = 9B99010418F34AA000EACE29 /* HangmanerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -264,6 +311,10 @@
 				TargetAttributes = {
 					9B31565E176CCFAA00FA60B6 = {
 						DevelopmentTeam = DH36U6763S;
+					};
+					9B99010518F34AA000EACE29 = {
+						DevelopmentTeam = DH36U6763S;
+						TestTargetID = 9B31565E176CCFAA00FA60B6;
 					};
 				};
 			};
@@ -281,6 +332,7 @@
 			targets = (
 				9B31565E176CCFAA00FA60B6 /* Hangmaner */,
 				9B315687176CCFAB00FA60B6 /* HangmanerTests */,
+				9B99010518F34AA000EACE29 /* HangmanerUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -307,6 +359,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				9B315694176CCFAB00FA60B6 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9B99010718F34AA000EACE29 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -340,6 +399,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9B99010B18F34AA000EACE29 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B99010218F34AA000EACE29 /* HangmanerUITests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -347,6 +414,11 @@
 			isa = PBXTargetDependency;
 			target = 9B31565E176CCFAA00FA60B6 /* Hangmaner */;
 			targetProxy = 9B31568D176CCFAB00FA60B6 /* PBXContainerItemProxy */;
+		};
+		9B99010918F34AA000EACE29 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9B31565E176CCFAA00FA60B6 /* Hangmaner */;
+			targetProxy = 9B99010818F34AA000EACE29 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -514,6 +586,34 @@
 			};
 			name = Release;
 		};
+		9B99010E18F34AA000EACE29 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = DH36U6763S;
+				INFOPLIST_FILE = "HangmanerUITests/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ShipShape.HangmanerUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Hangmaner;
+			};
+			name = Debug;
+		};
+		9B99010F18F34AA000EACE29 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = DH36U6763S;
+				INFOPLIST_FILE = "HangmanerUITests/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ShipShape.HangmanerUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Hangmaner;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -540,6 +640,15 @@
 			buildConfigurations = (
 				9B31569E176CCFAB00FA60B6 /* Debug */,
 				9B31569F176CCFAB00FA60B6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9B99010D18F34AA000EACE29 /* Build configuration list for PBXNativeTarget "HangmanerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9B99010E18F34AA000EACE29 /* Debug */,
+				9B99010F18F34AA000EACE29 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
