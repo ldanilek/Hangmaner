@@ -92,7 +92,7 @@
             UILabel *label = labels[column];
             label.backgroundColor=[UIColor clearColor];
             
-            int fontSize = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()?30:18;
+            int fontSize = UIUserInterfaceIdiomPad==[[UIDevice currentDevice] userInterfaceIdiom]?30:18;
             
             if ([self.dataSource letterWasGuessedRight:letter]) {
                 label.transform=CGAffineTransformIdentity;

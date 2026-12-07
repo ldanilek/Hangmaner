@@ -93,7 +93,7 @@
     UIBezierPath *part = [UIBezierPath bezierPath];
     BOOL filled = NO;
     UIColor *color = [UIColor blackColor];
-    BOOL iPad = UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad;
+    BOOL iPad = [[UIDevice currentDevice] userInterfaceIdiom]==UIUserInterfaceIdiomPad;
     double scale = 1+iPad*IPAD_SCALE_INCREASE;
     
     CGPoint bodyTop = CGPointMake(centerX, scale*(HEAD_Y+HEAD_RADIUS));

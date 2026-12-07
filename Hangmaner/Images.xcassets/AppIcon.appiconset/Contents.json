@@ -91,6 +91,18 @@
       "idiom" : "ipad",
       "filename" : "Hangmaner 7iPad2.png",
       "scale" : "2x"
+    },
+    {
+      "size" : "83.5x83.5",
+      "idiom" : "ipad",
+      "filename" : "Hangmaner iPadPro.png",
+      "scale" : "2x"
+    },
+    {
+      "size" : "1024x1024",
+      "idiom" : "ios-marketing",
+      "filename" : "Hangmaner AppStore.png",
+      "scale" : "1x"
     }
   ],
   "info" : {

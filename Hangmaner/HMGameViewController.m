@@ -189,7 +189,7 @@
 - (IBAction)tap:(UITapGestureRecognizer *)sender {
     CGPoint point = [sender locationInView:sender.view];
     CGFloat x = point.x;
-    CGFloat widthOfALetter = [@"-" sizeWithFont:[(UILabel *)sender.view font]].width;
+    CGFloat widthOfALetter = [@"-" sizeWithAttributes:@{NSFontAttributeName: [(UILabel *)sender.view font]}].width;
     double letters = [[(UILabel *)sender.view text] length];
     double middleOfLetters = letters/2;
     CGFloat middle = sender.view.bounds.size.width/2;
@@ -390,7 +390,7 @@
 }
 
 - (void)changeHangmanLabelSize {
-    CGFloat textWidth = [self.hangmanLabel.text sizeWithFont:self.hangmanLabel.font].width;
+    CGFloat textWidth = [self.hangmanLabel.text sizeWithAttributes:@{NSFontAttributeName: self.hangmanLabel.font}].width;
     self.hangmanLabel.frame = CGRectMake(self.hangmanLabel.frame.origin.x, self.hangmanLabel.frame.origin.y, textWidth+10, self.hangmanLabel.frame.size.height);
     [(UIScrollView *)self.hangmanLabel.superview setContentSize:self.hangmanLabel.bounds.size];
     if (self.hangmanLabel.frame.size.width<=self.view.frame.size.width) {
