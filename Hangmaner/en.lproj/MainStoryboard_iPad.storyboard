@@ -100,7 +100,7 @@
                                     <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
-                                    <segue destination="VvB-GW-YLc" kind="presentation" id="Bqs-rP-Eys"/>
+                                    <segue destination="VvB-GW-YLc" kind="presentation" modalPresentationStyle="fullScreen" id="Bqs-rP-Eys"/>
                                 </connections>
                             </button>
                             <view alpha="0.29999999999999999" contentMode="scaleToFill" id="d0g-qc-DDA" customClass="HMDrawerView">
@@ -115,12 +115,12 @@
                     <navigationItem key="navigationItem" id="flL-6o-dDY">
                         <barButtonItem key="leftBarButtonItem" title="New Game" id="Ms2-PI-O8K">
                             <connections>
-                                <segue destination="m02-m8-Zed" kind="presentation" id="stu-eq-lc9"/>
+                                <segue destination="m02-m8-Zed" kind="presentation" modalPresentationStyle="fullScreen" id="stu-eq-lc9"/>
                             </connections>
                         </barButtonItem>
                         <barButtonItem key="rightBarButtonItem" title="Settings" id="gKV-gQ-TPm">
                             <connections>
-                                <segue destination="QDT-Rf-JVf" kind="presentation" id="Rfq-X7-ZdA"/>
+                                <segue destination="QDT-Rf-JVf" kind="presentation" modalPresentationStyle="fullScreen" id="Rfq-X7-ZdA"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>

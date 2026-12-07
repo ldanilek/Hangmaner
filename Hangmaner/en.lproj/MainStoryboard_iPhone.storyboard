@@ -97,7 +97,7 @@
                                     <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
-                                    <segue destination="DtG-7M-HVb" kind="presentation" id="dRp-qy-9GN"/>
+                                    <segue destination="DtG-7M-HVb" kind="presentation" modalPresentationStyle="fullScreen" id="dRp-qy-9GN"/>
                                 </connections>
                             </button>
                             <view alpha="0.29999999999999999" contentMode="scaleToFill" id="TJg-y5-Eiu" customClass="HMDrawerView">
@@ -112,12 +112,12 @@
                     <navigationItem key="navigationItem" id="Mcc-YJ-6Su">
                         <barButtonItem key="leftBarButtonItem" title="New Game" id="WHy-db-zU4">
                             <connections>
-                                <segue destination="Ja7-Ye-50E" kind="presentation" id="DOB-La-CAv"/>
+                                <segue destination="Ja7-Ye-50E" kind="presentation" modalPresentationStyle="fullScreen" id="DOB-La-CAv"/>
                             </connections>
                         </barButtonItem>
                         <barButtonItem key="rightBarButtonItem" title="Settings" id="P6p-Q0-QUe">
                             <connections>
-                                <segue destination="UdQ-j4-Z59" kind="presentation" id="xif-GB-ei3"/>
+                                <segue destination="UdQ-j4-Z59" kind="presentation" modalPresentationStyle="fullScreen" id="xif-GB-ei3"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
