@@ -376,7 +376,7 @@
         tableView.frame = CGRectMake(i * tableViewWidth, 0, tableViewWidth, scrollHeight);
     }
     self.wordsScrollView.contentSize = CGSizeMake(tableViewWidth * _wordsTableViews.count, scrollHeight);
-    self.wordsPageControl.numberOfPages = (NSInteger)ceil((_wordsTableViews.count - 1) * pagesPerTable) + 1;
+    self.wordsPageControl.numberOfPages = (NSInteger)ceil(_wordsTableViews.count * pagesPerTable);
 }
 
 - (NSArray *)wordsTableViews {
