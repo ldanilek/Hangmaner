@@ -190,6 +190,16 @@
 {
     [super viewDidLoad];
     self.view.backgroundColor = [UIColor systemBackgroundColor];
+    for (UIView *subview in self.view.subviews) {
+        if ([subview isKindOfClass:[UILabel class]]) {
+            ((UILabel *)subview).textColor = [UIColor labelColor];
+        }
+    }
+    for (UIView *subview in self.scrollView.subviews) {
+        if ([subview isKindOfClass:[UILabel class]]) {
+            ((UILabel *)subview).textColor = [UIColor labelColor];
+        }
+    }
 
     // Record original storyboard frames so 3-page layout scales cleanly to any modern screen width
     self.originalPageWidth = self.scrollView.bounds.size.width > 0 ? self.scrollView.bounds.size.width : 320.0;
