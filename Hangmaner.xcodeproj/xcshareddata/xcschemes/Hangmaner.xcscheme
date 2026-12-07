@@ -34,6 +34,20 @@
                ReferencedContainer = "container:Hangmaner.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "9B99010518F34AA000EACE29"
+               BuildableName = "HangmanerUITests.xctest"
+               BlueprintName = "HangmanerUITests"
+               ReferencedContainer = "container:Hangmaner.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -49,6 +63,16 @@
                BlueprintIdentifier = "9B315687176CCFAB00FA60B6"
                BuildableName = "HangmanerTests.xctest"
                BlueprintName = "HangmanerTests"
+               ReferencedContainer = "container:Hangmaner.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "9B99010518F34AA000EACE29"
+               BuildableName = "HangmanerUITests.xctest"
+               BlueprintName = "HangmanerUITests"
                ReferencedContainer = "container:Hangmaner.xcodeproj">
             </BuildableReference>
          </TestableReference>
