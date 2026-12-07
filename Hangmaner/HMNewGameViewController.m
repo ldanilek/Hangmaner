@@ -7,9 +7,8 @@
 //
 
 #import "HMNewGameViewController.h"
-#import <iAd/iAd.h>
 
-@interface HMNewGameViewController () <UITextFieldDelegate, UIScrollViewDelegate, UIPickerViewDataSource, UIPickerViewDelegate, ADBannerViewDelegate> {
+@interface HMNewGameViewController () <UITextFieldDelegate, UIScrollViewDelegate, UIPickerViewDataSource, UIPickerViewDelegate> {
     int textChanges;
 }
 @property (weak, nonatomic) IBOutlet UIScrollView *scrollView;
@@ -21,11 +20,6 @@
 @end
 
 @implementation HMNewGameViewController
-
-- (void)bannerView:(ADBannerView *)banner didFailToReceiveAdWithError:(NSError *)error {
-    NSLog(@"Error loading ad: %@", error);
-    [banner removeFromSuperview];
-}
 
 - (int)selectedComputerWordCount {
     if (!_selectedComputerWordCount) {
@@ -133,7 +127,6 @@
 
 - (void)viewDidLoad
 {
-    self.canDisplayBannerAds=YES;
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(textChanged:) name:UITextFieldTextDidChangeNotification object:nil];
     [self.letterCountField becomeFirstResponder];
     [self randomize:nil];

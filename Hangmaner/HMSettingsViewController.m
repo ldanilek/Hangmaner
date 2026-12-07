@@ -72,7 +72,6 @@
 {
     [super viewDidLoad];
     [self.picker selectRow:[HMSettings keyboardLayout] inComponent:0 animated:NO];
-    self.picker.showsSelectionIndicator = YES;
     self.displayStatsSwitch.on=[HMSettings displayStats];
 	// Do any additional setup after loading the view.
 }

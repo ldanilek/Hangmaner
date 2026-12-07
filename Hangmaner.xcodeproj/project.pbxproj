@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		9B0AF57117F38C7B001BF638 /* HMDrawerView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B0AF57017F38C7B001BF638 /* HMDrawerView.m */; };
-		9B0AF57217F38C7B001BF638 /* HMDrawerView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B0AF57017F38C7B001BF638 /* HMDrawerView.m */; };
 		9B1BFD9D176DEB230029CB8B /* enable1.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9B1BFD9C176DEB230029CB8B /* enable1.txt */; };
 		9B315663176CCFAA00FA60B6 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315662176CCFAA00FA60B6 /* UIKit.framework */; };
 		9B315665176CCFAA00FA60B6 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B315664176CCFAA00FA60B6 /* Foundation.framework */; };
@@ -31,13 +30,11 @@
 		9B62187A1781E9100035CD99 /* NSArray+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B6218791781E9100035CD99 /* NSArray+Convenience.m */; };
 		9B62187F17837E690035CD99 /* HMGameViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B62187E17837E690035CD99 /* HMGameViewController.m */; };
 		9B64C7E817911A1000C85F44 /* HMSettings.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B64C7E717911A1000C85F44 /* HMSettings.m */; };
-		9B64C7E917911A1000C85F44 /* HMSettings.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B64C7E717911A1000C85F44 /* HMSettings.m */; };
 		9B64C7EC17911FE000C85F44 /* HMSettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B64C7EB17911FE000C85F44 /* HMSettingsViewController.m */; };
-		9B64C7ED17911FE000C85F44 /* HMSettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B64C7EB17911FE000C85F44 /* HMSettingsViewController.m */; };
 		9B7DBA241790D3C8002CE6BC /* HMKeyboardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7DBA231790D3C8002CE6BC /* HMKeyboardView.m */; };
-		9B7DBA251790D3C8002CE6BC /* HMKeyboardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7DBA231790D3C8002CE6BC /* HMKeyboardView.m */; };
-		9B81DAD718F34AA000EACE29 /* iAd.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B81DAD618F34AA000EACE29 /* iAd.framework */; };
 		9BC648441841373900653623 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9BC648431841373900653623 /* Images.xcassets */; };
+		9B99000218F34AA000EACE29 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9B99000118F34AA000EACE29 /* LaunchScreen.storyboard */; };
+		9B99020218F34AA000EACE29 /* HMSceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B99020118F34AA000EACE29 /* HMSceneDelegate.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -90,8 +87,10 @@
 		9B64C7EB17911FE000C85F44 /* HMSettingsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMSettingsViewController.m; sourceTree = "<group>"; };
 		9B7DBA221790D3C8002CE6BC /* HMKeyboardView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMKeyboardView.h; sourceTree = "<group>"; };
 		9B7DBA231790D3C8002CE6BC /* HMKeyboardView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMKeyboardView.m; sourceTree = "<group>"; };
-		9B81DAD618F34AA000EACE29 /* iAd.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = iAd.framework; path = System/Library/Frameworks/iAd.framework; sourceTree = SDKROOT; };
 		9BC648431841373900653623 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
+		9B99000118F34AA000EACE29 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		9B99020018F34AA000EACE29 /* HMSceneDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HMSceneDelegate.h; sourceTree = "<group>"; };
+		9B99020118F34AA000EACE29 /* HMSceneDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMSceneDelegate.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,7 +98,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9B81DAD718F34AA000EACE29 /* iAd.framework in Frameworks */,
 				9B315663176CCFAA00FA60B6 /* UIKit.framework in Frameworks */,
 				9B315665176CCFAA00FA60B6 /* Foundation.framework in Frameworks */,
 				9B315667176CCFAA00FA60B6 /* CoreGraphics.framework in Frameworks */,
@@ -140,7 +138,6 @@
 		9B315661176CCFAA00FA60B6 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				9B81DAD618F34AA000EACE29 /* iAd.framework */,
 				9B315662176CCFAA00FA60B6 /* UIKit.framework */,
 				9B315664176CCFAA00FA60B6 /* Foundation.framework */,
 				9B315666176CCFAA00FA60B6 /* CoreGraphics.framework */,
@@ -153,8 +150,11 @@
 			children = (
 				9B315671176CCFAB00FA60B6 /* HMAppDelegate.h */,
 				9B315672176CCFAB00FA60B6 /* HMAppDelegate.m */,
+				9B99020018F34AA000EACE29 /* HMSceneDelegate.h */,
+				9B99020118F34AA000EACE29 /* HMSceneDelegate.m */,
 				9B31567A176CCFAB00FA60B6 /* MainStoryboard_iPhone.storyboard */,
 				9B31567D176CCFAB00FA60B6 /* MainStoryboard_iPad.storyboard */,
+				9B99000118F34AA000EACE29 /* LaunchScreen.storyboard */,
 				9B62187D17837E690035CD99 /* HMGameViewController.h */,
 				9B62187E17837E690035CD99 /* HMGameViewController.m */,
 				9B3156A8176CF9CF00FA60B6 /* HMAboutViewController.h */,
@@ -240,7 +240,6 @@
 				9B315683176CCFAB00FA60B6 /* Sources */,
 				9B315684176CCFAB00FA60B6 /* Frameworks */,
 				9B315685176CCFAB00FA60B6 /* Resources */,
-				9B315686176CCFAB00FA60B6 /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -299,6 +298,7 @@
 				9B315679176CCFAB00FA60B6 /* Default-568h@2x.png in Resources */,
 				9B31567C176CCFAB00FA60B6 /* MainStoryboard_iPhone.storyboard in Resources */,
 				9B31567F176CCFAB00FA60B6 /* MainStoryboard_iPad.storyboard in Resources */,
+				9B99000218F34AA000EACE29 /* LaunchScreen.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -312,22 +312,6 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXShellScriptBuildPhase section */
-		9B315686176CCFAB00FA60B6 /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# Run the unit tests in this test bundle.\n\"${SYSTEM_DEVELOPER_DIR}/Tools/RunUnitTests\"\n";
-		};
-/* End PBXShellScriptBuildPhase section */
-
 /* Begin PBXSourcesBuildPhase section */
 		9B31565B176CCFAA00FA60B6 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -339,6 +323,7 @@
 				9B62187A1781E9100035CD99 /* NSArray+Convenience.m in Sources */,
 				9B31566F176CCFAA00FA60B6 /* main.m in Sources */,
 				9B315673176CCFAB00FA60B6 /* HMAppDelegate.m in Sources */,
+				9B99020218F34AA000EACE29 /* HMSceneDelegate.m in Sources */,
 				9B3156A2176CD4F100FA60B6 /* HMObject.m in Sources */,
 				9B64C7E817911A1000C85F44 /* HMSettings.m in Sources */,
 				9B3156AA176CF9CF00FA60B6 /* HMAboutViewController.m in Sources */,
@@ -351,11 +336,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9B7DBA251790D3C8002CE6BC /* HMKeyboardView.m in Sources */,
 				9B315697176CCFAB00FA60B6 /* HangmanerTests.m in Sources */,
-				9B64C7ED17911FE000C85F44 /* HMSettingsViewController.m in Sources */,
-				9B0AF57217F38C7B001BF638 /* HMDrawerView.m in Sources */,
-				9B64C7E917911A1000C85F44 /* HMSettings.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -417,9 +398,9 @@
 				CLANG_WARN_ENUM_CONVERSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek";
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				DEVELOPMENT_TEAM = DH36U6763S;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_OPTIMIZATION_LEVEL = 0;
@@ -431,9 +412,8 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				ONLY_ACTIVE_ARCH = YES;
-				PROVISIONING_PROFILE = "";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -451,16 +431,15 @@
 				CLANG_WARN_ENUM_CONVERSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek";
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = YES;
+				DEVELOPMENT_TEAM = DH36U6763S;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
-				PROVISIONING_PROFILE = "";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
@@ -471,15 +450,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = DH36U6763S;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Hangmaner/Hangmaner-Prefix.pch";
 				INFOPLIST_FILE = "Hangmaner/Hangmaner-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ShipShape.Hangmaner;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Debug;
@@ -488,15 +466,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = DH36U6763S;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Hangmaner/Hangmaner-Prefix.pch";
 				INFOPLIST_FILE = "Hangmaner/Hangmaner-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ShipShape.Hangmaner;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;
@@ -513,6 +490,7 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Hangmaner/Hangmaner-Prefix.pch";
 				INFOPLIST_FILE = "HangmanerTests/HangmanerTests-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = ShipShape.HangmanerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUNDLE_LOADER)";
 			};
@@ -530,6 +508,7 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Hangmaner/Hangmaner-Prefix.pch";
 				INFOPLIST_FILE = "HangmanerTests/HangmanerTests-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = ShipShape.HangmanerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUNDLE_LOADER)";
 			};
